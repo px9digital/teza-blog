@@ -1,0 +1,424 @@
+[
+ {
+  "date": "2020-09-15",
+  "slug": "cloud-storage-as-local-drives",
+  "title": "Cloud Storage as Local Drives",
+  "tags": [
+   "Cloud",
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>You have some storage accounts with one of the cloud service providers.</p>\n\n\n\n<p>You need to add some local hard drives, but you dont want to pay more to buy some SSDs or maybe your computer dont have more slots for the new hard drive.</p>\n\n\n\n<p>Well there are a bunch of tools out there that you can use.<br>Some paid, some freeware, but the one that I came across, which I find the most convenient is AirLiveDrive.</p>\n\n\n\n<span id=\"more-675\"></span>\n\n\n\n<p>You can add all major Cloud drives Like AWS, Azure , google Drive, etc.<br>And you can use up to 3 cloud drives for free account.</p>\n\n\n\n<p>See all the cloud drives that it can support. </p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"668\" height=\"544\"  alt=\"\" class=\"wp-image-2030\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"654\" height=\"392\"  alt=\"\" class=\"wp-image-2029\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"946\" height=\"468\"  alt=\"\" class=\"wp-image-2031\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"496\" height=\"386\"  alt=\"\" class=\"wp-image-2032\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"656\" height=\"178\"  alt=\"\" class=\"wp-image-2028\" /></figure>\n\t"
+ },
+ {
+  "date": "2020-09-21",
+  "slug": "changing-desktop-environment-on-linux-or-laggy-mouse-cursor",
+  "title": "Changing Desktop Environment on Linux or Laggy mouse cursor",
+  "tags": [
+   "Linux"
+  ],
+  "html": "\n\t\t\n<p>It occurs to me that I had a very sluggish performance with Kali install on Hyper-V. </p>\n\n\n\n<p>I have assigned plenty of CPU and memory for this particular VM but when I ran it, the mouse cursor seems to be a bit too laggy. </p>\n\n\n\n<span id=\"more-682\"></span>\n\n\n\n<p>One likely reason is that installation location is in external M-2 drive.</p>\n\n\n\n<p>But then again, I have many other VMs running from this external VM. Only this particular Kali linux seems to be having the issue. </p>\n\n\n\n<p>I tried different methods which I could find online. I tried maginfier, updates, screen resolution, increasing RAM, Linux Integration Service, just to name a few. <br><br>None of those methods took away the laggy mouse cursor issue. Well at least completely.<br><br>Eventually, I tried to change the desktop environment. <br>Kali has its own default desktop environment XFCE. <br><br>I tried to change back to GNOME desktop and the sluggy cursor issue seems to get resolved. I swapped between these two desktop environments and I feel like GNOME is much more responsive so Im currently sticking with that. <br><br>May be if you have been having the same issue, you can give it a world.</p>\n\n\n\n<p>From Terminal, launch Tasksel<br><br>$ sudo tasksel<br><br>and select gnome, move your up down arrow keys and space bar to select. </p>\n\n\n\n<p>Log out and log back in. And select the desktop enviroment on the login screen. </p>\n\n\n\n<p></p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"651\" height=\"445\"  alt=\"\" class=\"wp-image-2064\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"221\" height=\"294\"  alt=\"\" class=\"wp-image-2070\"/></figure>\n\n\n\n<p>Hope that fixes for you. <br><br>Cheers</p>\n\n\n\n<p>Teza</p>\n\t"
+ },
+ {
+  "date": "2020-09-26",
+  "slug": "wifi-kraken-interesting-video-from-def-con",
+  "title": "Wifi Kraken interesting video from Def Con",
+  "tags": [
+   "Networking"
+  ],
+  "html": "\n\t\t\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"DEF CON 27: The WiFi Kraken with D4rkm4tter - Hak5 2602\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/8LQYgnSx3lI?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2020-10-15",
+  "slug": "terabytes-of-storage-can-you-believe-it",
+  "title": "Terabytes of Storage !!! Can you believe it ?",
+  "tags": [
+   "Cloud",
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>You will see cloud companies charging for a few hundred bucks just for a few GB of SSD storage. Believe it or not. This guy is giving away Terabytes for less than 50 bucks.</p>\n\n\n\n<br /><span id=\"more-672\"></span><br />\n\n\n<p>Can you believe it? Well, you should.</p>\n<p>If you have heard about Megashare or Kim dot com, you will surely know exactly who this is.</p>\n<p>Well, MEGA is here and yes they are giving away Terabytes of storage space for just a few bucks. Check out below link.</p>\n\n\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"1024\" height=\"738\"  alt=\"\" class=\"wp-image-2021\" /></figure>\n\n\n<p></p>\n<p><a role=\"button\" href=\"https://mega.nz/pro/aff=fjgh8gw2kJU\"><br>MEGA Cloud Storage<br></a></p>\n\n\n<p><a href=\"https://mega.nz/aff=fjgh8gw2kJU\">https://mega.nz/aff=fjgh8gw2kJU</a></p>\n\t"
+ },
+ {
+  "date": "2020-10-29",
+  "slug": "how-to-travel-with-sensitive-film-and-developing-ideas",
+  "title": "Microsoft Azure is coming to NZ",
+  "tags": [
+   "Cloud",
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>We dont know where, we dont know when but Azure is coming to New Zealand. Hopefully Soon Enough. </p>\n\n\n\n<span id=\"more-688\"></span>\n\n\n\n<p><a href=\"https://news.microsoft.com/en-nz/2020/05/06/aotearoa-disclosure/\">https://news.microsoft.com/en-nz/2020/05/06/aotearoa-disclosure/</a></p>\n\t"
+ },
+ {
+  "date": "2020-11-07",
+  "slug": "creating-vms-using-azure-quickstart-templates",
+  "title": "Creating VMs using Azure quickstart templates",
+  "tags": [
+   "Cloud",
+   "Virtualization"
+  ],
+  "html": "\n\t\t\n<p>Cloud virtualization is a thing these days. <br>Its not hard. In fact, its very simple. There are existing preconfigured templates which you can use. <br>A few clicks and you are good to go. <br>All you need to do is start using it. </p>\n\n\n\n<p>Here is my video tutorial on how to create Virtual machines on Azure cloud using quickstart template. <br>If you like my video tutorials, please like and subscribe. </p>\n\n\n\n<span id=\"more-109\"></span>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Creating VMs using Azure Quickstart VM templates\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/bLUCCVB9lL4?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2020-11-08",
+  "slug": "how-to-fix-operation-not-possible-due-to-rf-kill-in-linux",
+  "title": "How to fix Operation not possible due to RF-kill in Linux",
+  "tags": [
+   "Linux"
+  ],
+  "html": "\n\t\t\n<p>you cannot bring back your wireless interface back. </p>\n\n\n\n<p><strong><code><span class=\"has-inline-color has-vivid-purple-color\">ifconfig wlan up</span></code></strong>   wont work <br>you get the message <br><strong><code><span class=\"has-inline-color has-vivid-purple-color\">Operation not possible due to RF-Kill.</span></code></strong><br><br>Error is due to soft block or hard block, wireless card has been switched off from the kernel. </p>\n\n\n\n<p><strong><code><span class=\"has-inline-color has-vivid-purple-color\">Sudo rfkill list </span></code></strong></p>\n\n\n\n<p>find out what is being blocked </p>\n\n\n\n<p><strong><code><span class=\"has-inline-color has-vivid-purple-color\">sudo rfkill unblock wifi<br>sudo rfkill unblock all </span></code></strong><br><br>re run <strong><code><span class=\"has-inline-color has-vivid-purple-color\">sudo rfkill list</span></code></strong> to check if the wireless has been unblocked. </p>\n\t"
+ },
+ {
+  "date": "2020-11-13",
+  "slug": "proudly-kiwis",
+  "title": "Proudly Kiwis",
+  "tags": [
+   "Networking"
+  ],
+  "html": "\n\t\t<p></p>\n\n\n</p>\n<p>Yes, we are based in New Zealand. <br>You know what that means? </p>\n<p>\n\n\n<p></p>\n\n\n</p>\n<p>It means we are NOT half way around the world. </p>\n<p>\n\n\n<p></p>\n\n\n</p>\n<p>We are just at your door steps READY to help you with whatever technical issues that you may have. <br><br>And the cool thing about Kiwis? <br>We take pride in our works. Yes we do. <br></p>\n<p>\n\n\n<p></p>\t"
+ },
+ {
+  "date": "2020-11-16",
+  "slug": "create-static-website-using-azure-storage-container-and-custom-domain",
+  "title": "Create Static Website using Azure Storage Container and custom domain",
+  "tags": [
+   "Cloud"
+  ],
+  "html": "\n\t\t\n<p>All you need is your contact info and the services you give right? </p>\n\n\n\n<p>For those who just need a simple web existence, a simple website but dont want to spend alot, Storage containers are one way to go. </p>\n\n\n\n<p>You dont need to spend much on hosting. No backend server required. <br>Abit of html, css knowledge will do. Heres how. <br></p>\n\n\n\n<span id=\"more-71\"></span>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Creating Static Website using Azure Storage and custom Domain.\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/eWcMbh9WtKY?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2020-11-21",
+  "slug": "configuring-network-on-linux-vm",
+  "title": "Configuring Network on Linux VM, updating packages",
+  "tags": [
+   "Linux"
+  ],
+  "html": "\n\t\t\n<p>Quick note on setting up Linux VMs on Hyper V. </p>\n\n\n\n<p>Step 1: Check adapters, test internet connectivity<br>First, check if the network adapters are attached. </p>\n\n\n\n<p><code><span class=\"has-inline-color has-vivid-purple-color\"><strong>ifconfig</strong> </span></code><br><br>you will see Ethernet, loopback or WiFi adapters. <br>They look like eth0, lo, wi and you should be getting private IP on those adapters. <br><br>If you do, proceed on. If you don&#8217;t, please watch my video on how to set up Virtual Switch Manager for VMs. </p>\n\n\n\n<span id=\"more-1\"></span>\n\n\n\n<p><span class=\"has-inline-color has-vivid-purple-color\"><code><strong>ping google.com</strong></code></span></p>\n\n\n\n<p>if you receive packets back, you are good to go. <br>if you don&#8217;t, proceed on with below steps to change settings in Network Manager. <br><br>Step 2: Make Changes in Network Manager</p>\n\n\n\n<p>Change directory to Network Manager. <br><br>$ <strong><code><span class=\"has-inline-color has-vivid-purple-color\">cd /etc/NetworkManager</span></code></strong></p>\n\n\n\n<p><strong><code><span class=\"has-inline-color has-vivid-purple-color\">$ ls -la </span></code></strong></p>\n\n\n\n<p>You will see <strong><span class=\"has-inline-color has-vivid-purple-color\">NetworkManager.config</span></strong> file. This is what you need to change. <br>You may need to sudo to change this. </p>\n\n\n\n<p><strong><code><span class=\"has-inline-color has-vivid-purple-color\">$ sudo nano NetworkManager.conf</span></code></strong><br><br>change managed to true and write out and exit. </p>\n\n\n\n<p><strong><code><span class=\"has-inline-color has-vivid-purple-color\">$managed=true<br>ctrl + o<br>ctrl + q</span></code></strong><br><br>Restart the Network Manager Service. </p>\n\n\n\n<pre class=\"wp-block-preformatted\"><strong><code><span class=\"has-inline-color has-vivid-purple-color\">service NetworkManager restart&nbsp;\nor \nsystemctl restart NetworkManager&nbsp;</span></code></strong></pre>\n\n\n\n<p>Do the ping test again. This time, it should be successful. </p>\n\n\n\n<p>Do the updates. It will take some time depending on your distro and updates required.<br><strong><span class=\"has-inline-color has-vivid-purple-color\"><code>sudo yum update </code></span></strong>  or     <strong><code><span class=\"has-inline-color has-vivid-purple-color\">sudo apt-get update</span></code></strong></p>\n\n\n\n<p><strong><code><span class=\"has-inline-color has-vivid-purple-color\">yum upgrade  </span></code></strong>   or       <strong><code><span class=\"has-inline-color has-vivid-purple-color\"> apt-get upgrade</span></code></strong></p>\n\n\n\n<p>Thats it, setting up network on Linux VMs. <br><br>Teza</p>\n\t"
+ },
+ {
+  "date": "2020-11-28",
+  "slug": "full-screen-on-hyperv-machine",
+  "title": "HyperV machine not running full screen",
+  "tags": [
+   "Linux"
+  ],
+  "html": "\n\t\t\n<p>Problem: After I installed Ubuntu VM in HyperV I could not get the machine to run full screen.</p>\n\n\n\n<p>Solution: Update your /etc/default/grub settings.</p>\n\n\n\n<p></p>\n\n\n\n<span id=\"more-111\"></span>\n\n\n\n<p><strong>Explanation:</strong></p>\n\n\n\n<ol class=\"wp-block-list\"><li>Start terminal</li><li>Type<br>sudo vi /etc/default/grub</li><li>Press i to enter edit mode</li><li>Change the <em>GRUB_CMDLINE_LINUX_DEFAULT=”quiet splash”</em> line to <em>GRUB_CMDLINE_LINUX_DEFAULT=”quiet splash video=hyperv_fb:1920&#215;1080”</em></li><li>Type <em>:wq </em>to save the file</li><li>Run<br>sudo update-grub</li></ol>\n\n\n\n<p>Restart your VM, enter Full Screen mode and enjoy.</p>\n\n\n\n<p></p>\n\n\n\n<p>Full Credit to :<br>https://www.donovanbrown.com/post/How-to-run-HyperV-base-Ubuntu-VM-full-screen</p>\n\t"
+ },
+ {
+  "date": "2020-12-17",
+  "slug": "hyperv-not-connected-to-internet",
+  "title": "Hyper V not connected to the internet",
+  "tags": [
+   "Virtualization"
+  ],
+  "html": "\n\t\t\n<p>Are you having issues with Hyper-V not connected to internet?<br>There could be a few reasons.<br>But the most likely issue is with your Virtual Switch. <br><br>Here is a tutorial I created on how to set up your virtual switch to get internet connection on your VM. <br>If you find this video helpful, please like and subscribe. <br>I have more contents to share. </p>\n\n\n\n<span id=\"more-137\"></span>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Set up Internet Connection on Hyper V VMs.\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/qk4Gv8IdOxo?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2020-12-20",
+  "slug": "enrolling-devices-in-azure-endpoint-manager",
+  "title": "Enrolling Devices in Azure Endpoint Manager",
+  "tags": [
+   "Cloud"
+  ],
+  "html": "\n\t\t\n<p>Sorry guys for the background noise and crappy earphone mic.<br>I was thinking about re doing this video, but then again I am too lazy for that, maybe you can mute this and just watch the video as a reference. 😛</p>\n\n\n\n<span id=\"more-130\"></span>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Enrolling devices in Endpoint Manager (Intune)\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/Kmz6-ameQZs?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2020-12-30",
+  "slug": "elementor-1840",
+  "title": "No more RTMP support on AWS",
+  "tags": [
+   "Cloud"
+  ],
+  "html": "\n\t\t<p><img decoding=\"async\"  alt=\"\" loading=\"lazy\" width=\"1024\" height=\"537\"></p>\n<p>AWS discontinuing RTMP by tomorrow.</p>\n<p>See below links for more information &#8211;</p>\n<blockquote><p><a href=\"http://AWS has a long history where we do not deprecate AWS service functionality unless for security reasons or under unusual circumstances. In 2017, Adobe announced the end-of-life for Flash will be December 31, 2020. In addition to Adobe, many of the most widely used internet browsers are also discontinuing Flash support in 2020. As a result, Amazon CloudFront will no longer support Adobe Flash Media Server and will be deprecating Real-Time Messaging Protocol (RTMP) distributions by December 31, 2020.\" target=\"_blank\" rel=\"noopener\">https://forums.aws.amazon.com/ann.jspa?annID=7356</a></p>\n<p><i>&#8220;AWS has a long history where we do not deprecate AWS service functionality unless for security reasons or under unusual circumstances. In 2017, Adobe announced the <a href=\"https://theblog.adobe.com/adobe-flash-update/\">end-of-life for Flash</a> will be December 31, 2020. In addition to Adobe, many of the most widely used internet browsers are also discontinuing Flash support in 2020. As a result, Amazon CloudFront will no longer support Adobe Flash Media Server and will be deprecating <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-rtmp.html\">Real-Time Messaging Protocol (RTMP) distributions </a> by December 31, 2020.&#8221;</i></p></blockquote>\n<blockquote><p><a href=\"http://AWS has a long history where we do not deprecate AWS service functionality unless for security reasons or under unusual circumstances. In 2017, Adobe announced the end-of-life for Flash will be December 31, 2020. In addition to Adobe, many of the most widely used internet browsers are also discontinuing Flash support in 2020. As a result, Amazon CloudFront will no longer support Adobe Flash Media Server and will be deprecating Real-Time Messaging Protocol (RTMP) distributions by December 31, 2020.\" target=\"_blank\" rel=\"noopener\">https://www.vdocipher.com/blog/rtmp-streaming-support-cdn/</a></p>\n<p><i>&#8220;RTMP Streaming Protocol is receiving declining support from Content Delivery Networks CDNs). One major demand that RTMP stream places on CDNs is the requirement of an active connection between Flash Media Player and the viewer on port 1935. This is because RTMP requires a persistent connection. On the other hand streaming protocols such as HLS, DASH and HDS require streaming over HTTP, and do not require much customization, and are easily supported by CDNs. Also, with Flash not being supported by Android and iOS, RTMP use is steadily declining.&#8221;</i></p></blockquote>\n\t"
+ },
+ {
+  "date": "2020-12-30",
+  "slug": "policy-default-for-iam-passwords",
+  "title": "Password Default policy for IAM users",
+  "tags": [
+   "Cloud"
+  ],
+  "html": "\n\t\t<p><img decoding=\"async\"  alt=\"\" loading=\"lazy\" width=\"299\" height=\"168\"></p>\n<h3>F &#8211; I &#8211; N &#8211; A &#8211; L &#8211; L &#8211; Y</h3>\n<p>Please &#8230;&#8230;.<br />\nWhy did we even have to set these password policies back in the days.<br />\nIt should have been there by default.</p>\n<p>No brainer, you use cloud, you have to put a strong password.<br />\nWithout a strong password, you must not be able to proceed.</p>\n<p>Eventually AWS made that default now.</p>\n<p>Well, better late than never.</p>\n<p><a href=\"https://aws.amazon.com/about-aws/whats-new/2020/11/aws-identity-and-access-management-introduces-new-policy-defaults-for-iam-user-passwords/\" target=\"_blank\" rel=\"noopener\">https://aws.amazon.com/about-aws/whats-new/2020/11/aws-identity-and-access-management-introduces-new-policy-defaults-for-iam-user-passwords/</a></p>\n\t"
+ },
+ {
+  "date": "2021-01-12",
+  "slug": "no-package-mysql-server-available",
+  "title": "No Package MYSQL Server Available",
+  "tags": [
+   "Cloud",
+   "Linux"
+  ],
+  "html": "\n\t\t\n<p>If you have come across an issue of installing sql server on AWS Linux AMIs, especially when you are using one of those Free Tier Eligible AMIs, well its very likely that this is the solution for you. I came across this issue and got me stuck for a little while before I found the solution somewhere on the net. The problem is that the AMIs that you are using may not have the default repos in it.</p>\n\n\n\n<span id=\"more-678\"></span>\n\n\n\n<p>Steps below.<br></p>\n\n\n\n<p><code>sudo wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm</code></p>\n\n\n\n<p><code>sudo yum localinstall mysql57-community-release-el7-11.noarch.rpm</code></p>\n\n\n\n<p><code>sudo yum install mysql-community-server</code></p>\n\n\n\n<p><code>sudo systemctl start ms systemctl status mssql-server</code></p>\n\n\n\n<p></p>\n\n\n\n<p>Here is a video tutorial on how you can fix this. <br></p>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"sql installation on Linux EC2\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/oxxej6_1Izs?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\n\n\n<p><br></p>\n\t"
+ },
+ {
+  "date": "2021-01-14",
+  "slug": "aws-virtual-private-cloud-setup",
+  "title": "AWS Virtual Private Cloud Setup",
+  "tags": [
+   "Cloud",
+   "Virtualization"
+  ],
+  "html": "\n\t\t\n<p>This is my Video tutorial on how to manually set up Virtual Private Cloud VPC on Amazon AWS. <br>This will include setting up, VPCs, Subnets, Internet Gateways, Security Policy etc. <br><br>If you like this video and want more contents like this, please like and subscribe. <br>Why not! Its just one simple click and you will not lose anything!</p>\n\n\n\n<span id=\"more-2101\"></span>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"AWS Virtual Private Cloud Setup\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/jiGXWyVSPTY?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2021-01-16",
+  "slug": "launching-ec2-instances-on-aws",
+  "title": "Launching EC2 Instances on AWS",
+  "tags": [
+   "Cloud",
+   "Virtualization"
+  ],
+  "html": "\n\t\t\n<p>After reviewing my video, when i was first accessing my DB instance from my local server, I could not access and the reason was because of the internal IP. 😛 what was I thinking, anyways its just a demo video so I hope you can forgive me with that. <br><br>Anyways, more video tutorials to come. Please like and subscribe. That will motivate me to create more videos. Cheers</p>\n\n\n\n<span id=\"more-2099\"></span>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Launching EC2 instances on AWS\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/nsOwB8E6SHc?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2021-01-17",
+  "slug": "proxy-chains",
+  "title": "Using Proxy Chains to tunnel traffic over network",
+  "tags": [
+   "Linux",
+   "Networking",
+   "Security"
+  ],
+  "html": "\n\t\t\n<p>First, install proxychains. <br><br><code>sudo apt-get update -y</code></p>\n\n\n\n<p>$ <code>sudo apt-get install -y proxychains</code><br><br>$ <code>locate proxychains</code><br></p>\n\n\n\n<p>Then change the config files. The config files are in the code below.</p>\n\n\n\n<p> <br>$ <code>nano proxychains4.conf </code><br><br>If you wish, you can add more proxy address. <br>At the bottom of the conf file, add your proxy addresses. </p>\n\n\n\n<p>Format should be <br>proxy type     IP address   Port  Username password</p>\n\n\n\n<p>Example  socks5 101.2.3.123 12356</p>\n\n\n\n<p>There are many websites which you can find proxy addresses. just search for socks proxy. </p>\n\n\n\n<p><br>Use dynamic chain and link it with Tor<br>All you need to do is just unhash the lines that you want to enable. <br><br>$ <code>service tor status</code></p>\n\n\n\n<p><code>$ service tor stop /start  </code> </p>\n\n\n\n<p><code>$ proxychains4 curl <a href=\"https://ipinfo.io/city\">ipinfo.io/city</a></code>   #this will tell you where your current location is. Check this first to make sure you are hidden. </p>\n\n\n\n<p>Now you can browse securely. </p>\n\n\n\n<p><code>$ proxychain firefox google.com</code></p>\n\n\n\n<p>You can also use proxychain with other services. You just need to run the proxychain command first. </p>\n\n\n\n<p>Example proxychain nmap 213.12.123.12 </p>\n\n\n\n<span id=\"more-694\"></span>\n\n\n\n<pre class=\"wp-block-preformatted\"><strong><span class=\"has-inline-color has-vivid-red-color\">Below is the config file for Proxychains.conf\n</span></strong>\n<code><span class=\"has-inline-color has-vivid-purple-color\"># proxychains.conf  VER 4.x\n#\n#        HTTP, SOCKS4a, SOCKS5 tunneling proxifier with DNS.\n\n\n# The option below identifies how the ProxyList is treated.\n# only one option should be uncommented at time,\n# otherwise the last appearing option will be accepted\n#\n#dynamic_chain\n#\n# Dynamic - Each connection will be done via chained proxies\n# all proxies chained in the order as they appear in the list\n# at least one proxy must be online to play in chain\n# (dead proxies are skipped)\n# otherwise EINTR is returned to the app\n#\nstrict_chain\n#\n# Strict - Each connection will be done via chained proxies\n# all proxies chained in the order as they appear in the list\n# all proxies must be online to play in chain\n# otherwise EINTR is returned to the app\n#\n#round_robin_chain\n#\n# Round Robin - Each connection will be done via chained proxies\n# of chain_len length\n# all proxies chained in the order as they appear in the list\n# at least one proxy must be online to play in chain\n# (dead proxies are skipped).\n# the start of the current proxy chain is the proxy after the last\n# proxy in the previously invoked proxy chain.\n# if the end of the proxy chain is reached while looking for proxies\n# start at the beginning again.\n# otherwise EINTR is returned to the app\n# These semantics are not guaranteed in a multithreaded environment.\n#\n#random_chain\n#\n# Random - Each connection will be done via random proxy\n# (or proxy chain, see  chain_len) from the list.\n# this option is good to test your IDS :)\n\n# Make sense only if random_chain or round_robin_chain\n#chain_len = 2\n\n# Quiet mode (no output from library)\n#quiet_mode\n\n## Proxy DNS requests - no leak for DNS data\n# (disable all of the 3 items below to not proxy your DNS requests)\n\n# method 1. this uses the proxychains4 style method to do remote dns:\n# a thread is spawned that serves DNS requests and hands down an ip\n# assigned from an internal list (via remote_dns_subset).\n# this is the easiest (setup-wise) and fastest method, however on\n# systems with buggy libcs and very complex software like webbrosers\n# this might not work and/or cause crashes.\nproxy_dns\n\n# method 2. use the old proxyresolv script to proxy DNS requests\n# in proxychains 3.1 style. requires `proxyresolv` in $PATH\n# plus a dynamically linked `dig` binary.\n# this is a lot slower than `proxy_dns`, doesn't support .onion URLs,\n# but might be more compatible with complex software like webbrowsers.\n#proxy_dns_old\n\n# method 3. use proxychains4-daemon process to serve remote DNS requests.\n# this is similar to the threaded `proxy_dns` method, however it requires\n# that proxychains4-daemon is already running on the specified address.\n# on the plus side it doesn't do malloc/threads so it should be quite\n# compatible with complex, async-unsafe software.\n# note that if you don't start proxychains4-daemon before using this,\n# the process will simply hang.\n#proxy_dns_daemon 127.0.0.1:1053\n\n# set the class A subnet number to use for the internal remote DNS mapping\n# we use the reserved 224.x.x.x range by default,\n# if the proxified app does a DNS request, we will return an IP from that range.\n# on further accesses to this ip we will send the saved DNS name to the proxy.\n# in case some control-freak app checks the returned ip, and denies to \n# connect, you can use another subnet, e.g. 10.x.x.x or 127.x.x.x.\n# of course you should make sure that the proxified app does not need\n# *real* access to this subnet. \n# i.e. dont use the same subnet then in the localnet section\n#remote_dns_subnet 127 \n#remote_dns_subnet 10\nremote_dns_subnet 224\n\n# Some timeouts in milliseconds\ntcp_read_time_out 15000\ntcp_connect_time_out 8000\n\n### Examples for localnet exclusion\n## localnet ranges will *not* use a proxy to connect.\n## note that localnet works only when plain IPv4 addresses are passed to the app,\n## the hostname resolves via /etc/hosts, or proxy_dns is disabled or proxy_dns_old used.\n\n## Exclude connections to 192.168.1.0/24 with port 80\n# localnet 192.168.1.0:80/255.255.255.0\n\n## Exclude connections to 192.168.100.0/24\n# localnet 192.168.100.0/255.255.255.0\n\n## Exclude connections to ANYwhere with port 80\n# localnet 0.0.0.0:80/0.0.0.0\n\n## RFC5735 Loopback address range\n## if you enable this, you have to make sure remote_dns_subnet is not 127\n## you'll need to enable it if you want to use an application that \n## connects to localhost.\n# localnet 127.0.0.0/255.0.0.0\n\n## RFC1918 Private Address Ranges\n# localnet 10.0.0.0/255.0.0.0\n# localnet 172.16.0.0/255.240.0.0\n# localnet 192.168.0.0/255.255.0.0\n\n### Examples for dnat\n## Trying to proxy connections to destinations which are dnatted,\n## will result in proxying connections to the new given destinations.\n## Whenever I connect to 1.1.1.1 on port 1234 actually connect to 1.1.1.2 on port 443\n# dnat 1.1.1.1:1234  1.1.1.2:443\n\n## Whenever I connect to 1.1.1.1 on port 443 actually connect to 1.1.1.2 on port 443\n## (no need to write :443 again)\n# dnat 1.1.1.2:443  1.1.1.2\n\n## No matter what port I connect to on 1.1.1.1 port actually connect to 1.1.1.2 on port 443\n# dnat 1.1.1.1  1.1.1.2:443\n\n## Always, instead of connecting to 1.1.1.1, connect to 1.1.1.2\n# dnat 1.1.1.1  1.1.1.2\n\n# ProxyList format\n#       type  ip  port [user pass]\n#       (values separated by 'tab' or 'blank')\n#\n#       only numeric ipv4 addresses are valid\n#\n#\n#        Examples:\n#\n#            \tsocks5\t192.168.67.78\t1080\tlamer\tsecret\n#\t\thttp\t192.168.89.3\t8080\tjustu\thidden\n#\t \tsocks4\t192.168.1.49\t1080\n#\t        http\t192.168.39.93\t8080\t\n#\t\t\n#\n#       proxy types: http, socks4, socks5, raw\n#         * raw: The traffic is simply forwarded to the proxy without modification.\n#        ( auth types supported: \"basic\"-http  \"user/pass\"-socks )\n#\n[ProxyList]\n# add proxy here ...\n# meanwile\n# defaults set to \"tor\"\nsocks4 \t127.0.0.1 9050\n\n</span></code></pre>\n\t"
+ },
+ {
+  "date": "2021-01-18",
+  "slug": "cannot-delete-s3-buckets-using-root-access",
+  "title": "Cannot Delete S3 Buckets using Root Access",
+  "tags": [
+   "Cloud"
+  ],
+  "html": "\n\t\t\n<p>Lately, I have been doing some testings with AWS Elastic Beanstalk and came across this issue where I could not delete the S3 bucket even with my root account. <br><br>It comes up with the message saying </p>\n\n\n\n<p><em><code>\"Insufficient permissions to delete bucketAfter you or your AWS admin have updated your IAM permissions to allow s3:DeleteBucket, choose delete bucket\" </code></em><br><br>The solution is to change the bucket policy. <br></p>\n\n\n\n<span id=\"more-134\"></span>\n\n\n\n<p><br>Select the bucket, go to Permissions tab. <br>Scroll down to Bucket Policy and Edit. <br><br>Locate this bit, and change the Effect from Deny to Allow. This should allow you to delete the bucket again. <br></p>\n\n\n\n<p><code><span class=\"has-inline-color has-vivid-purple-color\">{<br>\"Sid\": xxxxxxxxx,<br>\"Effect\": \"Deny\",<br>\"Principal\": {<br>\"AWS\": \"*\"<br>},<br>\"Action\": \"s3:DeleteBucket\",<br>\"Resource\": xxxxxxxxxx<br>}</span></code></p>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Cannot delete S3 bucket using root account\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/f8zn6nVXm_4?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\n\n\n<p>Cheers</p>\n\n\n\n<p>Teza</p>\n\t"
+ },
+ {
+  "date": "2021-01-19",
+  "slug": "300-aws-credit",
+  "title": "Apply for $300 AWS Credit with AWS Proof of Concept Program",
+  "tags": [
+   "Cloud",
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>Yes Amazon is giving away $300 credit with Proof of Concept Program. <br>Read on below from AWS and see if you are eligible for the application. </p>\n\n\n\n<p>Amazon Web Services wants to help your business scale and grow with low cost, easy to use cloud products and services.&nbsp; The AWS Proof of Concept Program provides a $300 credit to small businesses to quickly get started and test AWS against their specific IT and business requirements by subsidizing a proof of concept. More than a million active customers, from&nbsp;<a href=\"https://aws.amazon.com/solutions/case-studies/slack/\" target=\"_blank\" rel=\"noreferrer noopener\">Slack</a>&nbsp;to&nbsp;<a href=\"https://aws.amazon.com/solutions/case-studies/general-electric/\" target=\"_blank\" rel=\"noreferrer noopener\">GE</a>, use AWS Cloud solutions to deliver flexibility, scalability, and reliability.&nbsp;Join them and start scaling your business with AWS today.</p>\n\n\n\n<p>To qualify, you must have:</p>\n\n\n\n<ul class=\"wp-block-list\"><li>A valid AWS account, with up-to-date billing information&nbsp;<br>(reseller accounts do not qualify)</li><li>Not previously received more than $200 of AWS promotional credit</li><li>A sufficient business case and proof of concept to test using the credits</li><li>No linked accounts</li><li>Credits valid for 6 months</li></ul>\n\n\n\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"649\" height=\"563\"  alt=\"\" class=\"wp-image-2125\" /></figure>\n\t"
+ },
+ {
+  "date": "2021-01-19",
+  "slug": "changing-dns-in-linux",
+  "title": "Changing DNS in Linux",
+  "tags": [
+   "Linux",
+   "Networking"
+  ],
+  "html": "\n\t\t\n<p>For whatever reason, you want to change your DNS, you need to change it at resolv.conf<br><br>First change your directory to /etc.<br>cd /etc<br><br>if you type in ls -l, you will see resolv.conf file. <br><br>you have to sudo or su to make changes <br><br>sudo nano resolv.conf <br><br>if there is existing dns, you can hash it out. Just put # in front of the address<br><br>and then type in the new nameservers <br><br>you can use openDNS, Googles DNS or any DNS that you prefer. <br><br>OpenDNS 1: 208.67.222.222<br>OpenDNS 2:&nbsp;208.67.220.220<br><br>ctrl + O<br>Enter </p>\n\n\n\n<p>ctrl +x </p>\n\t"
+ },
+ {
+  "date": "2021-01-21",
+  "slug": "ways-to-run-kali-linux",
+  "title": "Different ways to run Linux for non &#8211; linux users",
+  "tags": [
+   "Linux",
+   "Security"
+  ],
+  "html": "\n\t\t\n<p>For many users out there, Linux may not be their main OS.<br>This may be because of a few reasons &#8211;</p>\n\n\n\n<p>Most computers you buy come with Windows Pre installed.<br>Your Job offeres you a laptop with Windows OS pre installed.<br>The worst of all &#8211; Intimidation (probably seen codes and command lines and dont know what they are all about)<br>Linux is not very hard indeed. These days, there are different Linux distributions that looks alot like Windows interfaces.<br><br>And the best of all, unlike Windows, Linux is highly customizable.</p>\n\n\n\n<p>These are the few ways you can run Linux </p>\n\n\n\n<ol class=\"wp-block-list\"><li>Fresh install on Standalone computer</li><li>Dual Boot alongside another OS</li><li>Virtual Machines such as Virtual Box or VMWare or Windows Hyper-V </li><li>Windows Subsystem for Linux</li><li>Cloud instances </li><li>Live images</li></ol>\n\n\n\n<p><br>1. Fresh install may not be an option for beginners. There may be issues with drivers and pre configs, backups etc &#8211; depending on the Linux distro you want to use. <br>There are some hardware that come with Linux pre installed. Like System 76. Its got PopOS and I hear good things about those devices. <br><br>2. Dual boot although dual boot is my preferred choice of installing, you may need to consider hard ware limitation, legacy support, bootloader etc. This may be for more advanced users. <br><br>3. With Virtual Machines, you are sharing resources with host machine. There are different Virtualization engines out there. You can simply install one, download the Linux image and run on it. It may be one of the easiest way when you start to migrate to Linux.  </p>\n\n\n\n<p>4. <strong>WSL</strong> provides a Linux-compatible kernel interface developed by Microsoft and allows a user to chose a Linux distribution to install from the Microsoft Store. Since it can be easily downloaded from Microsoft Store, within a few clicks, you can try a taste of linux. <br>If you try to locate the path, C:\\Users\\AppData\\Local\\Packages\\YourLinux, you will get a better idea of what its doing. You will also not find wireless interfaces in WSL. So you will need an external wifi adapter for doing some wifi tests. </p>\n\n\n\n<p>5. Cloud VMs. If you are already using some cloud services, which in these days many offices are, you may be able to try installing cloud instances and try linux there. <br><br>6. Most modern Linux distros these days come with Live images. you can install it on any USB device, and plug it into your laptop and try your flavor of linux before you are actually installing it. It may be the easiest way to try out different flavors of Linux. </p>\n\n\n\n<p><br>Regards<br>Teza</p>\n\n\n\n<p></p>\n\t"
+ },
+ {
+  "date": "2021-02-02",
+  "slug": "wireless-troubleshooting-on-linux-applies-for-kali-linux-and-parrot-os-with-realtek-chipset",
+  "title": "Wireless Troubleshooting on Linux (applies for Kali linux and Parrot OS) with Realtek chipset",
+  "tags": [
+   "Linux",
+   "Networking"
+  ],
+  "html": "\n\t\t\n<p>After installing Parrot Security OS, I was not able to connect to wifi anymore. The reason being Parrot OS not supporting my laptop&#8217;s Realtek wifi chipset.</p>\n\n\n\n<p>Long story short and get to the troubleshooting steps, that got me going.<br><br><strong>ifconfig</strong><br>See if your wifi interface is up, normally you should see a loopback interface, LAN interface and a WLAN interface.<br><br><strong>lspci</strong><br>Check your chipset model. Below is my wifi card. If you see something similar but WLAN interface is not showing up on ifconfig, then its most likely the driver issue.</p>\n\n\n\n<p>03:00.0 Network controller: Realtek Semiconductor Co., Ltd. RTL8821CE 802.11ac PCIe Wireless Network Adapter<br><br><br><strong>Temporary internet connection</strong><br>You will need an Internet connection<br>I know it sounds silly when your WLAN interface is not showing up, but trust me its alot easier to try to connect to internet first. Get a wifi adapter or an Ethernet cable to connect to the internet first. </p>\n\n\n\n<p></p>\n\n\n\n<p><strong>Step 5 – Disable Secure Boot in Bios</strong></p>\n\n\n\n<p>reboot your computer, in Bios configuration, Enable Legacy and disable Secure Boot.<br>Save and Exit. Depending on your Laptop make, F key will be different. For HP, it is F10.</p>\n\n\n\n<p><br><strong><code>Git Clone driver for Linux </code></strong><br>sudo git clone <a href=\"https://github.com/tomaspinho/rtl8821ce\">https://github.com/tomaspinho/rtl8821ce</a></p>\n\n\n\n<p><strong><code>change to download folder </code></strong><br>cd rtl8821ce<br><br><strong><code>Change permissions</code></strong><br>chmod +x dkms-install.sh<br>chmod +x dkms-remove.sh<br><strong><code><br>Run the Installer </code></strong><br>sudo  bash dkms-install.sh</p>\n\n\n\n<p><strong><code>Reboot your computer </code></strong><br><br></p>\n\t"
+ },
+ {
+  "date": "2021-02-12",
+  "slug": "my-journey-in-python-or-any-programming-as-a-non-programmer",
+  "title": "My Journey in Python (or any programming) as a non-Programmer",
+  "tags": [
+   "Programming"
+  ],
+  "html": "\n\t\t\n<p>Python knowledge these days is kinda like a must. Because Python is everywhere and has many uses. Bonus points for you if you have this knowledge.<br><br>Disclaimer : This is my experience as a non-programmer learning how to program. My job has never been a Programmer.<br>I did Networks, Linux, Surveillance, VoIPs throughout my career but never been much into programming.</p>\n\n\n\n<p>So I needed to learn Python. What did I do?</p>\n\n\n\n<p>First I tried Video Tutorials, I watched a couple of them, Youtube Tutorials, bought some Udemy tutorials and so on. Giving 1 &#8211; 3 hours a day, I would complete each series in less than a week.<br>Was I able to program good enough? Of course Not! I had a basic knowledge and grasp about how functions work, how to use libraries etc. Not that the instructors don&#8217;t explain well, the instructors explained very well, I also coded along, but my point is, I had been missing a gap of real life programming.<br><br>Not satisfied, I moved onto READING beginners tutorials again. There were many tutorials with examples on how to use loops, data sets etc. Different instructors used different approach. I tried different IDEs, text editors. Theoretically, I thought I knew how to code, but in reality, I could not jump much higher than simple basic programs. <br><br>The thing about Python is it&#8217;s widely used different sets of applications. Python is everywhere. Realistically what you want to learn is Real life applications. You can start with printing out tuples and simple loops and operators, but eventually you need to jump onto the REAL codes. I mean the REAL CODES. Not just tic-tac-toe games. <br><br>So I decided what I wanted to learn. I wanted to build a small camera app. I have a knowledge about Cloud and CCTV networks so I thought I would build a program based on that. But I have to admit, I did not build apps from scratch.<br><br>What I did was I Reverse Engineered. I tried to get some source codes from actual working programs, I learned how they worked, learned what each buttons did, and I tried to break the code. Removed some lines, added some lines. Got some more programs, extracted bits out of it, combined in the first program. Installed Libraries and modules. Tried to compile and make them work. <br><br>I simply thought rather than myself writing buggy codes and spending hours and hours, its better to learn from more cleaner, well-written codes by more advanced programmers. The more I broke, the more I understood how each lines of codes worked. I thought that was a better learning curve, at least for me. (Again, as a non-programmer) <br><br>Maybe if you have ever been stuck on learning programming, you can try my approach. It will not make you the best programmer but it might get you somewhere where you can start. It may even be a short cut for you to become the best programmer. <br><br>Regards<br><br>Teza<br><br><br></p>\n\n\n\n<p><br><br></p>\n\n\n\n<p><br><br><br><br><br><br><br> <br><br><br></p>\n\n\n\n<p><br><br><br><br><br><br></p>\n\t"
+ },
+ {
+  "date": "2021-03-17",
+  "slug": "usb-drive-shrink-in-size-how-to-fix",
+  "title": "USB drive shrink in size how to fix",
+  "tags": [
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>Recently I have had some USB sticks which volumes shrank. <br>These are some of the snapshots of how my USB drive looks like. <br>It is actually supposed to be 16 GB drive, however showing wrong size. <br>If you have similar issue, read on. <br><br>Below is how it shows on My PC. </p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"591\" height=\"149\"  alt=\"\" class=\"wp-image-2168\" /></figure>\n\n\n\n<p><br>Below is how it shows on disk management. </p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"649\" height=\"99\"  alt=\"\" class=\"wp-image-2167\" /></figure>\n\n\n\n<p><br><br>Below is a fix to USB drives showing wrong size. <br><br>1) Open Command Prompt as an administrator. Once DISKPART is opened, type in below commands colored in <strong><em><code><span class=\"has-inline-color has-vivid-red-color\">RED</span></code></em></strong>. <br>2) <code><span class=\"has-inline-color has-vivid-red-color\">diskpart  </span></code><br>3)<strong><em><code> </code></em></strong><span class=\"has-inline-color has-vivid-red-color\"><strong><em><code>list disk</code></em></strong> </span> you will see a list of disks currently attached. Its very important you have to make sure you select the right disk.<br>4) in my case I had to type :  <span class=\"has-inline-color has-vivid-red-color\"><em><strong><code>select Disk 2 </code></strong></em></span><br>5) <code><span class=\"has-inline-color has-vivid-red-color\"><strong><em>clean</em></strong></span></code><br>6) <em><strong><code><span class=\"has-inline-color has-vivid-red-color\">create partition primary </span></code></strong></em><br>7) <em><strong><code><span class=\"has-inline-color has-vivid-red-color\">list partition</span></code></strong></em><br>8)<span class=\"has-inline-color has-vivid-cyan-blue-color\"> </span><strong><em><span class=\"has-inline-color has-vivid-red-color\"><code>format fs=NTFS</code> </span></em></strong><span class=\"has-inline-color has-vivid-cyan-blue-color\"> </span>      (let it complete formatting, it normally takes a few minutes)<br>Once done, it will show correct disk size of your USB. </p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"660\" height=\"665\"  alt=\"\" class=\"wp-image-2169\" /></figure>\n\n\n\n<p></p>\n\t"
+ },
+ {
+  "date": "2021-03-18",
+  "slug": "installing-minikube-on-linux",
+  "title": "Installing Minikube on Linux",
+  "tags": [
+   "Virtualization"
+  ],
+  "html": "\n\t\t\n<p>To put in a simplest way, Minikube is a compact version of Kubernetes. Minikube -&gt; Mini Kubernetes <br>Instead of having Master &#8211; Slave nodes set up in Kubernetes, Minikube will have all components installed in one single node cluster.<br>Due to limitation of your infrastructure and resources or if you just want to trial out your Kubernetes clusters, Minikube is the way to go. <br><br>Minikube will have Kubernetes Features such as &#8211; <br>&#8211; Config Maps, Secrets<br>&#8211; Container Runtime : Docker<br>&#8211; CNI for pod networking <br>&#8211; Ingress <br>&#8211; Dashboard  <br><br>Below is a set up guide for Minikube on MX Linux. </p>\n\n\n\n<p>$ uname -a<br>Linux mx 5.10.0-5mx-amd64 #1 SMP Debian 5.10.26-1~mx19+1 (2021-04-01) x86_64 GNU/Linux<br><br>1. Update Linux <br>Sudo apt update <br></p>\n\n\n\n<p>2. Install KVM  ( any kind of Hypervisor, or you can also install on docker) <br>Link on how to install KVM <br>https://tutorialforlinux.com/2020/05/19/step-by-step-kvm-mx-linux-19-installation-guide/4/<br><br>3. Download and install Minikube (Minikube has Kubectl dependency, so you will need to install kubectl first) <br>Minikube reference : https://minikube.sigs.k8s.io/docs/<br><br>4. Install Kubectl command line <br><a href=\"https://kubernetes.io/docs/tasks/tools/\">https://kubernetes.io/docs/tasks/tools/</a></p>\n\n\n\n<p>After all components are installed, you can now start Minikube .. <br>Simply use the command : minikube start <br>or just type in the command line minikube and it will give you the list of available commands. <br><br>To run minikube in hypervisor &#8211; <br>minikube start &#8211;vm-driver=kvm <br>In my case, KVM or any hypervisor you are going to use. <br><br>List of available drivers &#8211; <br>https://minikube.sigs.k8s.io/docs/drivers/<br></p>\n\n\n\n<ul class=\"wp-block-list\"><li><a href=\"https://minikube.sigs.k8s.io/docs/drivers/docker/\">Docker</a> &#8211; container-based (preferred)</li><li><a href=\"https://minikube.sigs.k8s.io/docs/drivers/kvm2/\">KVM2</a> &#8211; VM-based (preferred)</li><li><a href=\"https://minikube.sigs.k8s.io/docs/drivers/virtualbox/\">VirtualBox</a> &#8211; VM</li><li><a href=\"https://minikube.sigs.k8s.io/docs/drivers/none/\">None</a> &#8211; bare-metal</li><li><a href=\"https://minikube.sigs.k8s.io/docs/drivers/podman/\">Podman</a> &#8211; container (experimental)</li><li><a href=\"https://minikube.sigs.k8s.io/docs/drivers/ssh/\">SSH</a> &#8211; remote ssh</li></ul>\n\n\n\n<p>Useful commands &#8211; <br>kubectl cluster-info<br>kubectl config view<br>kubectl get nodes<br>kubectl get pod -o wide   to get more information of the pods <br>kubectl version<br>minikube status<br>minikube dashboard &#8211;url    to access Kubernetes dashboard </p>\n\n\n\n<p>You will need minikube commands only at the beginning. The rest is the same as using normal kubernetes, you just need to use kubectl command. <br><br>Regards<br><br>Teza<br><br></p>\n\t"
+ },
+ {
+  "date": "2021-03-25",
+  "slug": "e-package-aptitude-has-no-installation-candidate",
+  "title": "E: Package aptitude has no installation candidate",
+  "tags": [
+   "Linux"
+  ],
+  "html": "\n\t\t\n<pre class=\"wp-block-code\"><code>sudo add-apt-repository \"deb http://archive.ubuntu.com/ubuntu/ trusty main restricted universe multiverse\"\nsudo add-apt-repository deb http://archive.ubuntu.com/ubuntu/ trusty-security main restricted universe multiverse \nsudo add-apt-repository \"deb http://archive.ubuntu.com/ubuntu/ trusty-updates main restricted universe multiverse\" \nsudo add-apt-repository  \"deb http://archive.ubuntu.com/ubuntu/ trusty-proposed main restricted universe multiverse\" \nsudo add-apt-repository  \"deb http://archive.ubuntu.com/ubuntu/ trusty-backports main restricted universe multiverse\" \n\n# Then install\n\nsudo apt-get install aptitude</code></pre>\n\t"
+ },
+ {
+  "date": "2021-03-26",
+  "slug": "zenmap-installation",
+  "title": "Zenmap Installation in Debian using ALIEN package converter",
+  "tags": [
+   "Linux",
+   "Security"
+  ],
+  "html": "\n\t\t\n<p>If you are familiar with Security tools or Penetration testing, you definitely must have heard of Nmap. <br><br>Zenmap is a GUI of Nmap. <br><br>However it is no longer included in later version of Security testing OSs. <br>Below is an instruction on how to install it on Debian machines. <br><br>1) Download the latest RPM package at https://nmap.org/download.html<br>Optional <a href=\"https://nmap.org/zenmap/\">Zenmap GUI</a> (all platforms): <a href=\"https://nmap.org/dist/zenmap-7.91-1.noarch.rpm\">zenmap-7.91-1.noarch.rpm</a></p>\n\n\n\n<p>2) Note it is RPM package, so you will need to convert it to install on Debian. For that,  you will need a package converter called ALIEN. </p>\n\n\n\n<p>man alien &gt;&gt; alien is a program that converts between Red Hat rpm, Debian deb, Stampede slp, Slackware tgz, and Solaris pkg file formats. If you want to use a package from another linux distribution than the one you have installed on your system, you can use alien to convert it to your preferred package format and install it.</p>\n\n\n\n<p>3) Latest version of alien (alien_8.95) seems to have a glitch when installing so, if you happened to have installed that, you will need to uninstall and downgrade to alien_8.90.</p>\n\n\n\n<p>Download link below. <br>http://archive.ubuntu.com/ubuntu/pool/main/a/alien/alien_8.90_all.deb</p>\n\n\n\n<p>4) Install using your package manager or command line below.  <br>dpkg -i alien_8.90_all.deb<br><br>5) Convert your Zenmap RPM package that you downloaded to .deb<br>sudo alien zenmap-7.91-1.noarch.rpm<br><br>6) Now you will get the .deb package. Install it. <br>sudo dpkg -i zenmapconvertedfile.deb <br><br>7) Thats it. Now you can run your Zenmap on your Debian. <br><br></p>\n\n\n\n<p></p>\n\n\n\n<pre class=\"wp-block-preformatted\"></pre>\n\n\n\n<p></p>\n\n\n\n<p></p>\n\n\n\n<p></p>\n\n\n\n<p><br><br></p>\n\n\n\n<p></p>\n\t"
+ },
+ {
+  "date": "2021-04-02",
+  "slug": "choosing-the-right-wireless-cards-for-wlan-testings",
+  "title": "wifi card with monitor mode and packet injections",
+  "tags": [
+   "Linux",
+   "Networking",
+   "Security"
+  ],
+  "html": "\n\t\t\n<p>When you do Wireless pen-testings, you want to use these tools. <br>airmon-ng<br>airodump-ng <br>aireplay-ng <br><br>Basically what that means is you want your wireless cards to be able to perform these tasks.<br>Change monitor mode<br>Packet capturing<br>Packet Injection.<br><br>If you want to go fancier, you might also want to have a look at TX gain, band etc but nevermind that for now. </p>\n\n\n\n<p>Not all wireless cards support above functions. <br><br>And its hard to tell if you get the right wireless adapter, because there are many different wifi adapters brands out there, but you need to find one with the right chipset.<br><br>Here is a link for you to consult with. See if you wireless card has the right chipset. <br><a href=\"https://www.kali.org/docs/nethunter/wireless-cards/\">https://www.kali.org/docs/nethunter/wireless-cards/</a><br>It will help you to find the right wireless cards, but sometimes you can get lucky even if your card is not on that list.  <br><br>For me, I have a built in Relatek chipset, which is not listed in the link above, but does all the required tasks to perform the wifi testing. <br>I also happened to buy a TP-Link TL-WN722N which happens to be version 2/3 (only version 1 has the right chipset) but I heard there is a way to get it working with different driver.<br><br>So, the best way to get the right wireless card, you need to find the right chipset . Do a bit of research on the card that you have or you are buying. <br>You wont know what chipset it uses, so you have to dig a bit into that as well. <br><br>use lspci to find out what chipset installed for your wireless<br>use lsusb to find out which chipset your wifi adapter uses. <br><br>Start off by changing to monitor mode and see if monitor mode is supported. Then carry on with other tools. <br>iwconfig wlan0 mode monitor <br><br>man info for the tools I mentioned earlier &#8211; </p>\n\n\n\n<p><em>airmon-ng This script can be used to enable monitor mode on wireless interfaces. It may also be used to go back from monitor mode to managed mode. Entering the airmon-ng command without parameters will show the interfaces status. It can also list/kill programs that can interfere with the wireless card operation.</em><br><br><em>airodump-ng is used for packet capturing of raw 802.11 frames for the intent of using them with aircrack-ng. If you have a GPS receiver connected to the computer, airodump-ng is capable of logging the coordinates of the found access points. Additionally, airodump-ng writes out a text file containing the details of all access points and clients seen.</em><br><br><em>aireplay-ng is used to inject/replay frames. The primary function is to generate traffic for the later use in aircrack-ng for cracking the WEP and WPA-PSK keys. There are different attacks which can cause deauthentications for the purpose of capturing WPA handshake data, fake authentications, Interactive packet replay, hand-crafted ARP request injection and ARP-request reinjection. With the packetforge-ng tool it&#8217;s possible to create arbitrary frames.</em></p>\n\n\n\n<p><br>Cheers</p>\n\n\n\n<p>Teza</p>\n\t"
+ },
+ {
+  "date": "2021-04-03",
+  "slug": "how-to-change-default-password-on-huawei-ont-hs8545m5",
+  "title": "Changing Huawei ONT HS8545M5 password with MD5 and SHA256 hashes",
+  "tags": [
+   "Networking"
+  ],
+  "html": "\n\t\t\n<p>Its always good to change the default password of your Network Devices. <br>Below is the instruction on how to change the default password for your Huawei ONT.  <br>It works for Huawei ONT model H545M5 but I am sure it works the same of other Huawei ONTs as well. <br></p>\n\n\n\n<p></p>\n\n\n\n<ol class=\"wp-block-list\"><li>First of all, from your browser, you need to go to router&#8217;s IP. The default should be 192.168.100.1 <br>If that doesnt work, do the IP scan first. </li><li>Then you need to know the default username and password. Default for HS8545M5 is <br>Account : telecomadmin<br>Password : admintelecom<br><img decoding=\"async\" width=\"150\" height=\"77\" class=\"wp-image-2183\" style=\"width: 150px;\"  alt=\"\" /></li><li>Once logged in, navigate to System Tools &gt; Configuration File<br>Download the configuration file <br>You will download hw_ctree.xml file<br>** Before making any changes, its a good idea to save the back up of your configuration file.  ***<br><br><img decoding=\"async\" width=\"150\" height=\"64\" class=\"wp-image-2184\" style=\"width: 150px;\"  alt=\"\" /></li><li>Open with any text editor and search for Username and Password fields.<br>Copy the password hash just in case something goes wrong.  <br><img decoding=\"async\" width=\"150\" height=\"56\" class=\"wp-image-2186\" style=\"width: 150px;\"  alt=\"\" /><br></li><li>Huawei devices uses two step hashes. MD5 and SHA256. <br>If you are a Linux user, use below commands to create hashes 5  new password. <br>OR <br>You can also use online has converters from below link. <br><a href=\"https://www.freeformatter.com/md5-generator.html\">https://www.freeformatter.com/md5-generator.html</a><br><br>A. First convert your plain text password to MD5 and then convert your MD5 to SHA256 hash. <br><img loading=\"lazy\" decoding=\"async\" width=\"150\" height=\"56\" class=\"wp-image-2185\" style=\"width: 150px;\"  alt=\"\" /><br></li></ol>\n\n\n\n<p>──╼ $<strong>echo -n newpasswd | md5sum</strong></p>\n\n\n\n<p><em>e08df5d370e3a10fb6a005763877b60d &#8211;</em></p>\n\n\n\n<p>$# Now Convert <em>e08df5d370e3a10fb6a005763877b60d</em> to SHA256</p>\n\n\n\n<p>└──╼ $<strong>echo -n e08df5d370e3a10fb6a005763877b60d | sha256sum</strong></p>\n\n\n\n<p><em>9be816fc0bf890f4700b60e8ecf1102deeb66fc9c54475d74570126d1e9586f3</em> &#8211;</p>\n\n\n\n<p>With your new SHA256 hash, update your config text file and upload config text file to your ONT. <br>Reboot the ONT and login with the new password. <br><br>Mind you again , its always a good idea to keep the backup of your config file in case something goes wrong. <br><br>Cheers<br>Teza</p>\n\n\n\n<p></p>\n\t"
+ },
+ {
+  "date": "2021-04-26",
+  "slug": "linux-new-beginners-guide",
+  "title": "L  I  N  U  X &#8211; L  I  N  U  X &#8211; L  I  N  U  X ! ! !  New Beginner&#8217;s Guide",
+  "tags": [
+   "Linux",
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>Here is my advise on Windows users if you want to try Linux out for the first time. <br>This will be a series of videos to help you from Linux total beginner to Power user level. <br>So If you like my videos and find them interesting, please Like and Subscribe my channel. <br><br>Why not! its just one simple click and you will get all my tech notes tutorials for free!<br><br></p>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Try Linux Part1\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/tUnRuO7G_oY?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2021-05-29",
+  "slug": "wireshark-capturing-methods",
+  "title": "Wireshark Capturing methods",
+  "tags": [
+   "Networking",
+   "Security"
+  ],
+  "html": "\n\t\t\n<p>There are different ways you can capture Network traffic using Wireshark. <br>1) Locally on host interface<br>2) Wire Tapping <br>3) Port Mirroring or SPAN <br></p>\n\n\n\n<p>1) Simplest way of capturing traffic from local traffic (your own computer).<br>Just select the interface that you want to monitor and hit RUN. Nothing is simpler.</p>\n\n\n\n<figure class=\"wp-block-image size-large is-resized\"><img fetchpriority=\"high\" decoding=\"async\"  alt=\"\" class=\"wp-image-2236\" width=\"588\" height=\"332\" /></figure>\n\n\n\n<p><strong>2) Wire Tapping</strong><br>Another sneaky way of capturing the traffic is to tap the wire.<br>Instead of Network devices connected directly to each other, simply put a device in between. <br>Devices like below will do the job. Connect to this device with your wireshark computer and start capturing. </p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"425\" height=\"352\"  alt=\"\" class=\"wp-image-2235\" /></figure>\n\n\n\n<p><br><strong>3) Port Mirroring</strong><br>Switchport analyzer or SPAN is feature on Cisco switches where you can forward the captured packets from one interface to another for monitoring and analyzing. <br>Its simple to set up, on the device you want to set up span, configure as per below. in below config, fa0/1 will be the interface we want to capture and the packets will be forwarded to fa0/24. A Wireshark PC will be connected to fa0/24.<br><br>#config t<br>#monitor session 1 source int fa0/1 both<br>#monitor session 1 destination int fa0/24 <br>#do show monitor <br><br>If you want to read more about SPAN, below is a link from Cisco on it. <br>https://www.cisco.com/assets/sol/sb/Switches_Emulators_v2_3_5_xx/help/250/index.html#page/tesla_250_olh/span_overview.html</p>\n\n\n\n<blockquote class=\"wp-block-quote is-layout-flow wp-block-quote-is-layout-flow\"><p><code>The SPAN feature, which is sometimes called port mirroring or port monitoring, selects network traffic for analysis by a network analyzer. The network analyzer can be a Cisco SwitchProbe device or other Remote Monitoring (RMON) probes. Port mirroring is used on a network device to send a copy of network packets, seen on a single device port, multiple device ports, or an entire VLAN, to a network monitoring connection on another port on the device. This is commonly used when monitoring of network traffic, such as for an intrusion-detection system, is required. A network analyzer, connected to the monitoring port, processes the data packets. The device can mirror up to four interfaces per session.A packet, which is received on a network port and assigned to a VLAN that is subject to mirroring, is mirrored to the analyzer port even if the packet was eventually trapped or discarded. Packets sent by the device are mirrored when Transmit (Tx) mirroring is activated.Mirroring does not guarantee that all traffic from the source port(s) is received on the analyzer (destination) port. If more data is sent to the analyzer port than it can support, some data might be lost.</code></p></blockquote>\n\t"
+ },
+ {
+  "date": "2021-05-30",
+  "slug": "installing-pyqt5-on-linux",
+  "title": "Installing PyQt on Linux",
+  "tags": [
+   "Linux",
+   "Programming"
+  ],
+  "html": "\n\t\t\n<p>Python by itself is a strong Programming Language but if you want more than lines of codes and Grphical User Interface for users to interact with, you need a GUI framework. <br>PyQt is one of the GUI frameworks for Python Developers. <br>Qt by itself is a set of C++ libraries and tools. PyQt is Python binding to work with Qt. <br><br>Below is some of the guidelines installing PyQt5 on Debian Linux. <br>In some Linux Distros where you have two different versions of Python, 2.7 and 3, make sure you use Python3. <br>Python 2.7 is not officially supported past 2020 anyways so its a good idea to stick with Python3. <br><br><strong>Check Python Version </strong><br><br><em><code><span class=\"has-inline-color has-vivid-red-color\">$python3 --version</span></code></em><br>it should show something like <br><em><code><span class=\"has-inline-color has-vivid-red-color\">$python 3.7.3</span></code></em><br>if you are not already on Python 3.7, install the latest<br><code><span class=\"has-inline-color has-vivid-red-color\">$sudo apt install python 3.7</span></code><br><br><strong>Installation</strong></p>\n\n\n\n<p><code><em><span class=\"has-inline-color has-vivid-red-color\">$pip3 install --user pyqt5<br>$sudo apt-get install python3-pyqt5<br>$sudo apt-get install pyqt5-dev-tools<br>$sudo apt-get install qttools5-dev-tools</span></em></code></p>\n\n\n\n<p><br>To test run, start by importing modules from PyQt5 &#8211;<br><em><code><span class=\"has-inline-color has-vivid-red-color\">from PyQt5 import QtCore, QtGui, QtWidgets </span></code></em><br><br>Happy Coding<br>Regards</p>\n\n\n\n<p>Teza <br></p>\n\n\n\n<p></p>\n\t"
+ },
+ {
+  "date": "2021-06-04",
+  "slug": "poe-over-2000-meters-truth-or-a-myth",
+  "title": "POE over 2000 feet, Truth or a myth?",
+  "tags": [
+   "Networking"
+  ],
+  "html": "\n\t\t\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Ethernet: True or False (NVT Phybridge LRE)\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/Y8G-SleiyUU?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2021-06-20",
+  "slug": "iaac-and-my-weapon-of-choice",
+  "title": "IaaC and my weapons of choice",
+  "tags": [
+   "Cloud",
+   "Virtualization"
+  ],
+  "html": "\n\t\t\n<p>With Infrastructure as a Code IaaC, you can manage any infrastructure such as Network, Servers, Storage and Applications. There are many common IaC tools. Although you can use any combination of these tools to create similar solutions, these are strength in each tools and these are my preferences to achieve different goals. </p>\n\n\n\n<figure class=\"wp-block-image size-large is-style-rounded\"><img fetchpriority=\"high\" decoding=\"async\" width=\"624\" height=\"200\"  alt=\"\" class=\"wp-image-2424\" /></figure>\n\n\n\n<p><strong>Image Templates </strong><br>You need image templates to create custom images of a Virtual Image or Container.<br>Then you will need software and dependencies installed on it. My weapon of Choice &#8211; Docker<br><br><strong>Configuration Management</strong> <br>Ansible &#8211; the strength of this tool is that it is Idempotent. There is Ansible Playbook will which will check with repository. You can run the code multiple times and every time you run the code, it will only make changes to the difference and bring the code to defined state. <br><br><strong>Provisioning</strong> <strong>Tools</strong> <br>Terraform &#8211; This Hashicorp tool supports almost every infrastructure and it can be set up on many platforms, AWS, VMware, Azure, you name it. <br><br>Cloud Formation &#8211; simply because it is AWS proprietary. If your job has alot to do with AWS, Cloud Formation is the way to go. <br><br>Teza</p>\n\t"
+ },
+ {
+  "date": "2021-06-21",
+  "slug": "time-for-the-new-technology-to-use-in-your-next-website",
+  "title": "My Video Tutorials",
+  "tags": [
+   "Cloud"
+  ],
+  "html": "\n\t\t<p>Here are some Azure tutorials that I have created.<br>The reason why I create video tutorial is because I can help others while I am improving myself learning.<br>To create a tutorial, I need to know every single details about my topic. Therefore I got to prepare more and learn more by creating these tutorials.</p>\n<p>These contents are free for educational non-profit purposes.&nbsp;I have put time and effort to create these tutorials.<br>If you push a subscribe button on my channel, I would be much appreciated and this will also encourage me to create more tutorial videos. Thanks.</p>\n<h2>My Youtube Channel below &#8211; <br><span style=\"color: #ff0000;\"><em><strong>https://www.youtube.com/channel/UC-w05D5NxOcfogVG2-VlHtQ/videos</strong></em></span><p></p>\n</h2>\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"></figure>\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\">\n<div class=\"wp-block-embed__wrapper\">&nbsp;</div>\n</figure>\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"></figure>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"></figure>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"></figure>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"></figure>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"></figure>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"></figure>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"></figure>\n\t"
+ },
+ {
+  "date": "2021-06-24",
+  "slug": "setting-up-s3-bucket-using-terraform",
+  "title": "Terraform walk through with AWS creating S3 buckets",
+  "tags": [
+   "Cloud",
+   "Linux",
+   "Virtualization"
+  ],
+  "html": "\n\t\t\n<p>Terraform is a IaaC tool developed by Hashicorp. It can be used with multiple platforms like AWS, Microsoft Azure, GCP and provision different environments. <br><br>Running Terraform is simple, you simply need to install Terraform first on the host you intend to run, whether it be local, remote or cloud hosts. Move to desired location /usr/local/bin. Then create a Terraform config file &#8211; which is written in HCL (Hashicorp Config Language) that ends with .tf extension. <br>Using simple commands like Terraform init, plan, apply, destroy, you can manage and provision infrastructure safely and efficiently. <br><br>See my Video tutorial on setting up Terraform on AWS EC2 instance.<br></p>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"creating S3 buckets using Terraform\" width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/jJ_raTsYdxQ?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div></figure>\n\t"
+ },
+ {
+  "date": "2021-07-17",
+  "slug": "how-to-fix-error-cannot-perform-an-interactive-login-from-a-non-tty-device",
+  "title": "How to fix Error: Cannot perform an interactive login from a non TTY device",
+  "tags": [
+   "Networking"
+  ],
+  "html": "\n\t\t\n<p>When trying to connect to amazon container services, ECR ( Elastic Container Registry), there are a few steps you need to configure first before successfully connecting, otherwise you will get the error like below. <br><br>Error: Cannot perform an interactive login from a non TTY device</p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"904\" height=\"160\"  alt=\"\" class=\"wp-image-2337\" /></figure>\n\n\n\n<p>check docker version, if no docker installed, install it first.<br>$docker &#8211;version </p>\n\n\n\n<p>check AWS CLI version, if no AWS CLI installed, install link below. <br>https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html<br>$aws &#8211;version <br><br>Configure AWS CLI<br>$AWS configure <br>You will need Access Key ID and Secret Access Key </p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"343\" height=\"89\"  alt=\"\" class=\"wp-image-2338\" /></figure>\n\n\n\n<p>680501633545.dkr.ecr.us-west-1.amazonaws.com/repo1<br><br></p>\n\n\n\n<p>for more information, please refer below link. <br><br><br><br></p>\n\t"
+ },
+ {
+  "date": "2021-08-11",
+  "slug": "failed-to-execute-child-process-usr-bin-vivaldi-vivaldi-browser",
+  "title": "Failed to execute child process &#8220;usr/bin/vivaldi&#8221; Vivaldi Browser",
+  "tags": [
+   "Linux",
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>Vivaldi is a great browser, very fast, tons of control, very good for Pravacy and security but at some point, for whatever reason if you are to uninstall Vivaldi and going back to one of the mainstream browsers like Chrome or Firefox, you might encounter errors like below.  </p>\n\n\n\n<figure class=\"wp-block-image size-full\"><img fetchpriority=\"high\" decoding=\"async\" width=\"545\" height=\"194\"  alt=\"\" class=\"wp-image-2462\" /></figure>\n\n\n\n<p>This is because you uninstalled Vivaldi and the path is no longer there, however, when you opens a link, it is still looking for Vivaldi. </p>\n\n\n\n<figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"903\" height=\"314\"  alt=\"\" class=\"wp-image-2463\" /></figure>\n\n\n\n<p>2 options here, install Vivaldi back or select the alternative browser. update-alternatives x-www-browsers to list the alternatives and select the current choice.<br><br>just my side note. </p>\n\t"
+ },
+ {
+  "date": "2021-08-26",
+  "slug": "unprotected-private-key-file",
+  "title": "Unprotected Private Key File",
+  "tags": [
+   "Cloud",
+   "Linux",
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<pre class=\"wp-block-code\"><code>Warning: Permanently added '192.168.1.1' (RSA) to the list of known hosts.\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nPermissions 0644 for '/path/to/my/key.pem' are too open.\nIt is required that your private key files are NOT accessible by others.\nThis private key will be ignored.\nbad permissions: ignore key: /path/to/my/key.pem\nPermission denied (publickey).\n</code></pre>\n\n\n\n<p>It&#8217;s a common error to see when trying to log in to a server via SSH, and it has a relatively easy fix. But before we get to that, let&#8217;s get some background on why this error shows up.</p>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"whyamiseeingthiserror\">Why am I seeing this Error?</h3>\n\n\n\n<p>What happened is the key you&#8217;re trying to use (key.pem in the example above) is too accessible to users on the system.</p>\n\n\n\n<p>This is a bad thing because then you&#8217;re not the only one able to use the key, which defeats the purpose. Private keys should only be accessible to one user.</p>\n\n\n\n<p>For example, if an attacker somehow gains access to any of the accounts on your system, then they&#8217;d be able access the key, as opposed to having to get access to your account specifically. This gives them too many opportunities to get to the private key.</p>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"howcanifixit\">How can I fix it?</h3>\n\n\n\n<p>Like I said earlier, this is an easy fix. Just run:</p>\n\n\n\n<pre class=\"wp-block-code\"><code>$ sudo chmod 600 /path/to/my/key.pem\n</code></pre>\n\n\n\n<p>Or if you are running gui, locate the pem file, right click and change the permissions as per below. <br><br></p>\n\n\n\n<figure class=\"wp-block-image size-full\"><img fetchpriority=\"high\" decoding=\"async\" width=\"604\" height=\"385\"  alt=\"\" class=\"wp-image-2468\" /></figure>\n\n\n\n<p>That should do the job. </p>\n\t"
+ },
+ {
+  "date": "2021-09-02",
+  "slug": "aws-access-key-and-secret-access-key-simplified",
+  "title": "AWS Access Key and Secret Access Key (SIMPLIFIED)",
+  "tags": [
+   "Cloud",
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>There are two ways to access AWS environments. <br>1) Console Access <br>2) Programmatic Access<br><br>1) Console Access is when you access to AWS portal with your username and password. The GUI interface<br><br>2) In Programmatic Access, you are accessing AWS resources using Command lines, Powershell or SDKs. <br><br><br>-> With Programmatic Access, you are accessing using Access Key ID and Secret Access Keys. <br><br><strong><span class=\"has-inline-color has-vivid-red-color\">Access Key ID and Secret Access Keys</span></strong> are different from your username and password. <br><br><br>When you create your first AWS account, Access Key ID and Secret Access Keys are also created. <br><br>It is important to secure or disable them, and not share these Access Key ID and Secret Access Keys otherwise this will give you the root access to your AWS account. <br><br>The best practice would be to create a new user and give specific permissions rather than using the root account.<br><br><strong><span class=\"has-inline-color has-vivid-red-color\">AWS STS</span></strong> Security Token Service is another way to create a temporary, Limited-privileges credentials to IAM users. <br><br><br>To Disable Access Key, navigate to <a href=\"https://console.aws.amazon.com/iam/home#/home\">Identity and Access Management (IAM)</a> under Services. > Manage Access Keys. <br><br>Disabling this is one way to secure the account, if programmatic access is not required. </p>\n\n\n\n<p></p>\n\n\n\n<p>Teza</p>\n\t"
+ },
+ {
+  "date": "2021-09-06",
+  "slug": "dns-basics",
+  "title": "DNS demystified",
+  "tags": [
+   "Tech tips"
+  ],
+  "html": "\n\t\t\n<p>A lot of the time, when you are editing DNS records, there is a confusion between acronyms. <br>A Record, CNAME, MX, TXT, etc What are all these? Please read on<br><br><strong>TOP level domain</strong> &gt; .com   .net  <br><strong>Second Level domain</strong> .co.nz   .com.au etc<br><br><strong>SOA record </strong> Start of Authority record -&gt; it just simply all details about the domain for example, nameservers, name of the admin, TTL etc. <br><br><strong>A Record i</strong>s used to translate the domain name to its IP address. <br>yourdomain.com points to&gt; 50.63.202.11 </p>\n\n\n\n<p><strong>NS Record</strong> Name Server Record ns1.yourhosting.com ns2.yourhosting.com</p>\n\n\n\n<p><strong>PTR record</strong> is a reverse of A record. It looks up for name against IP address.</p>\n\n\n\n<p><strong>CNAME </strong>stands for Canonical name<br>Suppose you have an existing domain (DomainA) resolving to an IP address. And the you purchased a second domain (DomainB). <br>You dont want DomainB to resolve to different IP address. You want to point it to the same IP address as domain A. <br>What you can do is map the second domain (DomainB) to the existing domain (DomainA) so that the resolve to the same IP address as DomainA. <br>The result is when a user enters any of these domains, it will direct them to the same website (or same IP address).<br><br>Throw in a Nerdy side of me, you can remember CNAME like this. <br>Who is Bruce Wayne &gt; Look up for Batman   &gt; and Batman stays at 1007 Mountain Drive, Gotham. </p>\n\n\n\n<p><strong>ALIAs </strong>is just like CNAME but the difference is you cant have CNAME for naked domain names, for example mydomain.com<br>It has to be either A record or an ALIAS. <br>ALIASes are normally used in AWS to point to AWS resources like EC2, S3, load balancers etc. </p>\n\n\n\n<p><br><strong>TTL </strong>Time to live, its basically Caching on either the resolving server or on your local system. <br>The lower the TTL, the faster it resolves. It could take 48 hours to propagate on all the servers throughout the internet. <br></p>\n\n\n\n<p><strong>MX records</strong> are mainly used for emails, if you are setting up an email like mymail@mydomain.com, then you are going to use this. </p>\n\n\n\n<p></p>\n\n\n\n<p><br><br></p>\n\t"
+ },
+ {
+  "date": "2023-10-15",
+  "slug": "stress-test-on-linux",
+  "title": "Stress test on Linux",
+  "tags": [
+   "Networking"
+  ],
+  "html": "\n\t\t\n<p id=\"1486\"><strong>Download and install the stress test tool</strong></p>\n\n\n\n<p id=\"3dc4\"><code>sudo amazon-linux-extras install epel -y<br>sudo yum install stress -y</code></p>\n\n\n\n<p id=\"6048\"><strong>Launch the stress test in background (for 800 seconds in that example)</strong></p>\n\n\n\n<p id=\"0334\"><code>sudo stress --cpu 8 --timeout 800 &amp;</code></p>\n\n\n\n<p id=\"b526\"><strong>Check the stress test processes with the top command</strong></p>\n\n\n\n<p id=\"9f5c\"><code>top</code></p>\n\n\n\n<figure class=\"wp-block-image\"><img decoding=\"async\" src=\"https://miro.medium.com/v2/resize:fit:683/1*_QTqs3-Jjzg7XJ46jACayQ.png\" alt=\"\"/><figcaption class=\"wp-element-caption\">Result for the top command</figcaption></figure>\n\n\n\n<p id=\"6e52\"><strong>Manually stop the stress test (if needed)</strong></p>\n\n\n\n<p id=\"cdeb\"><code>sudo killall stress</code></p>\n\n\n\n<p></p>\n\t"
+ }
+]
