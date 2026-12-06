@@ -112,70 +112,118 @@ def minutes(p):
 
 
 CSS = """
-:root{--fg:#16191f;--muted:#6b7280;--faint:#9ca3af;--accent:#2952cc;--bg:#ffffff;--soft:#f3f5f9;--line:#eceef2;--code:#0f172a;--max:700px;
+:root{--fg:#141821;--muted:#5f6878;--faint:#9aa1ad;--accent:#3b5bdb;--accent2:#7048e8;--bg:#f6f7fb;--card:#ffffff;--soft:#eef1f7;--line:#e5e8ef;
+--ink:#0b1020;--max:780px;--yt:#e62117;
 --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif}
-@media (prefers-color-scheme:dark){:root{--fg:#e8eaee;--muted:#9aa3b0;--faint:#6b7480;--accent:#8fb0ff;--bg:#111318;--soft:#1a1d24;--line:#23272f;--code:#0a0c10}}
+@media (prefers-color-scheme:dark){:root{--fg:#e7e9ee;--muted:#a0a8b6;--faint:#6f7785;--accent:#91a7ff;--accent2:#b197fc;--bg:#0d1017;--card:#151922;--soft:#1c212c;--line:#262c38}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;border-top:4px solid;border-image:linear-gradient(90deg,#1e3a8a,#2952cc,#7c3aed) 1}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 .col{max-width:var(--max);margin:0 auto;padding:0 24px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:26px 0 0;flex-wrap:wrap}
-.brand{color:var(--fg);font-weight:700;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
-.bar nav a{color:var(--muted);margin-left:22px;font-size:15px}.bar nav a:hover{color:var(--fg)}
-.hero{padding:64px 0 10px}.hero h1{font:700 38px/1.15 var(--sans);letter-spacing:-.025em;margin:0 0 14px}
-.hero p{margin:0;color:var(--muted);font-size:18.5px;max-width:560px}
-.hero .meta{color:var(--muted);font-size:15px}
-.hero-tags{margin-top:14px}
-main{padding:28px 0 10px}
-.tag{display:inline-block;background:var(--soft);color:var(--muted);border-radius:6px;padding:1px 9px;margin:0 6px 6px 0;font-size:13px}
-.years section{margin-top:44px}
-.years h2{font:700 15px/1 var(--sans);color:var(--faint);letter-spacing:.12em;margin:0 0 6px}
+/* header band */
+.band{background:radial-gradient(900px 380px at 10% -10%,rgba(112,72,232,.45),transparent 60%),radial-gradient(800px 400px at 100% 0%,rgba(59,91,219,.45),transparent 60%),linear-gradient(180deg,#0b1020,#111833);color:#fff;padding-bottom:56px}
+.band.tall{padding-bottom:96px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{color:#fff;font-weight:800;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:11px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3b5bdb,#7048e8);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(112,72,232,.45)}
+.bar nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar nav a{color:rgba(255,255,255,.78);font-size:15px;font-weight:500;padding:6px 12px;border-radius:8px}
+.bar nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.bar nav a.yt{background:var(--yt);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:7px;margin-left:6px}
+.bar nav a.yt:hover{background:#ff2a1f}
+.yt svg{width:16px;height:16px;fill:currentColor}
+.hero{padding:52px 0 0}
+.hero h1{font:800 42px/1.12 var(--sans);letter-spacing:-.03em;margin:0 0 14px}
+.hero p{margin:0;color:rgba(255,255,255,.75);font-size:19px;max-width:600px}
+.hero .meta{color:rgba(255,255,255,.7);font-size:15px}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#3b5bdb,#7048e8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:21px;border:2px solid rgba(255,255,255,.25);flex:none}
+.who b{display:block;font-size:16px}.who span{color:rgba(255,255,255,.7);font-size:14.5px}
+.chips{margin-top:22px}.chip{display:inline-block;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:4px 13px;margin:0 6px 8px 0;font-size:13.5px}
+.crumb{display:inline-block;color:rgba(255,255,255,.7);font-size:14.5px;margin-bottom:18px}.crumb:hover{color:#fff}
+.hero-tags{margin-top:16px}
+.hero .tag{background:rgba(255,255,255,.1);color:#fff}
+/* main */
+main{margin-top:-56px;padding-bottom:20px}
+.band.tall+main{margin-top:-72px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.tag{display:inline-block;background:var(--soft);color:var(--muted);border-radius:6px;padding:2px 9px;margin:0 6px 6px 0;font-size:13px}
+.label{font:700 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.feature{display:block;padding:34px 36px;color:var(--fg);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.feature::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#3b5bdb,#7048e8)}
+.feature:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(15,23,42,.10)}
+.feature h2{font:800 30px/1.2 var(--sans);letter-spacing:-.02em;margin:6px 0 12px}
+.feature p{color:var(--muted);margin:0 0 16px;font-size:17px}
+.date{color:var(--faint);font-size:14px}
+.more{font-weight:700;color:var(--accent);font-size:15px}
+.section{margin-top:56px}
+.section>h2{font:800 24px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.section>h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.recent{padding:6px 30px}
+.recent a{display:block;padding:22px 0;border-bottom:1px solid var(--line);color:var(--fg)}
+.recent a:last-child{border-bottom:0}
+.recent h3{font:700 20px/1.35 var(--sans);margin:4px 0 6px;letter-spacing:-.01em;transition:color .15s}
+.recent a:hover h3{color:var(--accent)}
+.recent p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+.years{padding:10px 30px 18px}
+.years section{padding-top:22px}
+.years h3{display:flex;align-items:center;gap:10px;font:800 22px/1 var(--sans);letter-spacing:-.02em;margin:0 0 6px}
+.years h3 small{font:600 12px/1 var(--sans);color:var(--muted);background:var(--soft);border-radius:999px;padding:5px 9px}
 .years ul{list-style:none;padding:0;margin:0}
-.years li{border-bottom:1px solid var(--line)}
-.years li a{display:block;padding:13px 0;color:var(--fg);font-size:18px;line-height:1.45;transition:color .15s,padding-left .15s}
-.years li a:hover{color:var(--accent);padding-left:6px}
-.count{color:var(--faint);font-size:14.5px;margin-top:10px}
+.years li{border-bottom:1px solid var(--line)}.years li:last-child{border-bottom:0}
+.years li a{display:flex;justify-content:space-between;gap:16px;padding:11px 0;color:var(--fg);font-size:16.5px;line-height:1.45}
+.years li a span{color:var(--faint);font-size:13.5px;white-space:nowrap;padding-top:2px}
+.years li a:hover{color:var(--accent)}
+.cta{margin-top:56px;padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta h2{font:800 22px/1.25 var(--sans);margin:0 0 4px;letter-spacing:-.01em}.cta p{margin:0;color:var(--muted);font-size:15.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--yt);color:#fff;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;white-space:nowrap}
+.btn:hover{background:#ff2a1f}.btn svg{width:18px;height:18px;fill:#fff}
+/* post */
+.post-card{padding:44px 48px}
 .post{font:19px/1.8 var(--serif)}
+.post>:first-child{margin-top:0}
 .post h2{font:700 25px/1.3 var(--sans);letter-spacing:-.01em;margin:1.8em 0 .5em}.post h3{font:700 20px/1.35 var(--sans);margin:1.6em 0 .4em}
 .post p{margin:0 0 1.2em}.post ul,.post ol{padding-left:1.3em;margin:0 0 1.3em}.post li{margin:.4em 0}
 .post strong{font-weight:700}.post a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .post img{max-width:100%;height:auto;border-radius:10px}
 .post blockquote{margin:1.5em 0;padding:4px 22px;border-left:3px solid var(--accent);color:var(--muted)}
 code{background:var(--soft);padding:2px 6px;border-radius:5px;font:.82em "JetBrains Mono",Consolas,Menlo,monospace}
-pre{background:var(--code);color:#e5e7eb;padding:18px 20px;border-radius:10px;overflow:auto;font-size:14.5px;line-height:1.6}pre code{background:none;padding:0;color:inherit}
-.next-prev{margin:56px 0 0;border-top:1px solid var(--line)}
-.next-prev a{display:block;padding:18px 0;border-bottom:1px solid var(--line);color:var(--fg);font-weight:600;font-size:17px}
+pre{background:#0b1020;color:#e5e7eb;padding:18px 20px;border-radius:10px;overflow:auto;font-size:14.5px;line-height:1.6}pre code{background:none;padding:0;color:inherit}
+.author{margin-top:28px;padding:26px 30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.author .avatar{border:0}.author div{flex:1;min-width:220px}
+.author b{font-size:16.5px}.author p{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+.next-prev{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+.next-prev a{display:block;padding:18px 24px;color:var(--fg);font-weight:700;font-size:16.5px}
 .next-prev a:hover{color:var(--accent)}
-.next-prev small{display:block;color:var(--faint);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
-footer{margin:72px 0 0}footer .col{border-top:1px solid var(--line);padding-top:24px;padding-bottom:48px;color:var(--faint);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer a{color:var(--muted)}
-@media (max-width:600px){.hero{padding-top:40px}.hero h1{font-size:30px}.post{font-size:18px}.bar nav a{margin:0 18px 0 0}.years li a{font-size:17px}}
-.intro{margin:40px 0 6px;padding:34px 34px 30px;border-radius:18px;background:radial-gradient(1200px 300px at 0% 0%,rgba(41,82,204,.10),transparent 60%),radial-gradient(900px 300px at 100% 100%,rgba(124,58,237,.10),transparent 60%),var(--soft);border:1px solid var(--line)}
-.intro .who{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(41,82,204,.25)}
-.who b{display:block;font-size:16px}.who span{color:var(--muted);font-size:14.5px}
-.intro h1{font:700 34px/1.18 var(--sans);letter-spacing:-.025em;margin:0 0 10px}
-.intro p{margin:0;color:var(--muted);font-size:17.5px}
-.chips{margin-top:18px}.chip{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;font-size:13.5px}
-.years h2{display:flex;align-items:center;gap:10px;font:800 26px/1 var(--sans);color:var(--fg);letter-spacing:-.02em;margin:0 0 8px}
-.years h2 small{font:600 12px/1 var(--sans);color:var(--muted);background:var(--soft);border-radius:999px;padding:5px 9px;letter-spacing:.02em}
-.years li a{position:relative;padding:13px 28px 13px 18px}
-.years li a::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:linear-gradient(135deg,#2952cc,#7c3aed);opacity:.55}
-.years li a::after{content:"\2192";position:absolute;right:4px;color:var(--accent);opacity:0;transition:opacity .15s,right .15s}
-.years li a:hover::after{opacity:1;right:0}
-.post-head{margin:40px 0 0;padding:30px 0 6px}
-.post-head h1{font:800 38px/1.15 var(--sans);letter-spacing:-.025em;margin:0 0 14px;background:linear-gradient(90deg,var(--fg),var(--fg));-webkit-background-clip:text}
-.post-head .meta{color:var(--muted);font-size:15px}
-.rule{height:3px;width:64px;border-radius:3px;background:linear-gradient(90deg,#2952cc,#7c3aed);margin:22px 0 6px}
-@media (max-width:600px){.intro{padding:24px 20px}.intro h1{font-size:27px}.post-head h1{font-size:29px}}
+.next-prev small{display:block;color:var(--faint);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+/* footer */
+footer{margin-top:72px;background:#0b1020;color:rgba(255,255,255,.65);font-size:14.5px}
+footer .col{padding-top:40px;padding-bottom:40px}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot b{color:#fff;font-size:16px;display:block;margin-bottom:6px}
+.foot p{margin:0;max-width:380px;line-height:1.6}
+.foot nav a{display:block;color:rgba(255,255,255,.75);margin-bottom:6px}.foot nav a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.08);margin-top:28px;padding-top:18px;color:rgba(255,255,255,.45);font-size:13.5px}
+@media (max-width:640px){.hero h1{font-size:31px}.feature{padding:26px 22px}.feature h2{font-size:24px}.recent,.years{padding-left:20px;padding-right:20px}
+.post-card{padding:28px 22px}.post{font-size:18px}.bar nav a{padding:6px 9px}.years li a span{display:none}}
 """
 FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
            "<rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 "
            "font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>T</text></svg>")
 
 
-def page(title, body, desc, hero, canonical):
+YOUTUBE = "https://www.youtube.com/@teza3319"
+YT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 '
+           '31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z'
+           'M9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>')
+YT_LINK = f'href="{YOUTUBE}" target="_blank" rel="noopener"'
+AUTHOR = ('<div class="card author"><div class="avatar">T</div><div><b>Written by Teza Wynn Htut</b>'
+          '<p>Cloud and infrastructure engineer in Auckland. I write down the fixes and lessons from things I build, '
+          'and make tutorial videos on YouTube.</p></div>'
+          f'<a class="btn" {YT_LINK}>{YT_ICON}Watch on YouTube</a></div>')
+
+
+def page(title, body, desc, hero, canonical, tall=False):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
@@ -183,16 +231,19 @@ def page(title, body, desc, hero, canonical):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="{TITLE}" href="/feed.xml">
+<link rel="stylesheet" href="/style.css">
 <link rel="icon" href="{FAVICON}">
 </head><body>
-<header class="col">
+<header class="band{' tall' if tall else ''}"><div class="col">
 <div class="bar"><a class="brand" href="/"><span class="logo">T</span>{TITLE}</a>
-<nav><a href="/">Writing</a><a href="/about/">About</a><a href="/feed.xml">RSS</a></nav></div>
+<nav><a href="/">Home</a><a href="/archive/#all">Archive</a><a href="/about/">About</a><a class="yt" {YT_LINK}>{YT_ICON}YouTube</a></nav></div>
 {hero}
-</header>
+</div></header>
 <main><div class="col">{body}</div></main>
-<footer><div class="col"><span>&copy; {date.today().year} Teza Wynn Htut</span><span>{TAGLINE}</span></div></footer>
+<footer><div class="col"><div class="foot">
+<div><b>{TITLE}</b><p>Practical notes on cloud, Linux, networking and security, written while building real things.</p></div>
+<nav><a href="/">Home</a><a href="/archive/#all">Archive</a><a href="/about/">About</a><a {YT_LINK}>YouTube</a></nav>
+</div><div class="copy">&copy; {date.today().year} Teza Wynn Htut &middot; {TAGLINE}</div></div></footer>
 </body></html>"""
 
 
@@ -226,36 +277,50 @@ def main():
     for i, p in enumerate(posts):
         newer = posts[i - 1] if i > 0 else None
         older = posts[i + 1] if i + 1 < len(posts) else None
-        hero = (f'<div class="post-head"><h1>{html.escape(p["title"])}</h1>'
+        hero = (f'<div class="hero"><a class="crumb" href="/archive/#all">&larr; All posts</a><h1>{html.escape(p["title"])}</h1>'
                 f'<div class="meta">{fmt(p["date"])} &middot; {minutes(p)} min read</div>'
-                f'<div class="hero-tags">{tags_html(p)}</div><div class="rule"></div></div>')
+                f'<div class="hero-tags">{tags_html(p)}</div></div>')
         links = ""
         if newer:
-            links += f'<a href="{url_of(newer)}"><small>Newer post</small>{html.escape(newer["title"])}</a>'
+            links += f'<a class="card" href="{url_of(newer)}"><small>Newer post</small>{html.escape(newer["title"])}</a>'
         if older:
-            links += f'<a href="{url_of(older)}"><small>Older post</small>{html.escape(older["title"])}</a>'
-        body = f'<article class="post">{p["html"]}</article><div class="next-prev">{links}</div>'
-        write(url_of(p), page(f'{p["title"]} | {TITLE}', body, excerpt(p, 155), hero, url_of(p)))
+            links += f'<a class="card" href="{url_of(older)}"><small>Older post</small>{html.escape(older["title"])}</a>'
+        body = f'<div class="card post-card"><article class="post">{p["html"]}</article></div>{AUTHOR}<div class="next-prev">{links}</div>'
+        write(url_of(p), page(f'{p["title"]} | {TITLE}', body, excerpt(p, 155), hero, url_of(p), tall=True))
 
-    # home: years and titles only (also served at /archive/ for old links)
+    # home: featured latest, recent with summaries, then years and titles
+    def card_tags(q):
+        return "".join(f'<span class="tag">#{html.escape(t)}</span>' for t in q["tags"][:3])
+    f = posts[0]
+    feature = (f'<a class="card feature" href="{url_of(f)}"><div class="label">Latest post</div>'
+               f'<div class="date">{fmt(f["date"])} &middot; {minutes(f)} min read</div><h2>{html.escape(f["title"])}</h2>'
+               f'<p>{html.escape(excerpt(f, 260))}</p><div>{card_tags(f)}</div><span class="more">Read the post &rarr;</span></a>')
+    recent = "".join(f'<a href="{url_of(q)}"><div class="date">{fmt(q["date"])} &middot; {minutes(q)} min read</div>'
+                     f'<h3>{html.escape(q["title"])}</h3><p>{html.escape(excerpt(q, 170))}</p></a>' for q in posts[1:6])
     sections, year = [], None
     for p in posts:
         y = p["date"][:4]
         if y != year:
             n_y = sum(1 for q in posts if q["date"][:4] == y)
-            sections.append(("</ul></section>" if year else "") + f'<section><h2>{y} <small>{n_y} post{"s" if n_y > 1 else ""}</small></h2><ul>')
+            sections.append(("</ul></section>" if year else "") + f'<section><h3>{y} <small>{n_y} post{"s" if n_y > 1 else ""}</small></h3><ul>')
             year = y
-        sections.append(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}</a></li>')
+        d = date(*map(int, p["date"].split("-")))
+        sections.append(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}<span>{d:%d %b}</span></a></li>')
     sections.append("</ul></section>")
-    body = '<div class="years">' + "".join(sections) + "</div>"
+    archive = f'<div class="section" id="all"><h2>All posts</h2><div class="card years">' + "".join(sections) + "</div></div>"
+    cta = (f'<div class="card cta"><div><h2>Prefer video?</h2><p>Tutorials and walkthroughs on my YouTube channel.</p></div>'
+           f'<a class="btn" {YT_LINK}>{YT_ICON}Watch on YouTube</a></div>')
+    body = (feature + f'<div class="section"><h2>Recent posts</h2><div class="card recent">{recent}</div></div>'
+            + archive + cta)
     chips = "".join(f'<span class="chip">{c}</span>' for c in ("Cloud", "Linux", "Networking", "Security", "Automation", "Kubernetes"))
-    hero = ('<div class="intro"><div class="who"><div class="avatar">T</div><div><b>Teza Wynn Htut</b>'
+    hero = ('<div class="hero"><div class="who"><div class="avatar">T</div><div><b>Teza Wynn Htut</b>'
             '<span>Cloud &amp; infrastructure engineer &middot; Auckland, NZ</span></div></div>'
             '<h1>Notes from building things in the cloud.</h1>'
             '<p>Practical write-ups of what worked, what broke and what I learned along the way.</p>'
             f'<div class="chips">{chips}</div></div>')
-    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(page(TITLE, body, TAGLINE, hero, "/"))
-    write("/archive/", page(f"Archive | {TITLE}", body, TAGLINE, hero, "/"))
+    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(page(TITLE, body, TAGLINE, hero, "/", tall=True))
+    write("/archive/", page(f"Archive | {TITLE}", archive + cta,
+          TAGLINE, '<div class="hero"><h1>Archive</h1><p>Every post, by year.</p></div>', "/archive/", tall=True))
 
     about = ("<article class=\"post\"><p>Hi, I'm Teza. I'm a cloud and infrastructure engineer based in Auckland, New Zealand.</p>"
              "<p>I started out in networking and Linux, and these days I spend most of my time on cloud platforms, "
@@ -263,11 +328,11 @@ def main():
              "and side projects, and run them on Kubernetes so I can learn by doing.</p>"
              "<p>This blog is where I write things down: fixes for errors I hit, how I set things up, and lessons I'd "
              "rather not learn twice. If one of these posts saved you an hour, it did its job.</p></article>")
-    write("/about/", page(f"About | {TITLE}", about, "About Teza", '<div class="hero"><h1>About</h1></div>', "/about/"))
+    write("/about/", page(f"About | {TITLE}", '<div class="card post-card">' + about + "</div>" + AUTHOR, "About Teza", '<div class="hero"><h1>About</h1></div>', "/about/", tall=True))
 
     open(os.path.join(SITE, "404.html"), "w", encoding="utf-8").write(page(
-        f"Not found | {TITLE}", '<article class="post"><p>That page isn\'t here. Try the <a href="/archive/">archive</a>.</p></article>',
-        "", '<div class="hero"><h1>Page not found</h1></div>', "/404.html"))
+        f"Not found | {TITLE}", '<div class="card post-card"><article class="post"><p>That page isn\'t here. Try the <a href="/archive/">archive</a>.</p></article></div>',
+        "", '<div class="hero"><h1>Page not found</h1></div>', "/404.html", tall=True))
 
     rss = "".join(f"<item><title>{html.escape(p['title'])}</title><link>https://{DOMAIN}{url_of(p)}</link>"
                   f"<guid>https://{DOMAIN}{url_of(p)}</guid><description>{html.escape(excerpt(p))}</description></item>"
