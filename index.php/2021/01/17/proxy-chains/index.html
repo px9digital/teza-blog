@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Proxy Chains to tunnel traffic over network - Teza&#x27;s tech notes</title><meta name="description" content="First, install proxychains. sudo apt-get update -y $ sudo apt-get install -y proxychains $ locate proxychains Then change the config files. The config file">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>Using Proxy Chains to tunnel traffic over network</h1><div class="meta">17 January 2021 &nbsp; <span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">Security</span></div>
+
+		
+<p>First, install proxychains. <br><br><code>sudo apt-get update -y</code></p>
+
+
+
+<p>$ <code>sudo apt-get install -y proxychains</code><br><br>$ <code>locate proxychains</code><br></p>
+
+
+
+<p>Then change the config files. The config files are in the code below.</p>
+
+
+
+<p> <br>$ <code>nano proxychains4.conf </code><br><br>If you wish, you can add more proxy address. <br>At the bottom of the conf file, add your proxy addresses. </p>
+
+
+
+<p>Format should be <br>proxy type     IP address   Port  Username password</p>
+
+
+
+<p>Example  socks5 101.2.3.123 12356</p>
+
+
+
+<p>There are many websites which you can find proxy addresses. just search for socks proxy. </p>
+
+
+
+<p><br>Use dynamic chain and link it with Tor<br>All you need to do is just unhash the lines that you want to enable. <br><br>$ <code>service tor status</code></p>
+
+
+
+<p><code>$ service tor stop /start  </code> </p>
+
+
+
+<p><code>$ proxychains4 curl <a href="https://ipinfo.io/city">ipinfo.io/city</a></code>   #this will tell you where your current location is. Check this first to make sure you are hidden. </p>
+
+
+
+<p>Now you can browse securely. </p>
+
+
+
+<p><code>$ proxychain firefox google.com</code></p>
+
+
+
+<p>You can also use proxychain with other services. You just need to run the proxychain command first. </p>
+
+
+
+<p>Example proxychain nmap 213.12.123.12 </p>
+
+
+
+<span id="more-694"></span>
+
+
+
+<pre class="wp-block-preformatted"><strong><span class="has-inline-color has-vivid-red-color">Below is the config file for Proxychains.conf
+</span></strong>
+<code><span class="has-inline-color has-vivid-purple-color"># proxychains.conf  VER 4.x
+#
+#        HTTP, SOCKS4a, SOCKS5 tunneling proxifier with DNS.
+
+
+# The option below identifies how the ProxyList is treated.
+# only one option should be uncommented at time,
+# otherwise the last appearing option will be accepted
+#
+#dynamic_chain
+#
+# Dynamic - Each connection will be done via chained proxies
+# all proxies chained in the order as they appear in the list
+# at least one proxy must be online to play in chain
+# (dead proxies are skipped)
+# otherwise EINTR is returned to the app
+#
+strict_chain
+#
+# Strict - Each connection will be done via chained proxies
+# all proxies chained in the order as they appear in the list
+# all proxies must be online to play in chain
+# otherwise EINTR is returned to the app
+#
+#round_robin_chain
+#
+# Round Robin - Each connection will be done via chained proxies
+# of chain_len length
+# all proxies chained in the order as they appear in the list
+# at least one proxy must be online to play in chain
+# (dead proxies are skipped).
+# the start of the current proxy chain is the proxy after the last
+# proxy in the previously invoked proxy chain.
+# if the end of the proxy chain is reached while looking for proxies
+# start at the beginning again.
+# otherwise EINTR is returned to the app
+# These semantics are not guaranteed in a multithreaded environment.
+#
+#random_chain
+#
+# Random - Each connection will be done via random proxy
+# (or proxy chain, see  chain_len) from the list.
+# this option is good to test your IDS :)
+
+# Make sense only if random_chain or round_robin_chain
+#chain_len = 2
+
+# Quiet mode (no output from library)
+#quiet_mode
+
+## Proxy DNS requests - no leak for DNS data
+# (disable all of the 3 items below to not proxy your DNS requests)
+
+# method 1. this uses the proxychains4 style method to do remote dns:
+# a thread is spawned that serves DNS requests and hands down an ip
+# assigned from an internal list (via remote_dns_subset).
+# this is the easiest (setup-wise) and fastest method, however on
+# systems with buggy libcs and very complex software like webbrosers
+# this might not work and/or cause crashes.
+proxy_dns
+
+# method 2. use the old proxyresolv script to proxy DNS requests
+# in proxychains 3.1 style. requires `proxyresolv` in $PATH
+# plus a dynamically linked `dig` binary.
+# this is a lot slower than `proxy_dns`, doesn't support .onion URLs,
+# but might be more compatible with complex software like webbrowsers.
+#proxy_dns_old
+
+# method 3. use proxychains4-daemon process to serve remote DNS requests.
+# this is similar to the threaded `proxy_dns` method, however it requires
+# that proxychains4-daemon is already running on the specified address.
+# on the plus side it doesn't do malloc/threads so it should be quite
+# compatible with complex, async-unsafe software.
+# note that if you don't start proxychains4-daemon before using this,
+# the process will simply hang.
+#proxy_dns_daemon 127.0.0.1:1053
+
+# set the class A subnet number to use for the internal remote DNS mapping
+# we use the reserved 224.x.x.x range by default,
+# if the proxified app does a DNS request, we will return an IP from that range.
+# on further accesses to this ip we will send the saved DNS name to the proxy.
+# in case some control-freak app checks the returned ip, and denies to 
+# connect, you can use another subnet, e.g. 10.x.x.x or 127.x.x.x.
+# of course you should make sure that the proxified app does not need
+# *real* access to this subnet. 
+# i.e. dont use the same subnet then in the localnet section
+#remote_dns_subnet 127 
+#remote_dns_subnet 10
+remote_dns_subnet 224
+
+# Some timeouts in milliseconds
+tcp_read_time_out 15000
+tcp_connect_time_out 8000
+
+### Examples for localnet exclusion
+## localnet ranges will *not* use a proxy to connect.
+## note that localnet works only when plain IPv4 addresses are passed to the app,
+## the hostname resolves via /etc/hosts, or proxy_dns is disabled or proxy_dns_old used.
+
+## Exclude connections to 192.168.1.0/24 with port 80
+# localnet 192.168.1.0:80/255.255.255.0
+
+## Exclude connections to 192.168.100.0/24
+# localnet 192.168.100.0/255.255.255.0
+
+## Exclude connections to ANYwhere with port 80
+# localnet 0.0.0.0:80/0.0.0.0
+
+## RFC5735 Loopback address range
+## if you enable this, you have to make sure remote_dns_subnet is not 127
+## you'll need to enable it if you want to use an application that 
+## connects to localhost.
+# localnet 127.0.0.0/255.0.0.0
+
+## RFC1918 Private Address Ranges
+# localnet 10.0.0.0/255.0.0.0
+# localnet 172.16.0.0/255.240.0.0
+# localnet 192.168.0.0/255.255.0.0
+
+### Examples for dnat
+## Trying to proxy connections to destinations which are dnatted,
+## will result in proxying connections to the new given destinations.
+## Whenever I connect to 1.1.1.1 on port 1234 actually connect to 1.1.1.2 on port 443
+# dnat 1.1.1.1:1234  1.1.1.2:443
+
+## Whenever I connect to 1.1.1.1 on port 443 actually connect to 1.1.1.2 on port 443
+## (no need to write :443 again)
+# dnat 1.1.1.2:443  1.1.1.2
+
+## No matter what port I connect to on 1.1.1.1 port actually connect to 1.1.1.2 on port 443
+# dnat 1.1.1.1  1.1.1.2:443
+
+## Always, instead of connecting to 1.1.1.1, connect to 1.1.1.2
+# dnat 1.1.1.1  1.1.1.2
+
+# ProxyList format
+#       type  ip  port [user pass]
+#       (values separated by 'tab' or 'blank')
+#
+#       only numeric ipv4 addresses are valid
+#
+#
+#        Examples:
+#
+#            	socks5	192.168.67.78	1080	lamer	secret
+#		http	192.168.89.3	8080	justu	hidden
+#	 	socks4	192.168.1.49	1080
+#	        http	192.168.39.93	8080	
+#		
+#
+#       proxy types: http, socks4, socks5, raw
+#         * raw: The traffic is simply forwarded to the proxy without modification.
+#        ( auth types supported: "basic"-http  "user/pass"-socks )
+#
+[ProxyList]
+# add proxy here ...
+# meanwile
+# defaults set to "tor"
+socks4 	127.0.0.1 9050
+
+</span></code></pre>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2021/01/16/launching-ec2-instances-on-aws/">Launching EC2 Instances on AWS</a></span><span><a href="/index.php/2021/01/18/cannot-delete-s3-buckets-using-root-access/">Cannot Delete S3 Buckets using Root Access</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

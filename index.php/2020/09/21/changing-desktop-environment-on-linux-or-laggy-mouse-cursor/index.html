@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing Desktop Environment on Linux or Laggy mouse cursor - Teza&#x27;s tech notes</title><meta name="description" content="It occurs to me that I had a very sluggish performance with Kali install on Hyper-V. I have assigned plenty of CPU and memory for this particular VM but wh">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>Changing Desktop Environment on Linux or Laggy mouse cursor</h1><div class="meta">21 September 2020 &nbsp; <span class="tag">Linux</span></div>
+
+		
+<p>It occurs to me that I had a very sluggish performance with Kali install on Hyper-V. </p>
+
+
+
+<p>I have assigned plenty of CPU and memory for this particular VM but when I ran it, the mouse cursor seems to be a bit too laggy. </p>
+
+
+
+<span id="more-682"></span>
+
+
+
+<p>One likely reason is that installation location is in external M-2 drive.</p>
+
+
+
+<p>But then again, I have many other VMs running from this external VM. Only this particular Kali linux seems to be having the issue. </p>
+
+
+
+<p>I tried different methods which I could find online. I tried maginfier, updates, screen resolution, increasing RAM, Linux Integration Service, just to name a few. <br><br>None of those methods took away the laggy mouse cursor issue. Well at least completely.<br><br>Eventually, I tried to change the desktop environment. <br>Kali has its own default desktop environment XFCE. <br><br>I tried to change back to GNOME desktop and the sluggy cursor issue seems to get resolved. I swapped between these two desktop environments and I feel like GNOME is much more responsive so Im currently sticking with that. <br><br>May be if you have been having the same issue, you can give it a world.</p>
+
+
+
+<p>From Terminal, launch Tasksel<br><br>$ sudo tasksel<br><br>and select gnome, move your up down arrow keys and space bar to select. </p>
+
+
+
+<p>Log out and log back in. And select the desktop enviroment on the login screen. </p>
+
+
+
+<p></p>
+
+
+
+<figure class="wp-block-image size-large"></figure>
+
+
+
+<figure class="wp-block-image size-large"></figure>
+
+
+
+<p>Hope that fixes for you. <br><br>Cheers</p>
+
+
+
+<p>Teza</p>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2020/09/15/cloud-storage-as-local-drives/">Cloud Storage as Local Drives</a></span><span><a href="/index.php/2020/09/26/wifi-kraken-interesting-video-from-def-con/">Wifi Kraken interesting video from Def Con</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

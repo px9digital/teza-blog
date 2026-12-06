@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Talewalkers: a multiplayer story game with an AI narrator - Teza&#x27;s tech notes</title><meta name="description" content="Talewalkers is a game I&#x27;ve been building where up to five people play a story together, each on their own phone, and an AI narrates. The pieces: Server: Py">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>Building Talewalkers: a multiplayer story game with an AI narrator</h1><div class="meta">11 February 2026 &nbsp; <span class="tag">python</span><span class="tag">websockets</span><span class="tag">ai</span><span class="tag">gamedev</span></div>
+<p>Talewalkers is a game I've been building where up to five people play a story together, each on their own phone, and an AI narrates.</p>
+<p>The pieces:</p>
+<ul><li><strong>Server:</strong> Python, with WebSockets so every player sees the story update in real time.</li><li><strong>The narrator:</strong> Google's Gemini models. The rules engine decides what actually happens (dice, hit points, success or failure); the AI only describes it. That split keeps the game fair and stops the AI from inventing rules.</li><li><strong>Storage:</strong> SQLite for now. Small, simple and enough for this stage.</li><li><strong>Packaging:</strong> one Docker image, built and tested on every change.</li></ul>
+<p>The hardest part wasn't the AI, it was the real-time side: what happens when a phone drops off Wi-Fi mid-scene, or two players act at the same moment. Most of my tests are about those edges, not the happy path.</p>
+<p>You can try it at px9.net.</p>
+</article><nav class="pn"><span>&larr; <a href="/index.php/2025/10/30/what-i-want-from-a-deployment-pipeline/">What I want from a deployment pipeline</a></span><span><a href="/index.php/2026/04/23/keyless-deploys-from-github-actions/">Keyless deploys from GitHub Actions</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

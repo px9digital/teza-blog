@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring Network on Linux VM, updating packages - Teza&#x27;s tech notes</title><meta name="description" content="Quick note on setting up Linux VMs on Hyper V. Step 1: Check adapters, test internet connectivity First, check if the network adapters are attached. ifconf">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>Configuring Network on Linux VM, updating packages</h1><div class="meta">21 November 2020 &nbsp; <span class="tag">Linux</span></div>
+
+		
+<p>Quick note on setting up Linux VMs on Hyper V. </p>
+
+
+
+<p>Step 1: Check adapters, test internet connectivity<br>First, check if the network adapters are attached. </p>
+
+
+
+<p><code><span class="has-inline-color has-vivid-purple-color"><strong>ifconfig</strong> </span></code><br><br>you will see Ethernet, loopback or WiFi adapters. <br>They look like eth0, lo, wi and you should be getting private IP on those adapters. <br><br>If you do, proceed on. If you don&#8217;t, please watch my video on how to set up Virtual Switch Manager for VMs. </p>
+
+
+
+<span id="more-1"></span>
+
+
+
+<p><span class="has-inline-color has-vivid-purple-color"><code><strong>ping google.com</strong></code></span></p>
+
+
+
+<p>if you receive packets back, you are good to go. <br>if you don&#8217;t, proceed on with below steps to change settings in Network Manager. <br><br>Step 2: Make Changes in Network Manager</p>
+
+
+
+<p>Change directory to Network Manager. <br><br>$ <strong><code><span class="has-inline-color has-vivid-purple-color">cd /etc/NetworkManager</span></code></strong></p>
+
+
+
+<p><strong><code><span class="has-inline-color has-vivid-purple-color">$ ls -la </span></code></strong></p>
+
+
+
+<p>You will see <strong><span class="has-inline-color has-vivid-purple-color">NetworkManager.config</span></strong> file. This is what you need to change. <br>You may need to sudo to change this. </p>
+
+
+
+<p><strong><code><span class="has-inline-color has-vivid-purple-color">$ sudo nano NetworkManager.conf</span></code></strong><br><br>change managed to true and write out and exit. </p>
+
+
+
+<p><strong><code><span class="has-inline-color has-vivid-purple-color">$managed=true<br>ctrl + o<br>ctrl + q</span></code></strong><br><br>Restart the Network Manager Service. </p>
+
+
+
+<pre class="wp-block-preformatted"><strong><code><span class="has-inline-color has-vivid-purple-color">service NetworkManager restart&nbsp;
+or 
+systemctl restart NetworkManager&nbsp;</span></code></strong></pre>
+
+
+
+<p>Do the ping test again. This time, it should be successful. </p>
+
+
+
+<p>Do the updates. It will take some time depending on your distro and updates required.<br><strong><span class="has-inline-color has-vivid-purple-color"><code>sudo yum update </code></span></strong>  or     <strong><code><span class="has-inline-color has-vivid-purple-color">sudo apt-get update</span></code></strong></p>
+
+
+
+<p><strong><code><span class="has-inline-color has-vivid-purple-color">yum upgrade  </span></code></strong>   or       <strong><code><span class="has-inline-color has-vivid-purple-color"> apt-get upgrade</span></code></strong></p>
+
+
+
+<p>Thats it, setting up network on Linux VMs. <br><br>Teza</p>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2020/11/16/create-static-website-using-azure-storage-container-and-custom-domain/">Create Static Website using Azure Storage Container and custom domain</a></span><span><a href="/index.php/2020/11/28/full-screen-on-hyperv-machine/">HyperV machine not running full screen</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

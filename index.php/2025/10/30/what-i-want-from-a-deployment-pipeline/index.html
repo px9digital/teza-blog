@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I want from a deployment pipeline - Teza&#x27;s tech notes</title><meta name="description" content="A pipeline isn&#x27;t there to make deploys fast. It&#x27;s there to make them boring. The checks I want before anything reaches production: Protected main branch. C">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>What I want from a deployment pipeline</h1><div class="meta">30 October 2025 &nbsp; <span class="tag">cicd</span><span class="tag">devops</span></div>
+<p>A pipeline isn't there to make deploys fast. It's there to make them boring.</p>
+<p>The checks I want before anything reaches production:</p>
+<ul><li><strong>Protected main branch.</strong> Changes go through a pull request, never straight in.</li><li><strong>Tests and policy checks on every PR.</strong> Unit tests, plus rules that catch risky infrastructure (open access, missing encryption) before a human even looks.</li><li><strong>A preview of the change.</strong> Seeing exactly what will be created, changed or deleted is worth more than any number of green ticks.</li><li><strong>Approval before release.</strong> Someone other than the author says yes.</li><li><strong>Small blast radius first.</strong> One environment or region, check it, then the rest.</li><li><strong>Freeze windows.</strong> Some days are too important to change anything.</li><li><strong>Least-privilege pipeline roles.</strong> The pipeline can deploy what it needs to and nothing else.</li></ul>
+<p>None of this is exciting. That's the point.</p>
+</article><nav class="pn"><span>&larr; <a href="/index.php/2025/08/19/cost-alerts-before-you-need-them/">Cost alerts before you need them</a></span><span><a href="/index.php/2026/02/11/building-talewalkers-a-multiplayer-story-game-with-an-ai-narrator/">Building Talewalkers: a multiplayer story game with an AI narrator</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

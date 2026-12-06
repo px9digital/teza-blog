@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to fix Error: Cannot perform an interactive login from a non TTY device - Teza&#x27;s tech notes</title><meta name="description" content="When trying to connect to amazon container services, ECR ( Elastic Container Registry), there are a few steps you need to configure first before successful">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>How to fix Error: Cannot perform an interactive login from a non TTY device</h1><div class="meta">17 July 2021 &nbsp; <span class="tag">Networking</span></div>
+
+		
+<p>When trying to connect to amazon container services, ECR ( Elastic Container Registry), there are a few steps you need to configure first before successfully connecting, otherwise you will get the error like below. <br><br>Error: Cannot perform an interactive login from a non TTY device</p>
+
+
+
+<figure class="wp-block-image size-large"></figure>
+
+
+
+<p>check docker version, if no docker installed, install it first.<br>$docker &#8211;version </p>
+
+
+
+<p>check AWS CLI version, if no AWS CLI installed, install link below. <br>https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html<br>$aws &#8211;version <br><br>Configure AWS CLI<br>$AWS configure <br>You will need Access Key ID and Secret Access Key </p>
+
+
+
+<figure class="wp-block-image size-large"></figure>
+
+
+
+<p>680501633545.dkr.ecr.us-west-1.amazonaws.com/repo1<br><br></p>
+
+
+
+<p>for more information, please refer below link. <br><br><br><br></p>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2021/06/24/setting-up-s3-bucket-using-terraform/">Terraform walk through with AWS creating S3 buckets</a></span><span><a href="/index.php/2021/08/11/failed-to-execute-child-process-usr-bin-vivaldi-vivaldi-browser/">Failed to execute child process “usr/bin/vivaldi” Vivaldi Browser</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

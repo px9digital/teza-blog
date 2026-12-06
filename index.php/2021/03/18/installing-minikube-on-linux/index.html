@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing Minikube on Linux - Teza&#x27;s tech notes</title><meta name="description" content="To put in a simplest way, Minikube is a compact version of Kubernetes. Minikube -&gt; Mini Kubernetes Instead of having Master – Slave nodes set up in Kuberne">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>Installing Minikube on Linux</h1><div class="meta">18 March 2021 &nbsp; <span class="tag">Virtualization</span></div>
+
+		
+<p>To put in a simplest way, Minikube is a compact version of Kubernetes. Minikube -&gt; Mini Kubernetes <br>Instead of having Master &#8211; Slave nodes set up in Kubernetes, Minikube will have all components installed in one single node cluster.<br>Due to limitation of your infrastructure and resources or if you just want to trial out your Kubernetes clusters, Minikube is the way to go. <br><br>Minikube will have Kubernetes Features such as &#8211; <br>&#8211; Config Maps, Secrets<br>&#8211; Container Runtime : Docker<br>&#8211; CNI for pod networking <br>&#8211; Ingress <br>&#8211; Dashboard  <br><br>Below is a set up guide for Minikube on MX Linux. </p>
+
+
+
+<p>$ uname -a<br>Linux mx 5.10.0-5mx-amd64 #1 SMP Debian 5.10.26-1~mx19+1 (2021-04-01) x86_64 GNU/Linux<br><br>1. Update Linux <br>Sudo apt update <br></p>
+
+
+
+<p>2. Install KVM  ( any kind of Hypervisor, or you can also install on docker) <br>Link on how to install KVM <br>https://tutorialforlinux.com/2020/05/19/step-by-step-kvm-mx-linux-19-installation-guide/4/<br><br>3. Download and install Minikube (Minikube has Kubectl dependency, so you will need to install kubectl first) <br>Minikube reference : https://minikube.sigs.k8s.io/docs/<br><br>4. Install Kubectl command line <br><a href="https://kubernetes.io/docs/tasks/tools/">https://kubernetes.io/docs/tasks/tools/</a></p>
+
+
+
+<p>After all components are installed, you can now start Minikube .. <br>Simply use the command : minikube start <br>or just type in the command line minikube and it will give you the list of available commands. <br><br>To run minikube in hypervisor &#8211; <br>minikube start &#8211;vm-driver=kvm <br>In my case, KVM or any hypervisor you are going to use. <br><br>List of available drivers &#8211; <br>https://minikube.sigs.k8s.io/docs/drivers/<br></p>
+
+
+
+<ul class="wp-block-list"><li><a href="https://minikube.sigs.k8s.io/docs/drivers/docker/">Docker</a> &#8211; container-based (preferred)</li><li><a href="https://minikube.sigs.k8s.io/docs/drivers/kvm2/">KVM2</a> &#8211; VM-based (preferred)</li><li><a href="https://minikube.sigs.k8s.io/docs/drivers/virtualbox/">VirtualBox</a> &#8211; VM</li><li><a href="https://minikube.sigs.k8s.io/docs/drivers/none/">None</a> &#8211; bare-metal</li><li><a href="https://minikube.sigs.k8s.io/docs/drivers/podman/">Podman</a> &#8211; container (experimental)</li><li><a href="https://minikube.sigs.k8s.io/docs/drivers/ssh/">SSH</a> &#8211; remote ssh</li></ul>
+
+
+
+<p>Useful commands &#8211; <br>kubectl cluster-info<br>kubectl config view<br>kubectl get nodes<br>kubectl get pod -o wide   to get more information of the pods <br>kubectl version<br>minikube status<br>minikube dashboard &#8211;url    to access Kubernetes dashboard </p>
+
+
+
+<p>You will need minikube commands only at the beginning. The rest is the same as using normal kubernetes, you just need to use kubectl command. <br><br>Regards<br><br>Teza<br><br></p>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2021/03/17/usb-drive-shrink-in-size-how-to-fix/">USB drive shrink in size how to fix</a></span><span><a href="/index.php/2021/03/25/e-package-aptitude-has-no-installation-candidate/">E: Package aptitude has no installation candidate</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to fix Operation not possible due to RF-kill in Linux - Teza&#x27;s tech notes</title><meta name="description" content="you cannot bring back your wireless interface back. ifconfig wlan up wont work you get the message Operation not possible due to RF-Kill. Error is due to s">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>How to fix Operation not possible due to RF-kill in Linux</h1><div class="meta">8 November 2020 &nbsp; <span class="tag">Linux</span></div>
+
+		
+<p>you cannot bring back your wireless interface back. </p>
+
+
+
+<p><strong><code><span class="has-inline-color has-vivid-purple-color">ifconfig wlan up</span></code></strong>   wont work <br>you get the message <br><strong><code><span class="has-inline-color has-vivid-purple-color">Operation not possible due to RF-Kill.</span></code></strong><br><br>Error is due to soft block or hard block, wireless card has been switched off from the kernel. </p>
+
+
+
+<p><strong><code><span class="has-inline-color has-vivid-purple-color">Sudo rfkill list </span></code></strong></p>
+
+
+
+<p>find out what is being blocked </p>
+
+
+
+<p><strong><code><span class="has-inline-color has-vivid-purple-color">sudo rfkill unblock wifi<br>sudo rfkill unblock all </span></code></strong><br><br>re run <strong><code><span class="has-inline-color has-vivid-purple-color">sudo rfkill list</span></code></strong> to check if the wireless has been unblocked. </p>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2020/11/07/creating-vms-using-azure-quickstart-templates/">Creating VMs using Azure quickstart templates</a></span><span><a href="/index.php/2020/11/13/proudly-kiwis/">Proudly Kiwis</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

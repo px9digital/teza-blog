@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E: Package aptitude has no installation candidate - Teza&#x27;s tech notes</title><meta name="description" content="sudo add-apt-repository &quot;deb http://archive.ubuntu.com/ubuntu/ trusty main restricted universe multiverse&quot; sudo add-apt-repository deb http://archive.ubunt">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>E: Package aptitude has no installation candidate</h1><div class="meta">25 March 2021 &nbsp; <span class="tag">Linux</span></div>
+
+		
+<pre class="wp-block-code"><code>sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu/ trusty main restricted universe multiverse"
+sudo add-apt-repository deb http://archive.ubuntu.com/ubuntu/ trusty-security main restricted universe multiverse 
+sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu/ trusty-updates main restricted universe multiverse" 
+sudo add-apt-repository  "deb http://archive.ubuntu.com/ubuntu/ trusty-proposed main restricted universe multiverse" 
+sudo add-apt-repository  "deb http://archive.ubuntu.com/ubuntu/ trusty-backports main restricted universe multiverse" 
+
+# Then install
+
+sudo apt-get install aptitude</code></pre>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2021/03/18/installing-minikube-on-linux/">Installing Minikube on Linux</a></span><span><a href="/index.php/2021/03/26/zenmap-installation/">Zenmap Installation in Debian using ALIEN package converter</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

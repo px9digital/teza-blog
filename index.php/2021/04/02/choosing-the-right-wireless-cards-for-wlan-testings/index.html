@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wifi card with monitor mode and packet injections - Teza&#x27;s tech notes</title><meta name="description" content="When you do Wireless pen-testings, you want to use these tools. airmon-ng airodump-ng aireplay-ng Basically what that means is you want your wireless cards">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>wifi card with monitor mode and packet injections</h1><div class="meta">2 April 2021 &nbsp; <span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">Security</span></div>
+
+		
+<p>When you do Wireless pen-testings, you want to use these tools. <br>airmon-ng<br>airodump-ng <br>aireplay-ng <br><br>Basically what that means is you want your wireless cards to be able to perform these tasks.<br>Change monitor mode<br>Packet capturing<br>Packet Injection.<br><br>If you want to go fancier, you might also want to have a look at TX gain, band etc but nevermind that for now. </p>
+
+
+
+<p>Not all wireless cards support above functions. <br><br>And its hard to tell if you get the right wireless adapter, because there are many different wifi adapters brands out there, but you need to find one with the right chipset.<br><br>Here is a link for you to consult with. See if you wireless card has the right chipset. <br><a href="https://www.kali.org/docs/nethunter/wireless-cards/">https://www.kali.org/docs/nethunter/wireless-cards/</a><br>It will help you to find the right wireless cards, but sometimes you can get lucky even if your card is not on that list.  <br><br>For me, I have a built in Relatek chipset, which is not listed in the link above, but does all the required tasks to perform the wifi testing. <br>I also happened to buy a TP-Link TL-WN722N which happens to be version 2/3 (only version 1 has the right chipset) but I heard there is a way to get it working with different driver.<br><br>So, the best way to get the right wireless card, you need to find the right chipset . Do a bit of research on the card that you have or you are buying. <br>You wont know what chipset it uses, so you have to dig a bit into that as well. <br><br>use lspci to find out what chipset installed for your wireless<br>use lsusb to find out which chipset your wifi adapter uses. <br><br>Start off by changing to monitor mode and see if monitor mode is supported. Then carry on with other tools. <br>iwconfig wlan0 mode monitor <br><br>man info for the tools I mentioned earlier &#8211; </p>
+
+
+
+<p><em>airmon-ng This script can be used to enable monitor mode on wireless interfaces. It may also be used to go back from monitor mode to managed mode. Entering the airmon-ng command without parameters will show the interfaces status. It can also list/kill programs that can interfere with the wireless card operation.</em><br><br><em>airodump-ng is used for packet capturing of raw 802.11 frames for the intent of using them with aircrack-ng. If you have a GPS receiver connected to the computer, airodump-ng is capable of logging the coordinates of the found access points. Additionally, airodump-ng writes out a text file containing the details of all access points and clients seen.</em><br><br><em>aireplay-ng is used to inject/replay frames. The primary function is to generate traffic for the later use in aircrack-ng for cracking the WEP and WPA-PSK keys. There are different attacks which can cause deauthentications for the purpose of capturing WPA handshake data, fake authentications, Interactive packet replay, hand-crafted ARP request injection and ARP-request reinjection. With the packetforge-ng tool it&#8217;s possible to create arbitrary frames.</em></p>
+
+
+
+<p><br>Cheers</p>
+
+
+
+<p>Teza</p>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2021/03/26/zenmap-installation/">Zenmap Installation in Debian using ALIEN package converter</a></span><span><a href="/index.php/2021/04/03/how-to-change-default-password-on-huawei-ont-hs8545m5/">Changing Huawei ONT HS8545M5 password with MD5 and SHA256 hashes</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

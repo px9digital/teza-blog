@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress test on Linux - Teza&#x27;s tech notes</title><meta name="description" content="Download and install the stress test tool sudo amazon-linux-extras install epel -y sudo yum install stress -y Launch the stress test in background (for 800">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>Stress test on Linux</h1><div class="meta">15 October 2023 &nbsp; <span class="tag">Networking</span></div>
+
+		
+<p id="1486"><strong>Download and install the stress test tool</strong></p>
+
+
+
+<p id="3dc4"><code>sudo amazon-linux-extras install epel -y<br>sudo yum install stress -y</code></p>
+
+
+
+<p id="6048"><strong>Launch the stress test in background (for 800 seconds in that example)</strong></p>
+
+
+
+<p id="0334"><code>sudo stress --cpu 8 --timeout 800 &amp;</code></p>
+
+
+
+<p id="b526"><strong>Check the stress test processes with the top command</strong></p>
+
+
+
+<p id="9f5c"><code>top</code></p>
+
+
+
+<figure class="wp-block-image"><img decoding="async" src="https://miro.medium.com/v2/resize:fit:683/1*_QTqs3-Jjzg7XJ46jACayQ.png" alt=""/><figcaption class="wp-element-caption">Result for the top command</figcaption></figure>
+
+
+
+<p id="6e52"><strong>Manually stop the stress test (if needed)</strong></p>
+
+
+
+<p id="cdeb"><code>sudo killall stress</code></p>
+
+
+
+<p></p>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2021/09/06/dns-basics/">DNS demystified</a></span><span><a href="/index.php/2025/03/14/stop-clicking-why-i-moved-my-cloud-setup-into-terraform/">Stop clicking: why I moved my cloud setup into Terraform</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>

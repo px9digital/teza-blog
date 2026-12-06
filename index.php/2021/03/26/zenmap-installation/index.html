@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenmap Installation in Debian using ALIEN package converter - Teza&#x27;s tech notes</title><meta name="description" content="If you are familiar with Security tools or Penetration testing, you definitely must have heard of Nmap. Zenmap is a GUI of Nmap. However it is no longer in">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+</head><body><div class="wrap">
+<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
+<article><h1>Zenmap Installation in Debian using ALIEN package converter</h1><div class="meta">26 March 2021 &nbsp; <span class="tag">Linux</span><span class="tag">Security</span></div>
+
+		
+<p>If you are familiar with Security tools or Penetration testing, you definitely must have heard of Nmap. <br><br>Zenmap is a GUI of Nmap. <br><br>However it is no longer included in later version of Security testing OSs. <br>Below is an instruction on how to install it on Debian machines. <br><br>1) Download the latest RPM package at https://nmap.org/download.html<br>Optional <a href="https://nmap.org/zenmap/">Zenmap GUI</a> (all platforms): <a href="https://nmap.org/dist/zenmap-7.91-1.noarch.rpm">zenmap-7.91-1.noarch.rpm</a></p>
+
+
+
+<p>2) Note it is RPM package, so you will need to convert it to install on Debian. For that,  you will need a package converter called ALIEN. </p>
+
+
+
+<p>man alien &gt;&gt; alien is a program that converts between Red Hat rpm, Debian deb, Stampede slp, Slackware tgz, and Solaris pkg file formats. If you want to use a package from another linux distribution than the one you have installed on your system, you can use alien to convert it to your preferred package format and install it.</p>
+
+
+
+<p>3) Latest version of alien (alien_8.95) seems to have a glitch when installing so, if you happened to have installed that, you will need to uninstall and downgrade to alien_8.90.</p>
+
+
+
+<p>Download link below. <br>http://archive.ubuntu.com/ubuntu/pool/main/a/alien/alien_8.90_all.deb</p>
+
+
+
+<p>4) Install using your package manager or command line below.  <br>dpkg -i alien_8.90_all.deb<br><br>5) Convert your Zenmap RPM package that you downloaded to .deb<br>sudo alien zenmap-7.91-1.noarch.rpm<br><br>6) Now you will get the .deb package. Install it. <br>sudo dpkg -i zenmapconvertedfile.deb <br><br>7) Thats it. Now you can run your Zenmap on your Debian. <br><br></p>
+
+
+
+<p></p>
+
+
+
+<pre class="wp-block-preformatted"></pre>
+
+
+
+<p></p>
+
+
+
+<p></p>
+
+
+
+<p></p>
+
+
+
+<p><br><br></p>
+
+
+
+<p></p>
+	
+</article><nav class="pn"><span>&larr; <a href="/index.php/2021/03/25/e-package-aptitude-has-no-installation-candidate/">E: Package aptitude has no installation candidate</a></span><span><a href="/index.php/2021/04/02/choosing-the-right-wireless-cards-for-wlan-testings/">wifi card with monitor mode and packet injections</a> &rarr;</span></nav>
+<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
+</div></body></html>
