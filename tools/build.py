@@ -112,45 +112,46 @@ def minutes(p):
 
 
 CSS = """
-:root{--fg:#1b2130;--muted:#5d6878;--accent:#2f5bea;--bg:#fafbfd;--card:#fff;--soft:#eef2f8;--line:#e5e9f0;--code:#0f172a;--max:720px}
-@media (prefers-color-scheme:dark){:root{--fg:#e7eaf0;--muted:#9ba5b4;--accent:#7aa2ff;--bg:#0e1218;--card:#141a22;--soft:#1b232e;--line:#252e3a;--code:#0a0e14}}
+:root{--fg:#16191f;--muted:#6b7280;--faint:#9ca3af;--accent:#2952cc;--bg:#ffffff;--soft:#f3f5f9;--line:#eceef2;--code:#0f172a;--max:700px;
+--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--fg:#e8eaee;--muted:#9aa3b0;--faint:#6b7480;--accent:#8fb0ff;--bg:#111318;--soft:#1a1d24;--line:#23272f;--code:#0a0c10}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.75 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
-.col{max-width:var(--max);margin:0 auto;padding:0 22px}
-.top{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#4c1d95 100%);color:#fff}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;flex-wrap:wrap}
-.brand{color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}.brand:hover{text-decoration:none}
-.logo{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:15px}
-.bar nav a{color:rgba(255,255,255,.82);margin-left:18px;font-size:15px;font-weight:500}.bar nav a:hover{color:#fff;text-decoration:none}
-.hero{padding:30px 0 46px}.hero h1{font-size:38px;line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
-.hero p{margin:0;color:rgba(255,255,255,.8);font-size:18px}
-.hero-tags{margin-top:12px}
-.hero .meta{color:rgba(255,255,255,.75);font-size:15px}.hero .tag{background:rgba(255,255,255,.14);color:#fff}
-main{padding:40px 0 10px}
-.feed article{padding:30px 0;border-bottom:1px solid var(--line)}.feed article:first-child{padding-top:6px}
-.feed time{color:var(--muted);font-size:14px;letter-spacing:.02em}
-.feed h2{font-size:26px;line-height:1.3;margin:6px 0 10px;letter-spacing:-.01em}.feed h2 a{color:var(--fg)}.feed h2 a:hover{color:var(--accent);text-decoration:none}
-.feed p{margin:0 0 12px;color:var(--muted);font-size:17px}
-.more{font-weight:600;font-size:15.5px}
-.tag{display:inline-block;background:var(--soft);color:var(--muted);border-radius:999px;padding:1px 11px;margin:0 6px 6px 0;font-size:13px;font-weight:500}
-.post{font-size:18.5px}.post h2{font-size:25px;line-height:1.3;margin:1.8em 0 .5em}.post h3{font-size:21px;margin:1.6em 0 .4em}
-.post p{margin:0 0 1.15em}.post ul,.post ol{padding-left:1.3em;margin:0 0 1.2em}.post li{margin:.35em 0}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;border-top:4px solid;border-image:linear-gradient(90deg,#1e3a8a,#2952cc,#7c3aed) 1}
+a{color:var(--accent);text-decoration:none}
+.col{max-width:var(--max);margin:0 auto;padding:0 24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:26px 0 0;flex-wrap:wrap}
+.brand{color:var(--fg);font-weight:700;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.bar nav a{color:var(--muted);margin-left:22px;font-size:15px}.bar nav a:hover{color:var(--fg)}
+.hero{padding:64px 0 10px}.hero h1{font:700 38px/1.15 var(--sans);letter-spacing:-.025em;margin:0 0 14px}
+.hero p{margin:0;color:var(--muted);font-size:18.5px;max-width:560px}
+.hero .meta{color:var(--muted);font-size:15px}
+.hero-tags{margin-top:14px}
+main{padding:28px 0 10px}
+.tag{display:inline-block;background:var(--soft);color:var(--muted);border-radius:6px;padding:1px 9px;margin:0 6px 6px 0;font-size:13px}
+.years section{margin-top:44px}
+.years h2{font:700 15px/1 var(--sans);color:var(--faint);letter-spacing:.12em;margin:0 0 6px}
+.years ul{list-style:none;padding:0;margin:0}
+.years li{border-bottom:1px solid var(--line)}
+.years li a{display:block;padding:13px 0;color:var(--fg);font-size:18px;line-height:1.45;transition:color .15s,padding-left .15s}
+.years li a:hover{color:var(--accent);padding-left:6px}
+.count{color:var(--faint);font-size:14.5px;margin-top:10px}
+.post{font:19px/1.8 var(--serif)}
+.post h2{font:700 25px/1.3 var(--sans);letter-spacing:-.01em;margin:1.8em 0 .5em}.post h3{font:700 20px/1.35 var(--sans);margin:1.6em 0 .4em}
+.post p{margin:0 0 1.2em}.post ul,.post ol{padding-left:1.3em;margin:0 0 1.3em}.post li{margin:.4em 0}
+.post strong{font-weight:700}.post a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .post img{max-width:100%;height:auto;border-radius:10px}
-.post blockquote{margin:1.4em 0;padding:6px 20px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0}
-code{background:var(--soft);padding:2px 6px;border-radius:5px;font-size:.86em;font-family:"JetBrains Mono",Consolas,Menlo,monospace}
-pre{background:var(--code);color:#e5e7eb;padding:18px 20px;border-radius:12px;overflow:auto;font-size:14.5px;line-height:1.6}pre code{background:none;padding:0;color:inherit}
-.next-prev{margin:46px 0 0;border-top:1px solid var(--line)}
-.next-prev a{display:block;padding:18px 0;border-bottom:1px solid var(--line);color:var(--fg);font-weight:600}
-.next-prev small{display:block;color:var(--muted);font-weight:500;font-size:13.5px;margin-bottom:2px}
-.year{margin:38px 0 6px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.list{list-style:none;padding:0;margin:0}.list li{padding:10px 0;border-bottom:1px solid var(--line)}
-.list time{display:block;color:var(--muted);font-size:13.5px}.list a{color:var(--fg);font-weight:500}
-.pager{display:flex;justify-content:space-between;margin:34px 0 0;font-weight:600}
-footer{margin:56px 0 0;border-top:1px solid var(--line)}footer .col{padding-top:24px;padding-bottom:44px;color:var(--muted);font-size:14px}
-@media (max-width:600px){body{font-size:17px}.hero h1{font-size:29px}.feed h2{font-size:22px}.bar nav a{margin:0 16px 0 0}}
+.post blockquote{margin:1.5em 0;padding:4px 22px;border-left:3px solid var(--accent);color:var(--muted)}
+code{background:var(--soft);padding:2px 6px;border-radius:5px;font:.82em "JetBrains Mono",Consolas,Menlo,monospace}
+pre{background:var(--code);color:#e5e7eb;padding:18px 20px;border-radius:10px;overflow:auto;font-size:14.5px;line-height:1.6}pre code{background:none;padding:0;color:inherit}
+.next-prev{margin:56px 0 0;border-top:1px solid var(--line)}
+.next-prev a{display:block;padding:18px 0;border-bottom:1px solid var(--line);color:var(--fg);font-weight:600;font-size:17px}
+.next-prev a:hover{color:var(--accent)}
+.next-prev small{display:block;color:var(--faint);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+footer{margin:72px 0 0}footer .col{border-top:1px solid var(--line);padding-top:24px;padding-bottom:48px;color:var(--faint);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:var(--muted)}
+@media (max-width:600px){.hero{padding-top:40px}.hero h1{font-size:30px}.post{font-size:18px}.bar nav a{margin:0 18px 0 0}.years li a{font-size:17px}}
 """
-
 FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
            "<rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 "
            "font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>T</text></svg>")
@@ -167,13 +168,13 @@ def page(title, body, desc, hero, canonical):
 <link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="{TITLE}" href="/feed.xml">
 <link rel="icon" href="{FAVICON}">
 </head><body>
-<div class="top"><div class="col">
+<header class="col">
 <div class="bar"><a class="brand" href="/"><span class="logo">T</span>{TITLE}</a>
-<nav><a href="/">Home</a><a href="/archive/">Archive</a><a href="/about/">About</a></nav></div>
+<nav><a href="/">Writing</a><a href="/about/">About</a><a href="/feed.xml">RSS</a></nav></div>
 {hero}
-</div></div>
+</header>
 <main><div class="col">{body}</div></main>
-<footer><div class="col">&copy; {date.today().year} Teza Wynn Htut &middot; {TAGLINE} &middot; <a href="/feed.xml">RSS</a></div></footer>
+<footer><div class="col"><span>&copy; {date.today().year} Teza Wynn Htut</span><span>{TAGLINE}</span></div></footer>
 </body></html>"""
 
 
@@ -218,38 +219,21 @@ def main():
         body = f'<article class="post">{p["html"]}</article><div class="next-prev">{links}</div>'
         write(url_of(p), page(f'{p["title"]} | {TITLE}', body, excerpt(p, 155), hero, url_of(p)))
 
-    # home: single-column feed, 10 per page
-    per = 10
-    pages = [posts[i:i + per] for i in range(0, len(posts), per)]
-    for n, chunk in enumerate(pages, 1):
-        items = "".join(
-            f'<article><time>{fmt(p["date"])} &middot; {minutes(p)} min read</time>'
-            f'<h2><a href="{url_of(p)}">{html.escape(p["title"])}</a></h2>'
-            f'<p>{html.escape(excerpt(p))}</p><div>{tags_html(p)}</div>'
-            f'<a class="more" href="{url_of(p)}">Read more &rarr;</a></article>' for p in chunk)
-        prev_link = "" if n == 1 else f'<a href="{"/" if n == 2 else f"/page/{n - 1}/"}">&larr; Newer posts</a>'
-        next_link = "" if n == len(pages) else f'<a href="/page/{n + 1}/">Older posts &rarr;</a>'
-        body = f'<div class="feed">{items}</div><div class="pager"><span>{prev_link}</span><span>{next_link}</span></div>'
-        hero = ('<div class="hero"><h1>Notes from building things in the cloud.</h1>'
-                '<p>Linux, networking, cloud, security and automation. Practical write-ups of what worked, '
-                'what broke and what I learned.</p></div>')
-        content = page(TITLE if n == 1 else f"{TITLE} - page {n}", body, TAGLINE, hero, "/" if n == 1 else f"/page/{n}/")
-        if n == 1:
-            open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(content)
-        else:
-            write(f"/page/{n}/", content)
-
-    # archive
-    items, year = [], None
+    # home: years and titles only (also served at /archive/ for old links)
+    sections, year = [], None
     for p in posts:
         y = p["date"][:4]
         if y != year:
-            items.append(("</ul>" if year else "") + f'<div class="year">{y}</div><ul class="list">')
+            sections.append(("</ul></section>" if year else "") + f'<section><h2>{y}</h2><ul>')
             year = y
-        items.append(f'<li><time>{fmt(p["date"])}</time><a href="{url_of(p)}">{html.escape(p["title"])}</a></li>')
-    items.append("</ul>")
-    write("/archive/", page(f"Archive | {TITLE}", "".join(items), "All posts",
-                            f'<div class="hero"><h1>Archive</h1><p>{len(posts)} posts since 2020</p></div>', "/archive/"))
+        sections.append(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}</a></li>')
+    sections.append("</ul></section>")
+    body = '<div class="years">' + "".join(sections) + "</div>"
+    hero = ('<div class="hero"><h1>Notes from building things in the cloud.</h1>'
+            '<p>Linux, networking, cloud, security and automation. Practical write-ups of what worked, '
+            f'what broke and what I learned.</p><div class="count">{len(posts)} posts since 2020</div></div>')
+    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(page(TITLE, body, TAGLINE, hero, "/"))
+    write("/archive/", page(f"Archive | {TITLE}", body, TAGLINE, hero, "/"))
 
     about = ("<article class=\"post\"><p>Hi, I'm Teza. I'm a cloud and infrastructure engineer based in Auckland, New Zealand.</p>"
              "<p>I started out in networking and Linux, and these days I spend most of my time on cloud platforms, "
