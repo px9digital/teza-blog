@@ -151,6 +151,24 @@ pre{background:var(--code);color:#e5e7eb;padding:18px 20px;border-radius:10px;ov
 footer{margin:72px 0 0}footer .col{border-top:1px solid var(--line);padding-top:24px;padding-bottom:48px;color:var(--faint);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
 @media (max-width:600px){.hero{padding-top:40px}.hero h1{font-size:30px}.post{font-size:18px}.bar nav a{margin:0 18px 0 0}.years li a{font-size:17px}}
+.intro{margin:40px 0 6px;padding:34px 34px 30px;border-radius:18px;background:radial-gradient(1200px 300px at 0% 0%,rgba(41,82,204,.10),transparent 60%),radial-gradient(900px 300px at 100% 100%,rgba(124,58,237,.10),transparent 60%),var(--soft);border:1px solid var(--line)}
+.intro .who{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(41,82,204,.25)}
+.who b{display:block;font-size:16px}.who span{color:var(--muted);font-size:14.5px}
+.intro h1{font:700 34px/1.18 var(--sans);letter-spacing:-.025em;margin:0 0 10px}
+.intro p{margin:0;color:var(--muted);font-size:17.5px}
+.chips{margin-top:18px}.chip{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;font-size:13.5px}
+.years h2{display:flex;align-items:center;gap:10px;font:800 26px/1 var(--sans);color:var(--fg);letter-spacing:-.02em;margin:0 0 8px}
+.years h2 small{font:600 12px/1 var(--sans);color:var(--muted);background:var(--soft);border-radius:999px;padding:5px 9px;letter-spacing:.02em}
+.years li a{position:relative;padding:13px 28px 13px 18px}
+.years li a::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:linear-gradient(135deg,#2952cc,#7c3aed);opacity:.55}
+.years li a::after{content:"\2192";position:absolute;right:4px;color:var(--accent);opacity:0;transition:opacity .15s,right .15s}
+.years li a:hover::after{opacity:1;right:0}
+.post-head{margin:40px 0 0;padding:30px 0 6px}
+.post-head h1{font:800 38px/1.15 var(--sans);letter-spacing:-.025em;margin:0 0 14px;background:linear-gradient(90deg,var(--fg),var(--fg));-webkit-background-clip:text}
+.post-head .meta{color:var(--muted);font-size:15px}
+.rule{height:3px;width:64px;border-radius:3px;background:linear-gradient(90deg,#2952cc,#7c3aed);margin:22px 0 6px}
+@media (max-width:600px){.intro{padding:24px 20px}.intro h1{font-size:27px}.post-head h1{font-size:29px}}
 """
 FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
            "<rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 "
@@ -208,9 +226,9 @@ def main():
     for i, p in enumerate(posts):
         newer = posts[i - 1] if i > 0 else None
         older = posts[i + 1] if i + 1 < len(posts) else None
-        hero = (f'<div class="hero"><h1>{html.escape(p["title"])}</h1>'
+        hero = (f'<div class="post-head"><h1>{html.escape(p["title"])}</h1>'
                 f'<div class="meta">{fmt(p["date"])} &middot; {minutes(p)} min read</div>'
-                f'<div class="hero-tags">{tags_html(p)}</div></div>')
+                f'<div class="hero-tags">{tags_html(p)}</div><div class="rule"></div></div>')
         links = ""
         if newer:
             links += f'<a href="{url_of(newer)}"><small>Newer post</small>{html.escape(newer["title"])}</a>'
@@ -224,14 +242,18 @@ def main():
     for p in posts:
         y = p["date"][:4]
         if y != year:
-            sections.append(("</ul></section>" if year else "") + f'<section><h2>{y}</h2><ul>')
+            n_y = sum(1 for q in posts if q["date"][:4] == y)
+            sections.append(("</ul></section>" if year else "") + f'<section><h2>{y} <small>{n_y} post{"s" if n_y > 1 else ""}</small></h2><ul>')
             year = y
         sections.append(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}</a></li>')
     sections.append("</ul></section>")
     body = '<div class="years">' + "".join(sections) + "</div>"
-    hero = ('<div class="hero"><h1>Notes from building things in the cloud.</h1>'
-            '<p>Linux, networking, cloud, security and automation. Practical write-ups of what worked, '
-            f'what broke and what I learned.</p><div class="count">{len(posts)} posts since 2020</div></div>')
+    chips = "".join(f'<span class="chip">{c}</span>' for c in ("Cloud", "Linux", "Networking", "Security", "Automation", "Kubernetes"))
+    hero = ('<div class="intro"><div class="who"><div class="avatar">T</div><div><b>Teza Wynn Htut</b>'
+            '<span>Cloud &amp; infrastructure engineer &middot; Auckland, NZ</span></div></div>'
+            '<h1>Notes from building things in the cloud.</h1>'
+            '<p>Practical write-ups of what worked, what broke and what I learned along the way.</p>'
+            f'<div class="chips">{chips}</div></div>')
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(page(TITLE, body, TAGLINE, hero, "/"))
     write("/archive/", page(f"Archive | {TITLE}", body, TAGLINE, hero, "/"))
 
