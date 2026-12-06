@@ -11,6 +11,7 @@ Markdown body...
 Old WordPress posts (2020-2023) live in content/archive/posts_old.json.
 Run locally:  python tools/build.py   then open _site/index.html via any static server.
 """
+import hashlib
 import html
 import json
 import os
@@ -156,7 +157,7 @@ main{margin-top:-56px;padding-bottom:20px}
 .feature p{color:var(--muted);margin:0 0 16px;font-size:17px}
 .date{color:var(--faint);font-size:14px}
 .more{font-weight:700;color:var(--accent);font-size:15px}
-.section{margin-top:56px}
+.section{margin-top:56px}.section.first{margin-top:0}.section.first>h2{color:#fff}.section.first>h2::after{background:rgba(255,255,255,.15)}
 .section>h2{font:800 24px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 18px;display:flex;align-items:center;gap:12px}
 .section>h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .recent{padding:6px 30px}
@@ -207,6 +208,7 @@ footer .col{padding-top:40px;padding-bottom:40px}
 @media (max-width:640px){.hero h1{font-size:31px}.feature{padding:26px 22px}.feature h2{font-size:24px}.recent,.years{padding-left:20px;padding-right:20px}
 .post-card{padding:28px 22px}.post{font-size:18px}.bar nav a{padding:6px 9px}.years li a span{display:none}}
 """
+CSS_VER = hashlib.sha1(CSS.encode()).hexdigest()[:8]
 FAVICON = ("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>"
            "<rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 "
            "font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>T</text></svg>")
@@ -231,7 +233,7 @@ def page(title, body, desc, hero, canonical, tall=False):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={CSS_VER}">
 <link rel="icon" href="{FAVICON}">
 </head><body>
 <header class="band{' tall' if tall else ''}"><div class="col">
@@ -288,15 +290,7 @@ def main():
         body = f'<div class="card post-card"><article class="post">{p["html"]}</article></div>{AUTHOR}<div class="next-prev">{links}</div>'
         write(url_of(p), page(f'{p["title"]} | {TITLE}', body, excerpt(p, 155), hero, url_of(p), tall=True))
 
-    # home: featured latest, recent with summaries, then years and titles
-    def card_tags(q):
-        return "".join(f'<span class="tag">#{html.escape(t)}</span>' for t in q["tags"][:3])
-    f = posts[0]
-    feature = (f'<a class="card feature" href="{url_of(f)}"><div class="label">Latest post</div>'
-               f'<div class="date">{fmt(f["date"])} &middot; {minutes(f)} min read</div><h2>{html.escape(f["title"])}</h2>'
-               f'<p>{html.escape(excerpt(f, 260))}</p><div>{card_tags(f)}</div><span class="more">Read the post &rarr;</span></a>')
-    recent = "".join(f'<a href="{url_of(q)}"><div class="date">{fmt(q["date"])} &middot; {minutes(q)} min read</div>'
-                     f'<h3>{html.escape(q["title"])}</h3><p>{html.escape(excerpt(q, 170))}</p></a>' for q in posts[1:6])
+    # home: years and titles
     sections, year = [], None
     for p in posts:
         y = p["date"][:4]
@@ -307,11 +301,10 @@ def main():
         d = date(*map(int, p["date"].split("-")))
         sections.append(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}<span>{d:%d %b}</span></a></li>')
     sections.append("</ul></section>")
-    archive = f'<div class="section" id="all"><h2>All posts</h2><div class="card years">' + "".join(sections) + "</div></div>"
+    archive = f'<div class="section first" id="all"><h2>All posts</h2><div class="card years">' + "".join(sections) + "</div></div>"
     cta = (f'<div class="card cta"><div><h2>Prefer video?</h2><p>Tutorials and walkthroughs on my YouTube channel.</p></div>'
            f'<a class="btn" {YT_LINK}>{YT_ICON}Watch on YouTube</a></div>')
-    body = (feature + f'<div class="section"><h2>Recent posts</h2><div class="card recent">{recent}</div></div>'
-            + archive + cta)
+    body = archive + cta
     chips = "".join(f'<span class="chip">{c}</span>' for c in ("Cloud", "Linux", "Networking", "Security", "Automation", "Kubernetes"))
     hero = ('<div class="hero"><div class="who"><div class="avatar">T</div><div><b>Teza Wynn Htut</b>'
             '<span>Cloud &amp; infrastructure engineer &middot; Auckland, NZ</span></div></div>'
