@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing everything in an AWS account with Python - Teza&#x27;s tech notes</title><meta name="description" content="The console is fine for looking at one thing. When I want to know everything in an account, I write a few lines of Python. The pattern I reuse: One…">
+<meta property="og:title" content="Listing everything in an AWS account with Python - Teza&#x27;s tech notes"><meta property="og:description" content="The console is fine for looking at one thing. When I want to know everything in an account, I write a few lines of Python. The pattern I reuse: One…">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>T</text></svg>">
+</head><body>
+<div class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="/"><span class="logo">T</span>Teza's tech notes</a>
+<nav><a href="/">Home</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/feed.xml">RSS</a></nav></div>
+<div class="post-hero narrow"><h1>Listing everything in an AWS account with Python</h1><div class="meta">4 May 2023 &middot; 1 min read<br><br><span class="tag">python</span><span class="tag">boto3</span><span class="tag">aws</span></div></div>
+</div></div>
+<main><div class="wrap narrow"><article class="paper"><p>The console is fine for looking at one thing. When I want to know <em>everything</em> in an account, I write a few lines of Python.</p>
+<p>The pattern I reuse:</p>
+<ul><li><strong>One session per account and region.</strong> boto3 makes it easy to loop through regions, because resources hide in the ones you forgot about.</li><li><strong>Always use paginators.</strong> API calls return results in pages. Without a paginator you quietly get only the first 50 and think you've seen everything.</li><li><strong>Write to CSV.</strong> A spreadsheet is still the fastest way to sort, filter and share what you found.</li><li><strong>Read-only role.</strong> Inventory scripts only need to read. Give them nothing else.</li></ul>
+<p>The first time I ran one across all regions, I found a test instance someone had launched in a region nobody used. It had been running for months.</p></article><nav class="pn"><a href="/index.php/2022/09/21/least-privilege-without-the-headache/"><small>&larr; Older</small>Least privilege without the headache</a><a class="next" href="/index.php/2023/10/15/stress-test-on-linux/"><small>Newer &rarr;</small>Stress test on Linux</a></nav></div></main>
+<footer><div class="wrap"><span>&copy; 2026 Teza Wynn Htut</span><span>Linux, Cloud, Security and beyond</span></div></footer>
+</body></html>

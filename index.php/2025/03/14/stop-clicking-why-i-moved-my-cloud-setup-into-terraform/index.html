@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stop clicking: why I moved my cloud setup into Terraform - Teza&#x27;s tech notes</title><meta name="description" content="For a long time my cloud setup lived in my head and in the console. It worked, until I needed to build the same thing twice and couldn&#x27;t remember every che">
+<title>Stop clicking: why I moved my cloud setup into Terraform - Teza&#x27;s tech notes</title><meta name="description" content="For a long time my cloud setup lived in my head and in the console. It worked, until I needed to build the same thing twice and couldn&#x27;t remember every…">
+<meta property="og:title" content="Stop clicking: why I moved my cloud setup into Terraform - Teza&#x27;s tech notes"><meta property="og:description" content="For a long time my cloud setup lived in my head and in the console. It worked, until I needed to build the same thing twice and couldn&#x27;t remember every…">
 <link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
-</head><body><div class="wrap">
-<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
-<article><h1>Stop clicking: why I moved my cloud setup into Terraform</h1><div class="meta">14 March 2025 &nbsp; <span class="tag">terraform</span><span class="tag">iac</span></div>
-<p>For a long time my cloud setup lived in my head and in the console. It worked, until I needed to build the same thing twice and couldn't remember every checkbox.</p>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>T</text></svg>">
+</head><body>
+<div class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="/"><span class="logo">T</span>Teza's tech notes</a>
+<nav><a href="/">Home</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/feed.xml">RSS</a></nav></div>
+<div class="post-hero narrow"><h1>Stop clicking: why I moved my cloud setup into Terraform</h1><div class="meta">14 Mar 2025 &middot; 1 min read<br><br><span class="tag">terraform</span><span class="tag">iac</span></div></div>
+</div></div>
+<main><div class="wrap narrow"><article class="paper"><p>For a long time my cloud setup lived in my head and in the console. It worked, until I needed to build the same thing twice and couldn't remember every checkbox.</p>
 <p>So I moved it into Terraform. The first win wasn't speed, it was memory: the code <em>is</em> the documentation. If I want to know how a network or a role is set up, I read a file instead of clicking through ten screens.</p>
 <p>A few habits that made it stick:</p>
 <ul><li><strong>Remote state with locking.</strong> State on my laptop was a single point of failure. Shared, versioned, locked state means two runs can't fight each other.</li><li><strong>Plan, then apply the saved plan.</strong> <code>terraform plan -out tfplan</code> then <code>terraform apply tfplan</code>. What I reviewed is exactly what runs.</li><li><strong>Small modules I actually reuse.</strong> Not a giant framework, just the pieces I kept rebuilding.</li><li><strong>Read every plan line.</strong> "1 to change" can mean a restart. I don't apply anything I can't explain.</li></ul>
-<p>The console is still useful for looking around. It's just not where changes come from any more.</p>
-</article><nav class="pn"><span>&larr; <a href="/index.php/2023/10/15/stress-test-on-linux/">Stress test on Linux</a></span><span><a href="/index.php/2025/06/02/scripts-that-are-safe-to-run-twice/">Scripts that are safe to run twice</a> &rarr;</span></nav>
-<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
-</div></body></html>
+<p>The console is still useful for looking around. It's just not where changes come from any more.</p></article><nav class="pn"><a href="/index.php/2024/11/12/a-home-lab-network-that-teaches-you-something/"><small>&larr; Older</small>A home lab network that teaches you something</a><a class="next" href="/index.php/2025/04/03/terraform-state-what-it-is-and-why-you-lock-it/"><small>Newer &rarr;</small>Terraform state: what it is and why you lock it</a></nav></div></main>
+<footer><div class="wrap"><span>&copy; 2026 Teza Wynn Htut</span><span>Linux, Cloud, Security and beyond</span></div></footer>
+</body></html>

@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moving my game onto Kubernetes with k3s and Helm - Teza&#x27;s tech notes</title><meta name="description" content="My games used to run with Docker Compose on a single VM. It worked, but every deploy was a small leap of faith. I moved them to k3s , a lightweight Kuberne">
+<title>Moving my game onto Kubernetes with k3s and Helm - Teza&#x27;s tech notes</title><meta name="description" content="My games used to run with Docker Compose on a single VM. It worked, but every deploy was a small leap of faith. I moved them to k3s , a lightweight…">
+<meta property="og:title" content="Moving my game onto Kubernetes with k3s and Helm - Teza&#x27;s tech notes"><meta property="og:description" content="My games used to run with Docker Compose on a single VM. It worked, but every deploy was a small leap of faith. I moved them to k3s , a lightweight…">
 <link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
-</head><body><div class="wrap">
-<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
-<article><h1>Moving my game onto Kubernetes with k3s and Helm</h1><div class="meta">16 July 2026 &nbsp; <span class="tag">kubernetes</span><span class="tag">k3s</span><span class="tag">helm</span></div>
-<p>My games used to run with Docker Compose on a single VM. It worked, but every deploy was a small leap of faith.</p>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>T</text></svg>">
+</head><body>
+<div class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="/"><span class="logo">T</span>Teza's tech notes</a>
+<nav><a href="/">Home</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/feed.xml">RSS</a></nav></div>
+<div class="post-hero narrow"><h1>Moving my game onto Kubernetes with k3s and Helm</h1><div class="meta">16 Jul 2026 &middot; 1 min read<br><br><span class="tag">kubernetes</span><span class="tag">k3s</span><span class="tag">helm</span></div></div>
+</div></div>
+<main><div class="wrap narrow"><article class="paper"><p>My games used to run with Docker Compose on a single VM. It worked, but every deploy was a small leap of faith.</p>
 <p>I moved them to <strong>k3s</strong>, a lightweight Kubernetes, on the same VM. Same hardware, much better behaviour:</p>
 <ul><li><strong>Helm charts</strong> describe each app: deployment, service, storage, config. Each game is its own Helm release.</li><li><strong>Automatic rollback.</strong> Deploys run <code>helm upgrade --atomic</code>. If the new version doesn't become healthy, Helm rolls back by itself. A bad release can't stay live.</li><li><strong>Health checks.</strong> Kubernetes restarts a stuck process and only sends traffic when the app says it's ready.</li><li><strong>Traefik and cert-manager</strong> handle the ingress and TLS certificates, so HTTPS just works.</li></ul>
-<p>Is Kubernetes overkill for one VM? A bit. But it gave me rollbacks, health checks and a standard way to run more than one app, and it's the same tooling I'd use on a bigger cluster.</p>
-</article><nav class="pn"><span>&larr; <a href="/index.php/2026/04/23/keyless-deploys-from-github-actions/">Keyless deploys from GitHub Actions</a></span><span><a href="/index.php/2026/09/05/alerts-as-code-watching-latency-errors-and-ai-spend/">Alerts as code: watching latency, errors and AI spend</a> &rarr;</span></nav>
-<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
-</div></body></html>
+<p>Is Kubernetes overkill for one VM? A bit. But it gave me rollbacks, health checks and a standard way to run more than one app, and it's the same tooling I'd use on a bigger cluster.</p></article><nav class="pn"><a href="/index.php/2026/04/23/keyless-deploys-from-github-actions/"><small>&larr; Older</small>Keyless deploys from GitHub Actions</a><a class="next" href="/index.php/2026/09/05/alerts-as-code-watching-latency-errors-and-ai-spend/"><small>Newer &rarr;</small>Alerts as code: watching latency, errors and AI spend</a></nav></div></main>
+<footer><div class="wrap"><span>&copy; 2026 Teza Wynn Htut</span><span>Linux, Cloud, Security and beyond</span></div></footer>
+</body></html>

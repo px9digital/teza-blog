@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alerts as code: watching latency, errors and AI spend - Teza&#x27;s tech notes</title><meta name="description" content="Once the game was on Kubernetes, I added kube-prometheus-stack : Prometheus for metrics, Alertmanager for alerts and Grafana for dashboards. The alert rule">
+<title>Alerts as code: watching latency, errors and AI spend - Teza&#x27;s tech notes</title><meta name="description" content="Once the game was on Kubernetes, I added kube-prometheus-stack : Prometheus for metrics, Alertmanager for alerts and Grafana for dashboards. The alert…">
+<meta property="og:title" content="Alerts as code: watching latency, errors and AI spend - Teza&#x27;s tech notes"><meta property="og:description" content="Once the game was on Kubernetes, I added kube-prometheus-stack : Prometheus for metrics, Alertmanager for alerts and Grafana for dashboards. The alert…">
 <link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
-</head><body><div class="wrap">
-<header><a class="brand" href="/">Teza's tech notes</a><p>Linux, Cloud, Security and beyond</p></header>
-<article><h1>Alerts as code: watching latency, errors and AI spend</h1><div class="meta">5 September 2026 &nbsp; <span class="tag">prometheus</span><span class="tag">grafana</span><span class="tag">monitoring</span></div>
-<p>Once the game was on Kubernetes, I added <strong>kube-prometheus-stack</strong>: Prometheus for metrics, Alertmanager for alerts and Grafana for dashboards.</p>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>T</text></svg>">
+</head><body>
+<div class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="/"><span class="logo">T</span>Teza's tech notes</a>
+<nav><a href="/">Home</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/feed.xml">RSS</a></nav></div>
+<div class="post-hero narrow"><h1>Alerts as code: watching latency, errors and AI spend</h1><div class="meta">5 Sep 2026 &middot; 1 min read<br><br><span class="tag">prometheus</span><span class="tag">grafana</span><span class="tag">monitoring</span></div></div>
+</div></div>
+<main><div class="wrap narrow"><article class="paper"><p>Once the game was on Kubernetes, I added <strong>kube-prometheus-stack</strong>: Prometheus for metrics, Alertmanager for alerts and Grafana for dashboards.</p>
 <p>The alert rules live in Git with the app, so they're reviewed and versioned like code. I have seven:</p>
 <ul><li>Site down</li><li>A pod restarting repeatedly</li><li>Server error rate too high</li><li>Turn latency (p95) too slow</li><li>The AI returning badly-formed responses too often</li><li>AI spend near the daily budget</li><li>AI spend over the daily budget</li></ul>
 <p>The spend alerts matter most for an AI game. A bug or a busy evening can burn through a budget quickly, and I'd rather know in minutes than at the end of the month.</p>
-<p>My rule for alerts: each one must tell me something I'd act on. If I'd ignore it, it's a dashboard panel, not an alert. And I fire-tested the "site down" alert on purpose, because an alert you've never seen fire is just a hope.</p>
-</article><nav class="pn"><span>&larr; <a href="/index.php/2026/07/16/moving-my-game-onto-kubernetes-with-k3s-and-helm/">Moving my game onto Kubernetes with k3s and Helm</a></span><span><a href="/index.php/2026/11/29/building-a-kubernetes-platform-on-azure-step-by-step/">Building a Kubernetes platform on Azure, step by step</a> &rarr;</span></nav>
-<footer>&copy; 2026 Teza Wynn Htut &middot; <a href="/">All posts</a> &middot; <a href="/feed.xml">RSS</a></footer>
-</div></body></html>
+<p>My rule for alerts: each one must tell me something I'd act on. If I'd ignore it, it's a dashboard panel, not an alert. And I fire-tested the "site down" alert on purpose, because an alert you've never seen fire is just a hope.</p></article><nav class="pn"><a href="/index.php/2026/07/16/moving-my-game-onto-kubernetes-with-k3s-and-helm/"><small>&larr; Older</small>Moving my game onto Kubernetes with k3s and Helm</a><a class="next" href="/index.php/2026/10/18/scanning-container-images-with-trivy/"><small>Newer &rarr;</small>Scanning container images with Trivy</a></nav></div></main>
+<footer><div class="wrap"><span>&copy; 2026 Teza Wynn Htut</span><span>Linux, Cloud, Security and beyond</span></div></footer>
+</body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least privilege without the headache - Teza&#x27;s tech notes</title><meta name="description" content="&quot;Give it admin, we&#x27;ll tighten it later&quot; is how most cloud accounts end up insecure. Later never comes. What works for me instead: Start from nothing and…">
+<meta property="og:title" content="Least privilege without the headache - Teza&#x27;s tech notes"><meta property="og:description" content="&quot;Give it admin, we&#x27;ll tighten it later&quot; is how most cloud accounts end up insecure. Later never comes. What works for me instead: Start from nothing and…">
+<link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="Teza's tech notes" href="/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>T</text></svg>">
+</head><body>
+<div class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="/"><span class="logo">T</span>Teza's tech notes</a>
+<nav><a href="/">Home</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/feed.xml">RSS</a></nav></div>
+<div class="post-hero narrow"><h1>Least privilege without the headache</h1><div class="meta">21 Sep 2022 &middot; 1 min read<br><br><span class="tag">aws</span><span class="tag">iam</span><span class="tag">security</span></div></div>
+</div></div>
+<main><div class="wrap narrow"><article class="paper"><p>"Give it admin, we'll tighten it later" is how most cloud accounts end up insecure. Later never comes.</p>
+<p>What works for me instead:</p>
+<ul><li><strong>Start from nothing and add.</strong> Run the task, read the "access denied" error, add exactly that permission. Slow the first time, fast after that.</li><li><strong>Use roles, not users with keys.</strong> Things running in the cloud should assume a role. Long-lived access keys are the thing that leaks.</li><li><strong>Scope to resources.</strong> "Can read this one bucket" is far safer than "can read S3".</li><li><strong>Guardrails at the top.</strong> Organisation-level rules that nobody can override, like "no one turns off audit logging", catch the mistakes individual policies miss.</li><li><strong>Check what's actually used.</strong> The access history shows permissions that were granted but never used. Remove them.</li></ul>
+<p>Security people call it least privilege. I think of it as: if this got stolen, how bad would it be?</p></article><nav class="pn"><a href="/index.php/2022/03/08/five-small-bash-habits-that-save-me-every-week/"><small>&larr; Older</small>Five small Bash habits that save me every week</a><a class="next" href="/index.php/2023/05/04/listing-everything-in-an-aws-account-with-python/"><small>Newer &rarr;</small>Listing everything in an AWS account with Python</a></nav></div></main>
+<footer><div class="wrap"><span>&copy; 2026 Teza Wynn Htut</span><span>Linux, Cloud, Security and beyond</span></div></footer>
+</body></html>
