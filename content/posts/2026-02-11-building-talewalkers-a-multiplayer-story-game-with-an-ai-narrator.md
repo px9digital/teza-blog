@@ -15,4 +15,4 @@ The pieces:
 
 The hardest part wasn't the AI, it was the real-time side: what happens when a phone drops off Wi-Fi mid-scene, or two players act at the same moment. Most of my tests are about those edges, not the happy path.
 
-You can try it at px9.net.
+The game isn't open to the public right now. The next posts cover how it runs: [on Kubernetes with k3s and Helm](/index.php/2026/07/16/moving-my-game-onto-kubernetes-with-k3s-and-helm/), with [alerts on latency, errors and AI spend](/index.php/2026/09/05/alerts-as-code-watching-latency-errors-and-ai-spend/).

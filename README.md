@@ -26,6 +26,10 @@ Some `inline code`, **bold** and a [link](https://example.com).
 
 3. Commit and push (or use GitHub's **Add file > Create new file** in the browser). It is live in about a minute.
 
+## Projects and skills
+
+The home page and `/projects/` are built from the `PROJECTS`, `PROOF`, `LOOP` and `SKILLS` lists in `tools/build.py`. Each claim links to the post that backs it, so write the post first, then add the line.
+
 Tips:
 - Add `draft: true` to the header to keep a post unpublished.
 - Images: put them in `content/images/` and use `<img src="/images/name.png" alt="...">` in the post.
