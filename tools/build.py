@@ -79,7 +79,7 @@ def read_post(path):
         return None
     name = os.path.splitext(os.path.basename(path))[0]
     slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name)
-    return {"title": meta["title"].strip(), "date": meta["date"].strip(), "slug": slug,
+    return {"title": meta["title"].strip(), "date": meta["date"].strip(), "slug": slug, "period": meta.get("period", "").strip(),
             "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
             "html": md_to_html(m.group(2))}
 
@@ -212,8 +212,8 @@ footer .col{padding-top:40px;padding-bottom:40px}
 .wide .col{max-width:1160px}
 .band.home{position:relative;overflow:hidden;padding-bottom:0;background:#0a1119}
 .band.home .col{position:relative;z-index:2}
-.shot{position:absolute;z-index:1;right:0;top:0;height:100%;width:57%;margin:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:8% 40%;display:block}
+.shot{position:absolute;z-index:1;right:0;top:0;height:100%;width:60%;margin:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:26% 40%;display:block}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,17,25,.78) 0,rgba(10,17,25,0) 24%),linear-gradient(0deg,rgba(10,17,25,.55),rgba(10,17,25,0) 22%)}
 .home .hero{max-width:510px;padding:58px 0 64px}
 .home .hero .cert{display:inline-block;margin:0 0 20px;padding:6px 14px;border:1px solid rgba(240,163,94,.6);border-radius:8px;color:#ffd2a3;font-size:15px;font-weight:600;line-height:1.45}
@@ -254,7 +254,8 @@ a:focus-visible{outline:3px solid #f0a35e;outline-offset:3px;border-radius:6px}
 .skills{margin:0}
 .partof{margin:0 0 28px;padding:14px 18px;background:var(--soft);border-radius:10px;font:15px/1.5 var(--sans);color:var(--muted)}
 .post .partof a{font-weight:700}
-@media (max-width:1080px){.home .hero{max-width:none;padding:38px 0 30px}.shot{position:static;display:block;width:100%;height:auto;-webkit-mask-image:none;mask-image:none}.shot img{height:auto;max-height:480px;object-position:50% 30%}.shot::after{display:none}
+@media (min-width:1200px) and (max-width:1480px){.home .hero{max-width:430px}.home .hero h1{font-size:39px}.home .hero p{font-size:18px}}
+@media (max-width:1199px){.home .hero{max-width:none;padding:38px 0 30px}.shot{position:static;display:block;width:100%;height:auto;-webkit-mask-image:none;mask-image:none}.shot img{height:auto;max-width:680px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}.shot::after{display:none}
 .home .hero h1{font-size:37px}.proof .col{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 24px}.two{grid-template-columns:minmax(0,1fr)}
 .loop{grid-template-columns:minmax(0,1fr)}.loop li,.loop li:nth-last-child(-n+3){border-right:0;border-bottom:1px solid var(--line)}.loop li:last-child{border-bottom:0}
 .skills div{grid-template-columns:minmax(0,1fr);gap:5px}.proj{padding:26px 22px}.skills{padding:6px 22px}}
@@ -284,7 +285,7 @@ def page(title, body, desc, hero, canonical, tall=False, kind="", under=""):
 <link rel="canonical" href="https://{DOMAIN}{canonical}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="https://{DOMAIN}{canonical}">
-<meta property="og:image" content="https://{DOMAIN}/images/teza-blog-devops.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://{DOMAIN}/images/teza-blog-devops.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="/style.css?v={CSS_VER}">
@@ -451,7 +452,7 @@ def home_body(posts):
     loop = "".join(f'<li><h3>{n}</h3><p>{t}</p><a href="{post_url(u)}">{l} &rarr;</a></li>' for n, t, u, l in LOOP)
     skills = "".join(f'<div><dt>{n}</dt><dd>{t}</dd><dd><a href="{u if u[0] == "/" else post_url(u)}">{l} &rarr;</a></dd></div>' for n, t, u, l in SKILLS)
     recent = "".join(f'<a href="{url_of(p)}"><span class="date">{fmt(p["date"])}</span><h3>{html.escape(p["title"])}</h3>'
-                     f'<p>{html.escape(excerpt(p, 170))}</p></a>' for p in posts[:5])
+                     f'<p>{html.escape(excerpt(p, 170))}</p></a>' for p in [q for q in posts if not q.get("period")][:5])
     return (f'<div class="section first" id="work"><h2>What I\'ve built</h2>{top}<div class="two">{small}</div></div>'
             f'<div class="section" id="devops"><h2>How I run DevOps</h2><ol class="card loop">{loop}</ol></div>'
             f'<div class="section" id="skills"><h2>Skills, with the work to back them</h2><dl class="card skills">{skills}</dl></div>'
@@ -490,7 +491,7 @@ def main():
         newer = posts[i - 1] if i > 0 else None
         older = posts[i + 1] if i + 1 < len(posts) else None
         hero = (f'<div class="hero"><a class="crumb" href="/archive/#all">&larr; All posts</a><h1>{html.escape(p["title"])}</h1>'
-                f'<div class="meta">{fmt(p["date"])} &middot; {minutes(p)} min read</div>'
+                f'<div class="meta">{"Looking back at " + p["period"] if p.get("period") else fmt(p["date"])} &middot; {minutes(p)} min read</div>'
                 f'<div class="hero-tags">{tags_html(p)}</div></div>')
         links = ""
         if newer:
@@ -506,16 +507,22 @@ def main():
     listed = [p for p in posts if len(plain(p["html"])) > 20]
 
     # archive: years and titles
-    sections, year = [], None
-    for p in listed:
-        y = p["date"][:4]
-        if y != year:
-            n_y = sum(1 for q in listed if q["date"][:4] == y)
-            sections.append(("</ul></section>" if year else "") + f'<section><h3>{y} <small>{n_y} post{"s" if n_y > 1 else ""}</small></h3><ul>')
-            year = y
-        d = date(*map(int, p["date"].split("-")))
-        sections.append(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}<span>{d:%d %b}</span></a></li>')
-    sections.append("</ul></section>")
+    # posts with a "period:" are written now about earlier work: own group, no date shown
+    back = [p for p in listed if p.get("period")]
+    dated = [p for p in listed if not p.get("period")]
+
+    def group(title, items, small):
+        rows = "".join(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}{"" if p.get("period") else f"<span>{date(*map(int, p['date'].split('-'))):%d %b}</span>"}</a></li>' for p in items)
+        return f'<section><h3>{title} <small>{small}</small></h3><ul>{rows}</ul></section>'
+
+    sections = []
+    for y in sorted({p["date"][:4] for p in dated}, reverse=True):
+        items = [p for p in dated if p["date"][:4] == y]
+        sections.append(group(y, items, f'{len(items)} post{"s" if len(items) > 1 else ""}'))
+        if y == max(p["date"][:4] for p in dated):
+            for span in sorted({p["period"] for p in back}, reverse=True):
+                items = [p for p in back if p["period"] == span]
+                sections.append(group(f"Looking back: {span}", items, f'{len(items)} posts'))
     archive = f'<div class="section first" id="all"><h2>All posts</h2><div class="card years">' + "".join(sections) + "</div></div>"
     cta = (f'<div class="card cta"><div><h2>Prefer video?</h2><p>Tutorials and walkthroughs on my YouTube channel.</p></div>'
            f'<a class="btn" {YT_LINK}>{YT_ICON}Watch on YouTube</a></div>')
@@ -525,8 +532,8 @@ def main():
             '<h1>I build cloud platforms, break them on purpose, and write down what I learn.</h1>'
             '<p>AWS automation, Kubernetes, Terraform, FinOps and pipelines you can trust. Real builds, with the reasoning and the mistakes left in.</p>'
             '<div class="acts"><a class="act" href="/projects/">See what I\'ve built</a><a class="act alt" href="/#skills">Skills</a><a class="act alt" href="/contact/">Contact</a></div></div>')
-    shot = ('<picture class="shot"><source media="(max-width:1080px)" srcset="/images/hero-mobile.webp">'
-            '<img src="/images/hero.webp" width="933" height="640" alt="Hands on a keyboard under a glowing DevOps loop: plan, code, build, test, deploy, monitor"></picture>')
+    shot = ('<picture class="shot"><source media="(max-width:1199px)" srcset="/images/hero-mobile.webp?v=2">'
+            '<img src="/images/hero.webp?v=2" width="933" height="640" alt="Hands on a keyboard under a glowing DevOps loop: plan, code, build, test, deploy, monitor"></picture>')
     proof = '<div class="proof"><div class="col">' + "".join(
         f'<a href="{post_url(u)}"><b>{n}</b><span>{t}</span></a>' for n, t, u in PROOF) + "</div></div>"
     home = page(f"{TITLE} | Teza Wynn Htut, cloud and DevOps engineer", home_body(listed) + cta,

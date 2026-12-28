@@ -32,6 +32,7 @@ The home page and `/projects/` are built from the `PROJECTS`, `PROOF`, `LOOP` an
 
 Tips:
 - Add `draft: true` to the header to keep a post unpublished.
+- Writing now about earlier work? Keep the real `date:` and add `period: 2022–2025`. The post is listed under "Looking back".
 - Images: put them in `content/images/` and use `<img src="/images/name.png" alt="...">` in the post.
 - Preview locally: `python tools/build.py` then `python -m http.server -d _site 8000` and open http://localhost:8000.
 
