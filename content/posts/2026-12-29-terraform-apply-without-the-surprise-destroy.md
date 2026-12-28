@@ -1,13 +1,13 @@
 ---
 title: Terraform apply without the surprise destroy
 date: 2026-12-29
-studied: early December 2026
+period: 2022–2025
 tags: terraform, iac, aws, safety
 ---
 
 `terraform apply` will do exactly what the plan says. That's the problem. If the plan says "destroy the database" and you skimmed it, Terraform won't ask why.
 
-I went back over this in early December. These are the checks and tricks I'd use to stay out of trouble.
+These are the checks and tricks I'd use to stay out of trouble.
 
 ## Learn the four symbols
 
