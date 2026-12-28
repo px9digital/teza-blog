@@ -192,7 +192,7 @@ main{margin-top:-56px;padding-bottom:20px}
 code{background:var(--soft);padding:2px 6px;border-radius:5px;font:.82em "JetBrains Mono",Consolas,Menlo,monospace}
 pre{background:#0a1119;color:#e5e7eb;padding:18px 20px;border-radius:10px;overflow:auto;font-size:14.5px;line-height:1.6}pre code{background:none;padding:0;color:inherit}
 .author{margin-top:28px;padding:26px 30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.author .avatar{border:0}.author div{flex:1;min-width:220px}
+.author div{flex:1;min-width:220px}.author .avatar{border:0;flex:none;min-width:0}
 .author b{font-size:16.5px}.author p{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
 .next-prev{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
 .next-prev a{display:block;padding:18px 24px;color:var(--fg);font-weight:700;font-size:16.5px}
@@ -309,6 +309,7 @@ def post_url(name):
     return "/index.php/" + name[:10].replace("-", "/") + "/" + name[11:] + "/"
 
 
+BILLING = "2026-12-29-automating-aws-billing-transfer-dashboard-finops-and-flexera"
 SLEEPS = "2026-12-22-a-kubernetes-cluster-that-sleeps-with-lambda-as-the-safety-net"
 MOVING = "2026-12-12-moving-a-serverless-dashboard-to-kubernetes"
 HTTPS = "2026-12-06-https-on-kubernetes-with-traefik-and-cert-manager"
@@ -330,6 +331,16 @@ CIDR = "2023-08-22-subnets-and-cidr-without-the-headache"
 
 # id, title, summary, flow (text, highlighted) + caption, results, stack, posts
 PROJECTS = [
+    ("billing-dashboard", "An AWS billing dashboard, and the automation behind it",
+     "One page that shows every billing transfer across five AWS payer accounts, and whether its cost data is arriving. "
+     "It replaced a script that someone ran by hand, one account at a time. Everything runs inside AWS.",
+     (["CloudFront + S3", "Cognito login", "API Gateway", "*Python Lambda", "5 payer accounts in parallel"],
+      "The Lambda takes a short-lived role in each account and only reads. A 22-second budget keeps it under API Gateway's limit, so a slow account gives a partial result that says so, not an error page."),
+     ["Behind it, Lambda and DynamoDB create and track the cost exports, and SNS tells the team when a transfer starts or ends.",
+      "The automation ships through CodeCommit, CodePipeline and CodeBuild, with a manual approval before any account is touched.",
+      "The same approach set up Flexera cost reporting for well over a hundred accounts."],
+     ["Lambda", "API Gateway", "Cognito", "CloudFront", "DynamoDB", "S3", "Terraform", "CloudFormation", "CodePipeline", "Flexera"],
+     [(BILLING, "Read how it works")]),
     ("sleeping-cluster", "A Kubernetes cluster that sleeps, with Lambda as the safety net",
      "An internal dashboard that runs on Kubernetes while people use it and on Lambda the rest of the time. One URL, one login, "
      "and users never see the hand-over.",
@@ -340,15 +351,6 @@ PROJECTS = [
       "Night, 10-hour and budget guards keep it at around US$10&ndash;20 a month."],
      ["AWS", "Kubernetes (kubeadm)", "Lambda", "API Gateway", "EventBridge", "Cognito", "Cloud Map", "DynamoDB"],
      [(SLEEPS, "Read the build"), (MOVING, "Why I moved it")]),
-    ("aks-platform", "A GitOps platform on Azure Kubernetes Service",
-     "My app platform, rebuilt on AKS with every piece in Terraform and everything in the cluster deployed from Git by Argo CD. I ran it as a build project, then shut it down.",
-     (["Pull request", "Tests + Trivy", "OIDC login", "Private registry", "*Argo CD", "AKS"],
-      "Terraform built the network, cluster and registry. Argo CD installed Traefik, cert-manager and the apps from Git."),
-     ["HTTPS certificates were issued and set to renew without anyone touching them.",
-      "Cilium enforced network policy with eBPF, on a planned network with separate subnets.",
-      "No image-pull passwords: the cluster read the registry by identity."],
-     ["Azure", "AKS", "Terraform", "Argo CD", "Cilium", "Traefik", "cert-manager", "Helm"],
-     [(AKS, "Read the build"), (HTTPS, "HTTPS and GitOps"), (BUGS, "What went wrong")]),
     ("pod-identity", "Pod identity on Kubernetes, built without EKS",
      "On EKS, giving a pod its own IAM role is a checkbox. On a cluster I built with kubeadm, I put the whole trust chain together by hand.",
      (["Service account token", "Public OIDC issuer", "*IAM trust policy", "Short-lived AWS credentials"],
@@ -407,15 +409,17 @@ LOOP = [
     ("Monitor", "Alerts are code, each one is something I'd act on, and cost is watched like latency.", ALERTS, "Alerts as code"),
 ]
 SKILLS = [
-    ("Cloud", "AWS (Lambda, EC2, API Gateway, IAM, Cognito, EventBridge, DynamoDB, S3, CloudFront) and Azure (AKS, networking, storage)", MOVING, "Lambda to Kubernetes"),
-    ("Kubernetes", "AKS, k3s and kubeadm. Helm, Argo CD, Cilium, Traefik, cert-manager, pod identity", HTTPS, "HTTPS and GitOps"),
-    ("Infrastructure as code", "Terraform with remote locked state, reusable modules, imports and clean plans", STATE, "Terraform state"),
-    ("CI/CD", "GitHub Actions, OIDC, policy checks, approvals, staged rollouts and automatic rollback", KEYLESS, "Keyless deploys"),
+    ("Cloud", "AWS: Lambda, EC2, API Gateway, IAM, Cognito, EventBridge, DynamoDB, S3, CloudFront, and work across many accounts", MOVING, "Lambda to Kubernetes"),
+    ("Kubernetes", "kubeadm on EC2 and k3s. Helm, Argo CD, Traefik, cert-manager, pod identity", SLEEPS, "The cluster that sleeps"),
+    ("Infrastructure as code", "Terraform with remote locked state and reusable modules, and CloudFormation with change sets", STATE, "Terraform state"),
+    ("CI/CD", "AWS CodePipeline, CodeBuild and CodeCommit, GitHub Actions, OIDC, approvals and automatic rollback", KEYLESS, "Keyless deploys"),
     ("Security", "Least-privilege IAM, workload identity, image and secret scanning, network policy", LEAST, "Least privilege"),
     ("Observability", "Prometheus, Alertmanager and Grafana. Alert rules in Git, and fire-tested", ALERTS, "Alerts as code"),
     ("Reliability", "Failure testing, health checks, fallbacks, runbooks and incident timelines", INCIDENT, "Incident timelines"),
-    ("Cloud cost", "Budgets, anomaly alerts, tagging and shutting down what nobody is using", COST, "Cost alerts"),
+    ("FinOps", "Cloud cost: AWS billing transfer, Cost and Usage Reports, budgets, anomaly alerts and tagging. Flexera setup and automation", BILLING, "Billing automation"),
+    ("AI cost", "Daily AI budgets with alerts before and after the limit, tracked next to latency and errors", ALERTS, "Alerts on AI spend"),
     ("Code", "Python (boto3, WebSockets), Bash and PowerShell", TWICE, "Automation habits"),
+    ("Websites", "px9.net, which I built and ran, and this site: HTML, CSS, a Python site generator, DNS and HTTPS", "/projects/#this-site", "How this site is built"),
     ("Linux and networking", "Subnets and CIDR, DNS, TLS, SSH, load balancers and packet capture", CIDR, "Subnets and CIDR"),
 ]
 
@@ -445,7 +449,7 @@ def home_body(posts):
     top = "".join(project_html(p, False) for p in PROJECTS[:2])
     small = "".join(project_html((p[0], p[1], p[2], None, None, p[5], p[6][:1]), False) for p in PROJECTS[2:])
     loop = "".join(f'<li><h3>{n}</h3><p>{t}</p><a href="{post_url(u)}">{l} &rarr;</a></li>' for n, t, u, l in LOOP)
-    skills = "".join(f'<div><dt>{n}</dt><dd>{t}</dd><dd><a href="{post_url(u)}">{l} &rarr;</a></dd></div>' for n, t, u, l in SKILLS)
+    skills = "".join(f'<div><dt>{n}</dt><dd>{t}</dd><dd><a href="{u if u[0] == "/" else post_url(u)}">{l} &rarr;</a></dd></div>' for n, t, u, l in SKILLS)
     recent = "".join(f'<a href="{url_of(p)}"><span class="date">{fmt(p["date"])}</span><h3>{html.escape(p["title"])}</h3>'
                      f'<p>{html.escape(excerpt(p, 170))}</p></a>' for p in posts[:5])
     return (f'<div class="section first" id="work"><h2>What I\'ve built</h2>{top}<div class="two">{small}</div></div>'
@@ -519,18 +523,18 @@ def main():
             '<span>Cloud &amp; DevOps engineer &middot; Auckland, NZ</span></div></div>'
             f'<p class="cert">{CERT}</p>'
             '<h1>I build cloud platforms, break them on purpose, and write down what I learn.</h1>'
-            '<p>Kubernetes on AWS and Azure, Terraform, GitOps and keyless pipelines. Real builds, with the reasoning and the mistakes left in.</p>'
+            '<p>AWS automation, Kubernetes, Terraform, FinOps and pipelines you can trust. Real builds, with the reasoning and the mistakes left in.</p>'
             '<div class="acts"><a class="act" href="/projects/">See what I\'ve built</a><a class="act alt" href="/#skills">Skills</a><a class="act alt" href="/contact/">Contact</a></div></div>')
     shot = ('<picture class="shot"><source media="(max-width:1080px)" srcset="/images/hero-mobile.webp">'
             '<img src="/images/hero.webp" width="933" height="640" alt="Hands on a keyboard under a glowing DevOps loop: plan, code, build, test, deploy, monitor"></picture>')
     proof = '<div class="proof"><div class="col">' + "".join(
         f'<a href="{post_url(u)}"><b>{n}</b><span>{t}</span></a>' for n, t, u in PROOF) + "</div></div>"
     home = page(f"{TITLE} | Teza Wynn Htut, cloud and DevOps engineer", home_body(listed) + cta,
-                "Cloud and DevOps engineer in Auckland. Kubernetes on AWS and Azure, Terraform, GitOps, keyless CI/CD and the posts behind each build.",
+                "Cloud and DevOps engineer in Auckland. AWS automation, Kubernetes, Terraform, FinOps, CI/CD and the posts behind each build.",
                 hero, "/", kind="home", under=shot)
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(home.replace("</header>", "</header>" + proof, 1))
     write("/projects/", page(f"Projects | {TITLE}", "".join(project_html(p, True) for p in PROJECTS),
-          "What I've built: Kubernetes on AWS and Azure, GitOps, pod identity, keyless pipelines and an AI game.",
+          "What I've built: an AWS billing dashboard, Kubernetes on AWS, pod identity, keyless pipelines and an AI game.",
           '<div class="hero"><h1>Projects</h1><p>What I built, how it fits together and how it turned out. Each one links to the full write-up.</p></div>',
           "/projects/", kind="projects"))
     write("/archive/", page(f"Archive | {TITLE}", archive + cta,
