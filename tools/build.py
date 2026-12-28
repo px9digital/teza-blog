@@ -79,7 +79,7 @@ def read_post(path):
         return None
     name = os.path.splitext(os.path.basename(path))[0]
     slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name)
-    return {"title": meta["title"].strip(), "date": meta["date"].strip(), "slug": slug, "period": meta.get("period", "").strip(),
+    return {"title": meta["title"].strip(), "date": meta["date"].strip(), "slug": slug, "period": meta.get("period", "").strip(), "studied": meta.get("studied", "").strip(),
             "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
             "html": md_to_html(m.group(2))}
 
@@ -88,6 +88,15 @@ def read_post(path):
 def fmt(d):
     y, m, dd = map(int, d.split("-"))
     return f"{dd} {date(y, m, dd):%B %Y}"
+
+
+def shown_date(p):
+    # "period:" = looking back at earlier work, "studied:" = when I learned it. Both replace the writing date.
+    if p.get("period"):
+        return "Looking back at " + p["period"]
+    if p.get("studied"):
+        return "Studied in " + p["studied"]
+    return fmt(p["date"])
 
 
 def url_of(p):
@@ -451,7 +460,7 @@ def home_body(posts):
     small = "".join(project_html((p[0], p[1], p[2], None, None, p[5], p[6][:1]), False) for p in PROJECTS[2:])
     loop = "".join(f'<li><h3>{n}</h3><p>{t}</p><a href="{post_url(u)}">{l} &rarr;</a></li>' for n, t, u, l in LOOP)
     skills = "".join(f'<div><dt>{n}</dt><dd>{t}</dd><dd><a href="{u if u[0] == "/" else post_url(u)}">{l} &rarr;</a></dd></div>' for n, t, u, l in SKILLS)
-    recent = "".join(f'<a href="{url_of(p)}"><span class="date">{fmt(p["date"])}</span><h3>{html.escape(p["title"])}</h3>'
+    recent = "".join(f'<a href="{url_of(p)}"><span class="date">{shown_date(p)}</span><h3>{html.escape(p["title"])}</h3>'
                      f'<p>{html.escape(excerpt(p, 170))}</p></a>' for p in [q for q in posts if not q.get("period")][:5])
     return (f'<div class="section first" id="work"><h2>What I\'ve built</h2>{top}<div class="two">{small}</div></div>'
             f'<div class="section" id="devops"><h2>How I run DevOps</h2><ol class="card loop">{loop}</ol></div>'
@@ -491,7 +500,7 @@ def main():
         newer = posts[i - 1] if i > 0 else None
         older = posts[i + 1] if i + 1 < len(posts) else None
         hero = (f'<div class="hero"><a class="crumb" href="/archive/#all">&larr; All posts</a><h1>{html.escape(p["title"])}</h1>'
-                f'<div class="meta">{"Looking back at " + p["period"] if p.get("period") else fmt(p["date"])} &middot; {minutes(p)} min read</div>'
+                f'<div class="meta">{shown_date(p)} &middot; {minutes(p)} min read</div>'
                 f'<div class="hero-tags">{tags_html(p)}</div></div>')
         links = ""
         if newer:
@@ -512,7 +521,7 @@ def main():
     dated = [p for p in listed if not p.get("period")]
 
     def group(title, items, small):
-        rows = "".join(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}{"" if p.get("period") else f"<span>{date(*map(int, p['date'].split('-'))):%d %b}</span>"}</a></li>' for p in items)
+        rows = "".join(f'<li><a href="{url_of(p)}">{html.escape(p["title"])}{"" if p.get("period") else f"<span>{date(*map(int, p['date'].split('-'))):{'%b' if p.get('studied') else '%d %b'}}</span>"}</a></li>' for p in items)
         return f'<section><h3>{title} <small>{small}</small></h3><ul>{rows}</ul></section>'
 
     sections = []
