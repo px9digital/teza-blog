@@ -1,6 +1,7 @@
 ---
 title: Automating AWS Billing Transfer: exports, a dashboard and Flexera
-date: 2026-12-29
+date: 2026-08-20
+moved_from: 2026-12-29
 tags: aws, finops, billing, automation, flexera
 ---
 

@@ -1,12 +1,13 @@
 ---
 title: Looking back: from a notepad file to Terragrunt
-date: 2026-12-29
+date: 2026-06-11
+moved_from: 2026-12-29
 tags: aws, terraform, terragrunt, career, automation
 ---
 
 Nobody starts with everything in code. Here's my path so far: how I went from clicking through the AWS console to rolling out changes across many accounts from code.
 
-I'm writing this at the end of 2026, looking back over a bit more than five years.
+This looks back over a bit more than five years.
 
 ## Stage 1: the console and a notepad
 

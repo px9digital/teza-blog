@@ -80,6 +80,7 @@ def read_post(path):
     name = os.path.splitext(os.path.basename(path))[0]
     slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name)
     return {"title": meta["title"].strip(), "date": meta["date"].strip(), "slug": slug, "period": meta.get("period", "").strip(), "studied": meta.get("studied", "").strip(),
+            "moved_from": meta.get("moved_from", "").strip(),
             "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
             "html": md_to_html(m.group(2))}
 
@@ -319,9 +320,9 @@ def post_url(name):
     return "/index.php/" + name[:10].replace("-", "/") + "/" + name[11:] + "/"
 
 
-BILLING = "2026-12-29-automating-aws-billing-transfer-dashboard-finops-and-flexera"
-SLEEPS = "2026-12-22-a-kubernetes-cluster-that-sleeps-with-lambda-as-the-safety-net"
-MOVING = "2026-12-12-moving-a-serverless-dashboard-to-kubernetes"
+BILLING = "2026-08-20-automating-aws-billing-transfer-dashboard-finops-and-flexera"
+SLEEPS = "2026-11-10-a-kubernetes-cluster-that-sleeps-with-lambda-as-the-safety-net"
+MOVING = "2026-10-27-moving-a-serverless-dashboard-to-kubernetes"
 HTTPS = "2026-12-06-https-on-kubernetes-with-traefik-and-cert-manager"
 BUGS = "2026-12-05-three-bugs-from-my-kubernetes-build-and-what-they-taught-me"
 AKS = "2026-11-29-building-a-kubernetes-platform-on-azure-step-by-step"
@@ -511,6 +512,14 @@ def main():
         note = f'<p class="partof">Part of a project: <a href="/projects/#{part[0]}">{html.escape(part[1])}</a></p>' if part else ""
         body = f'<div class="card post-card"><article class="post">{note}{p["html"]}</article></div>{AUTHOR}<div class="next-prev">{links}</div>'
         write(url_of(p), page(f'{p["title"]} | {TITLE}', body, excerpt(p, 155), hero, url_of(p), tall=True))
+
+    # "moved_from:" keeps the old address working after a date change
+    for p in posts:
+        if p.get("moved_from"):
+            write(url_of({**p, "date": p["moved_from"]}),
+                  f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(p["title"])}</title>'
+                  f'<link rel="canonical" href="https://{DOMAIN}{url_of(p)}"><meta http-equiv="refresh" content="0; url={url_of(p)}">'
+                  f'</head><body><p>This post is now <a href="{url_of(p)}">here</a>.</p></body></html>')
 
     # posts with nothing left in them (lost video embeds) keep their page but are not listed
     listed = [p for p in posts if len(plain(p["html"])) > 20]

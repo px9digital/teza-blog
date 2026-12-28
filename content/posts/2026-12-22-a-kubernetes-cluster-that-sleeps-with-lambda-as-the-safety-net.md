@@ -1,10 +1,11 @@
 ---
 title: A Kubernetes cluster that sleeps, with Lambda as the safety net
-date: 2026-12-22
+date: 2026-11-10
+moved_from: 2026-12-22
 tags: kubernetes, aws, serverless, reliability, cost
 ---
 
-Last week I [moved an internal dashboard from Lambda to Kubernetes](/index.php/2026/12/12/moving-a-serverless-dashboard-to-kubernetes/) and admitted that serverless was still cheaper. So I kept both. The cluster only runs while someone is using the dashboard, and Lambda answers the rest of the time. Users never see the difference.
+Two weeks ago I [moved an internal dashboard from Lambda to Kubernetes](/index.php/2026/10/27/moving-a-serverless-dashboard-to-kubernetes/) and admitted that serverless was still cheaper. So I kept both. The cluster only runs while someone is using the dashboard, and Lambda answers the rest of the time. Users never see the difference.
 
 Here's how the hand-over works, and what I'd check when it goes wrong.
 

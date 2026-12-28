@@ -1,6 +1,7 @@
 ---
 title: Moving a serverless dashboard to Kubernetes (and why serverless was still cheaper)
-date: 2026-12-12
+date: 2026-10-27
+moved_from: 2026-12-12
 tags: kubernetes, aws, serverless, iam
 ---
 
