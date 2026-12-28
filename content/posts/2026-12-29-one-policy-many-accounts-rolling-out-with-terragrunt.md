@@ -1,7 +1,7 @@
 ---
 title: One policy, many accounts: rolling out with Terragrunt
-date: 2026-12-29
-period: 2022–2025
+date: 2026-09-24
+moved_from: 2026-12-29
 tags: terraform, terragrunt, aws, automation
 ---
 

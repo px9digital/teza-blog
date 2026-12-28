@@ -1,7 +1,7 @@
 ---
 title: Moving console clicks into CloudShell scripts
-date: 2026-12-29
-period: 2022–2025
+date: 2026-01-22
+moved_from: 2026-12-29
 tags: aws, bash, automation
 ---
 

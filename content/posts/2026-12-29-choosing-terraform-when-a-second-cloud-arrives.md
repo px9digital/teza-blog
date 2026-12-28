@@ -1,7 +1,7 @@
 ---
 title: Choosing Terraform when a second cloud arrives
-date: 2026-12-29
-period: 2022–2025
+date: 2026-05-14
+moved_from: 2026-12-29
 tags: terraform, iac, cloudformation
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Terraform apply without the surprise destroy
-date: 2026-12-29
-period: 2022–2025
+date: 2026-12-03
+moved_from: 2026-12-29
 tags: terraform, iac, aws, safety
 ---
 
