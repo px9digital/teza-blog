@@ -576,7 +576,7 @@ def main():
     about = ("<article class=\"post\"><p>Hi, I'm Teza. I'm a cloud and DevOps engineer based in Auckland, New Zealand.</p>"
              "<p>I started out in networking and Linux, and these days I spend most of my time on cloud platforms, "
              "infrastructure as code, CI/CD, security and keeping costs under control. Outside of that I build games "
-             "and side projects, and run them on Kubernetes so I can learn by doing. "
+             "and side projects, and run them on Kubernetes. "
              "The <a href=\"/projects/\">projects page</a> shows what I've built and how each one turned out.</p>"
              f"<p>I hold the {CERT} certification.</p>"
              "<p>This blog is where I write things down: fixes for errors I hit, how I set things up, and lessons I'd "

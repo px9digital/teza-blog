@@ -29,7 +29,7 @@ I didn't want a "start the cluster" button. Sign-in already happens, so I used i
 
 The first person in that window doesn't wait for anything. They're on Lambda, and their next click may already land on Kubernetes.
 
-## Guards, so a lab can't become a bill
+## Guards, so a cluster can't become a surprise bill
 
 Anything tagged for this project gets shut down by a stopper Lambda:
 
@@ -37,7 +37,7 @@ Anything tagged for this project gets shut down by a stopper Lambda:
 - if any server has been up more than 10 hours
 - when the monthly budget hits 100%
 
-The stopper moves the routes to Lambda *first*, then stops the servers, then emails me. On a budget stop it also sets a `Hold` tag, so signing in doesn't wake the cluster again until I've looked at the bill. A `KeepAwake=true` tag does the opposite for study sessions. The 10-hour rule still applies, so I can't forget it overnight.
+The stopper moves the routes to Lambda *first*, then stops the servers, then emails me. On a budget stop it also sets a `Hold` tag, so signing in doesn't wake the cluster again until I've looked at the bill. A `KeepAwake=true` tag does the opposite when I'm working on the cluster itself. The 10-hour rule still applies, so I can't forget it overnight.
 
 It runs at around US$10–20 a month.
 

@@ -5,7 +5,7 @@ moved_from: 2026-12-12
 tags: kubernetes, aws, serverless, iam
 ---
 
-I've been moving an internal reporting dashboard from AWS Lambda to a Kubernetes cluster I built myself with kubeadm on EC2. Part of it was study. But I wanted a reason I could defend, so here's the honest version.
+I've been moving an internal reporting dashboard from AWS Lambda to a Kubernetes cluster I built myself with kubeadm on EC2. I wanted a reason I could defend, so here's the honest version.
 
 ## Serverless was the better fit for this app
 

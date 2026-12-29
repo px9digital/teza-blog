@@ -5,7 +5,7 @@ moved_from: 2026-12-29
 tags: aws, cloudformation, iac
 ---
 
-CloudFormation was my first real infrastructure as code. The templates took a while to learn. The habit that mattered more was reading the change set.
+CloudFormation was my first real infrastructure as code. The habit that mattered most was reading the change set.
 
 ## Preview first, always
 

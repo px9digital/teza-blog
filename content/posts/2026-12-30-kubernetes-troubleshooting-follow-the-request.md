@@ -4,13 +4,13 @@ date: 2026-12-30
 tags: kubernetes, troubleshooting, aws, ingress, storage
 ---
 
-I've been learning Kubernetes troubleshooting on a practice cluster. These are my notes, applied to a cluster I run myself: [my reporting dashboard](/index.php/2026/10/27/moving-a-serverless-dashboard-to-kubernetes/).
+Here are the Kubernetes troubleshooting tips and tricks I use, shown on a cluster I built and run: [my reporting dashboard](/index.php/2026/10/27/moving-a-serverless-dashboard-to-kubernetes/).
 
 The trick is to stop guessing and follow the request, one hop at a time.
 
 ![My dashboard cluster. The browser goes through API Gateway and a VPC link into the cluster, then to a Service and two dashboard pods. Argo CD deploys from Git. Prometheus feeds Grafana and Alertmanager. An Ingress and a PersistentVolumeClaim for Prometheus are what I'm adding next. The numbers show the order to check things in.](/images/dashboard-cluster.svg)
 
-The solid boxes run today. The dashed ones are what I'm adding next, using what these notes taught me. The numbers are the order I check things in. Start at the pod and work outwards. If the pod is broken, nothing in front of it can work.
+The solid boxes run today. The dashed ones are what I'm adding next. The numbers are the order I check things in. Start at the pod and work outwards. If the pod is broken, nothing in front of it can work.
 
 ## The four commands to start with
 
@@ -226,7 +226,7 @@ My dashboard doesn't need a disk. Its data is in DynamoDB and S3, so I can rebui
 
 ### The MySQL one
 
-This is from the practice cluster, and it's worth knowing. MySQL keeps its data in `/var/lib/mysql`. A new EBS volume isn't quite empty: it has a `lost+found` folder. MySQL sees it, decides the directory is already in use and won't start. Mount a subfolder instead:
+If you run a database in the cluster, this one is worth knowing. MySQL keeps its data in `/var/lib/mysql`. A new EBS volume isn't quite empty: it has a `lost+found` folder. MySQL sees it, decides the directory is already in use and won't start. Mount a subfolder instead:
 
 ```yaml
 apiVersion: apps/v1
@@ -296,7 +296,7 @@ Mine is installed by Argo CD, not by hand, so the settings live in Git.
 
 For now I open Grafana through a private tunnel. With the Ingress, it can sit behind the same sign-in as the dashboard. **An Ingress has to be in the same namespace as the Service it points to**, so Grafana's goes in `monitoring`, not next to the dashboard.
 
-These are the panels I'm adding from these notes:
+These are the panels I'm adding next:
 
 ```text
 # Pods that keep restarting

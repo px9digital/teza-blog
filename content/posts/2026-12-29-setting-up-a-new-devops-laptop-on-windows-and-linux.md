@@ -15,7 +15,7 @@ This is the order I'd do it in, starting with VS Code. There's one section for W
 - AWS CLI and the Session Manager plugin
 - Terraform
 - Docker
-- kubectl, Helm and kind (a small practice cluster)
+- kubectl, Helm and kind (a small local cluster)
 - Python and jq
 
 If it's a work laptop, check what you're allowed to install first. You may need IT for admin rights.
