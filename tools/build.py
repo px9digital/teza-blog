@@ -55,6 +55,13 @@ def md_to_html(md):
             if h and len(lines) == 1:
                 lvl = len(h.group(1))
                 out.append(f"<h{lvl}>{inline(h.group(2))}</h{lvl}>")
+            elif len(lines) == 1 and re.match(r"^!\[[^\]]*\]\(/images/[\w.-]+\)$", lines[0]):
+                alt, src = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", lines[0]).groups()
+                out.append(f'<p><a href="{src}"><img src="{src}" alt="{html.escape(alt)}"></a></p>')
+            elif len(lines) > 2 and all(l.startswith("|") for l in lines) and re.match(r"^[|\s:-]+$", lines[1]):
+                rows = [[inline(c.strip()) for c in l.strip().strip("|").split("|")] for l in lines]
+                out.append('<div class="table"><table><thead><tr>' + "".join(f"<th>{c}</th>" for c in rows[0]) + "</tr></thead><tbody>"
+                           + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows[2:]) + "</tbody></table></div>")
             elif all(re.match(r"^[-*] ", l) for l in lines):
                 out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
             elif all(re.match(r"^\d+\. ", l) for l in lines):
@@ -198,6 +205,7 @@ main{margin-top:-56px;padding-bottom:20px}
 .post p{margin:0 0 1.2em}.post ul,.post ol{padding-left:1.3em;margin:0 0 1.3em}.post li{margin:.4em 0}
 .post strong{font-weight:700}.post a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .post img{max-width:100%;height:auto;border-radius:10px}
+.post .table{overflow-x:auto;margin:1.2em 0}.post .table table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92em}.post .table th,.post .table td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #dfe5ec}
 .post blockquote{margin:1.5em 0;padding:4px 22px;border-left:3px solid var(--accent);color:var(--muted)}
 code{background:var(--soft);padding:2px 6px;border-radius:5px;font:.82em "JetBrains Mono",Consolas,Menlo,monospace}
 pre{background:#0a1119;color:#e5e7eb;padding:18px 20px;border-radius:10px;overflow:auto;font-size:14.5px;line-height:1.6}pre code{background:none;padding:0;color:inherit}
