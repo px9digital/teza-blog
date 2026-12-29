@@ -44,6 +44,8 @@ If the files only differ by a few values, don't write them by hand. Keep one lis
 
 ## Roll out in batches
 
+![One list of accounts and one shared module feed a script that makes the folders. Then plan every account, apply to one and check, apply the rest in batches, and plan again to see No changes.](/images/terragrunt-rollout.svg)
+
 1. **Plan everything.** Nothing changes yet. Look for the account whose plan is different from the rest, because that one is telling you something.
 2. **Apply to one account** and check the result in the console.
 3. **Run the rest in parallel**, with a limit on how many go at once. Too many and you hit API rate limits.

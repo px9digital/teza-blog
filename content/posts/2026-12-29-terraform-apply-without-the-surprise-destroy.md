@@ -55,6 +55,8 @@ The zone exists. The problem is that it doesn't match the region in the provider
 
 Now you have no server, and Terraform won't bring the old one back.
 
+![By default Terraform destroys the old server, then the new one fails to create, leaving no server. With create_before_destroy the new one fails first, the destroy never runs, and the old server keeps running.](/images/terraform-order.svg)
+
 The same thing can happen with a bucket name someone else owns, a quota you've already used up, or a permission you don't have. None of those show up in the plan.
 
 What helps:

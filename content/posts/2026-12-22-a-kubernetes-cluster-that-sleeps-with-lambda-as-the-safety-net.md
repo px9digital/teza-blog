@@ -23,6 +23,8 @@ A small router Lambda decides which one each route points at. It has a handful o
 - **to-lambda:** move everything to Lambda now. This is my emergency button.
 - **status:** just report.
 
+![The browser always calls one API Gateway address. A router moves the routes between the cluster, when it is awake, and Lambda, which is always ready. Sign-in wakes the cluster, a check every five minutes watches its health, and 7 pm or the budget moves traffic away and stops it.](/images/sleeping-cluster.svg)
+
 ## Waking up when someone signs in
 
 I didn't want a "start the cluster" button. Sign-in already happens, so I used it. CloudTrail records the Cognito sign-in call, an EventBridge rule matches it and runs the router in wake mode. About 80 seconds later the cluster is serving.

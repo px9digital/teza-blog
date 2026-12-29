@@ -24,6 +24,8 @@ These are the reasons that actually held up:
 
 On EKS, giving a pod its own IAM role (IRSA) is a checkbox. On kubeadm you build it yourself, and you learn what's actually happening:
 
+![Kubernetes signs a token for the pod and publishes its public key through CloudFront and S3. The pod sends the token to AWS STS, which checks it against the public key and an IAM role that trusts only that app, then returns temporary access to DynamoDB and S3.](/images/pod-identity.svg)
+
 1. **Publish the cluster's public signing key.** AWS needs to read it over HTTPS. I put the two OIDC discovery files in a private S3 bucket with CloudFront in front, so the bucket never goes public.
 2. **Tell the API server its new issuer name.** Add the CloudFront address as the first `--service-account-issuer`, keep the old one second so existing tokens still work.
 3. **Create an IAM OIDC provider** that trusts that issuer, for `sts.amazonaws.com` only.

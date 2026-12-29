@@ -20,6 +20,8 @@ Every time a billing transfer starts, someone has to:
 
 One relationship is ten minutes of clicking. A long list of them, every month, needs a system.
 
+![The billing automation. A new billing transfer is picked up by Lambda, which records it in DynamoDB, creates missing cost exports in S3 and emails the team through SNS. The dashboard shows the status. Separately, scripts create older-format reports in S3 that Flexera reads.](/images/billing-automation.svg)
+
 ## Part 1: exports that create themselves
 
 A CloudFormation stack in each payer account does the routine work:
@@ -42,6 +44,8 @@ The path of a request:
 3. **API Gateway** checks the token.
 4. **A Python Lambda** takes a short-lived role in all five accounts at the same time and reads the exports, billing views and DynamoDB tables.
 5. The spreadsheet goes to S3 behind a link that lasts 10 minutes. The file is deleted after a week.
+
+![The path of a request: browser, CloudFront page, Cognito sign-in, API Gateway token check, then a Lambda that reads five payer accounts at the same time and returns a link to a spreadsheet in S3.](/images/dashboard-request.svg)
 
 It's all in Terraform, and it only ever reads. The page can't change anything in a billing account.
 
