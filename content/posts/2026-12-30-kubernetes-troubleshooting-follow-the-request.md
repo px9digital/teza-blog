@@ -4,13 +4,13 @@ date: 2026-12-30
 tags: kubernetes, troubleshooting, aws, ingress, storage
 ---
 
-These are my notes on finding out why something in Kubernetes isn't working. The trick is to stop guessing and follow the request, one hop at a time.
+I've been learning Kubernetes troubleshooting on a practice cluster. These are my notes, applied to a cluster I run myself: [my reporting dashboard](/index.php/2026/10/27/moving-a-serverless-dashboard-to-kubernetes/).
 
-Here's the setup I'll use: a web app with a database, a cache and a queue, running on EKS, with Grafana next to it.
+The trick is to stop guessing and follow the request, one hop at a time.
 
-![A request goes from the browser through DNS and the load balancer to the Ingress, then to a Service and its pods. The app talks to queue, cache and database Services. The database pod uses a PersistentVolumeClaim, which gets an EBS volume through a StorageClass. The numbers show the order to check things in.](/images/kubernetes-request-path.svg)
+![My dashboard cluster. The browser goes through API Gateway and a VPC link into the cluster, then to a Service and two dashboard pods. Argo CD deploys from Git. Prometheus feeds Grafana and Alertmanager. An Ingress and a PersistentVolumeClaim for Prometheus are what I'm adding next. The numbers show the order to check things in.](/images/dashboard-cluster.svg)
 
-The numbers are the order I check things in. Start at the pod and work outwards. If the pod is broken, nothing in front of it can work.
+The solid boxes run today. The dashed ones are what I'm adding next, using what these notes taught me. The numbers are the order I check things in. Start at the pod and work outwards. If the pod is broken, nothing in front of it can work.
 
 ## The four commands to start with
 
@@ -101,7 +101,7 @@ kubectl get endpointslice -l kubernetes.io/service-name=web
 
 An Ingress is only a rule: "send this hostname to this Service". Something has to read the rule and act on it. That's the **ingress controller**, and Kubernetes doesn't come with one.
 
-On EKS I'd use the AWS Load Balancer Controller. It reads the Ingress and creates an Application Load Balancer. It needs an IAM role first, then:
+Which one depends on the cluster. On EKS, the AWS Load Balancer Controller is the usual pick. It reads the Ingress and creates an Application Load Balancer. It needs an IAM role first, then:
 
 ```bash
 helm repo add eks https://aws.github.io/eks-charts
@@ -153,9 +153,15 @@ kubectl logs -n kube-system deploy/aws-load-balancer-controller
 
 It's usually one of three things: the controller isn't installed, `ingressClassName` is wrong, or the controller doesn't have the IAM permissions or subnet tags it needs.
 
+### What I'll do on my cluster
+
+Mine is kubeadm on EC2, and it already has a front door: API Gateway checks the login, then a VPC link goes straight to a fixed port on the servers (a **NodePort**). That's fine for one app. With Grafana as well, I'd rather have one way in and let rules decide.
+
+So I'll run Traefik as the ingress controller, behind the VPC link I already have. No extra load balancer, so no extra bill. One difference to remember: with that setup, `ADDRESS` can stay empty even when everything works. The test is whether a request gets through.
+
 ## DNS: point the name at the load balancer
 
-The last hop is a CNAME record:
+With a load balancer in front, the last hop is a CNAME record:
 
 ```text
 shop.example.com  CNAME  k8s-default-web-abc123.ap-southeast-2.elb.amazonaws.com
@@ -173,9 +179,11 @@ curl -H "Host: shop.example.com" http://k8s-default-web-abc123.ap-southeast-2.el
 
 If that works and the real name doesn't, the problem is DNS. One catch: a bare domain like `example.com` can't be a CNAME. In Route 53, use an alias record.
 
+On my cluster, API Gateway is the front door instead. A `401` there means the login, not Kubernetes. A `503` usually means it couldn't reach a server, so I check the servers are awake before I touch a pod.
+
 ## Storage: the claim doesn't create the disk
 
-A PersistentVolumeClaim (PVC) is a request: "I need 10 GB". It doesn't create an EBS volume. The **StorageClass** says what kind of disk to make and which driver makes it. On EKS that's the EBS CSI driver.
+A PersistentVolumeClaim (PVC) is a request: "I need 10 GB". It doesn't create an EBS volume. The **StorageClass** says what kind of disk to make and which driver makes it. On AWS that's the EBS CSI driver.
 
 ```bash
 kubectl get sc
@@ -210,13 +218,15 @@ If the PVC is stuck on `Pending`, check these in order:
 
 1. **Is a pod using it?** With `WaitForFirstConsumer`, no disk is made until a pod needs it. `Pending` is normal until then.
 2. **Does the StorageClass exist?** New EKS clusters since 1.30 don't have a default one, so name it in the PVC.
-3. **Is the EBS CSI driver installed, and does it have an IAM role?** It's an add-on, not built in.
+3. **Is the EBS CSI driver installed, and does it have an IAM role?** It's an add-on on EKS, and on kubeadm you install it yourself.
 
 An EBS volume lives in one availability zone and attaches to one node at a time. So for a database in a Deployment, set the strategy to `Recreate`. Otherwise a new pod on another node waits for a disk the old pod is still holding.
 
+My dashboard doesn't need a disk. Its data is in DynamoDB and S3, so I can rebuild the cluster and lose nothing. Prometheus is different: it keeps its history on the server it runs on, so if that server goes, the graphs start from zero. That's where my first PVC will go.
+
 ### The MySQL one
 
-MySQL keeps its data in `/var/lib/mysql`. A new EBS volume isn't quite empty: it has a `lost+found` folder. MySQL sees it, decides the directory is already in use and won't start. Mount a subfolder instead:
+This is from the practice cluster, and it's worth knowing. MySQL keeps its data in `/var/lib/mysql`. A new EBS volume isn't quite empty: it has a `lost+found` folder. MySQL sees it, decides the directory is already in use and won't start. Mount a subfolder instead:
 
 ```yaml
 apiVersion: apps/v1
@@ -274,7 +284,7 @@ You rarely need to delete at all. `kubectl apply` handles most changes. One exce
 
 ## Put it in Grafana
 
-Once it works, I want to see it break before someone tells me. This installs Prometheus and Grafana together, with a good set of Kubernetes dashboards:
+I want to see it break before someone tells me. My cluster already runs Prometheus, Grafana and Alertmanager from one Helm chart, `kube-prometheus-stack`. If you don't have it yet:
 
 ```bash
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
@@ -282,15 +292,11 @@ helm install monitoring prometheus-community/kube-prometheus-stack \
   -n monitoring --create-namespace
 ```
 
-If it's only for you, don't put it on the internet:
+Mine is installed by Argo CD, not by hand, so the settings live in Git.
 
-```bash
-kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80
-```
+For now I open Grafana through a private tunnel. With the Ingress, it can sit behind the same sign-in as the dashboard. **An Ingress has to be in the same namespace as the Service it points to**, so Grafana's goes in `monitoring`, not next to the dashboard.
 
-If the team needs it, give it its own Ingress, as in the diagram. **The Ingress has to be in the same namespace as the Service**, so this one goes in `monitoring`, not next to your app. Put a proper login and HTTPS in front of it.
-
-These are the panels I'd add first:
+These are the panels I'm adding from these notes:
 
 ```text
 # Pods that keep restarting
@@ -316,13 +322,26 @@ kube_deployment_status_replicas_unavailable > 0
 - **Check permissions.** `kubectl auth can-i create pods` answers yes or no.
 - **Nothing there?** Check the namespace. Add `-A` to look in all of them.
 
+## What's next: a second cluster
+
+I'm building an app that reads invoices with Amazon Textract and checks that it read them **correctly**. It gets its own cluster, so a busy day of invoices can't slow the dashboard down, and a mistake in one can't break the other.
+
+![Two clusters. The dashboard cluster runs today. The planned invoice cluster uses the same pipeline pattern, Argo CD and Grafana. An upload page saves invoices to S3, a queue passes them to a text reader that calls Textract, and a checker saves results that add up or sends the rest to a person.](/images/two-clusters.svg)
+
+- **The platform part is copied, not rebuilt.** Git, the pipeline, Argo CD and Grafana work the same way in both.
+- **A queue sits in the middle.** If fifty invoices arrive at once, they wait in line. If a reader pod dies, its invoice goes back in the queue and another pod picks it up.
+- **Textract reads, my code checks.** Textract gives a confidence score for each field. The checker also does the maths: do the lines add up to the total, is the tax right, have we seen this invoice number before?
+- **When it isn't sure, a person looks.** A wrong number that looks right is worse than one marked "please check".
+
+The troubleshooting order stays the same, with one more place to look: **how long is the queue?** If it keeps growing, the readers are stuck.
+
 ## The short version
 
 1. **Pod:** is it running and ready? `describe`, then `logs --previous`.
 2. **Service:** does it have endpoints? If not, compare the selector and the labels.
-3. **Ingress:** does it have an address? If not, check the controller.
-4. **Load balancer:** does it answer when you send the right hostname?
-5. **DNS:** does the name point at the load balancer?
+3. **Ingress:** does the rule match, and is the controller running?
+4. **The way in:** can the load balancer or VPC link reach a server?
+5. **The front door:** does the name point to the right place, and does the login work?
 6. **Storage:** is the PVC bound? If not, `kubectl get sc`.
 
 Go in order and stop at the first "no". That's where the problem is.
