@@ -20,6 +20,12 @@ Every time a billing transfer starts, someone has to:
 
 One relationship is ten minutes of clicking. A long list of them, every month, needs a system.
 
+## Why it lives in the payer accounts
+
+There are three levels: a customer, the reseller who looks after them, and the payer account at the top that receives the bill. We had one of those payer accounts for each country.
+
+I put everything at that top level. The payer account can already see every relationship under it, so the exports are created there and written to S3 there. The resellers and customers don't have to install or maintain anything, and a new relationship is picked up without anyone setting it up.
+
 ![The billing automation. A new billing transfer is picked up by Lambda, which records it in DynamoDB, creates missing cost exports in S3 and emails the team through SNS. The dashboard shows the status. Separately, scripts create older-format reports in S3 that Flexera reads.](/images/billing-automation.svg)
 
 ## Part 1: exports that create themselves
@@ -29,7 +35,9 @@ A CloudFormation stack in each payer account does the routine work:
 - **Lambda** finds the active transfers and creates any cost export that's missing.
 - **DynamoDB** records each relationship and every export created, so there's a history to check against.
 - **S3** holds the exports. The names follow one convention, built from tags and the account ID.
-- **SNS** emails the team when a transfer is accepted or withdrawn.
+- **SNS** emails the team when a relationship changes, from the first invitation to the final withdrawal. That grew into its own system, so [it has its own post](/index.php/2026/02/26/knowing-the-moment-a-billing-relationship-changes/).
+
+New transfers start billing on the first of the month, so that's when the main run happens. One job finds the relationships that have just become active, and a second one creates their exports. If either job fails, the failed run lands in a queue and an alarm goes off, because a missed export on the first is a gap in the month's data.
 
 It also has to work out what kind of transfer it's looking at. A reseller and a reseller's customer look similar, and the length of the transfer chain is what separates them.
 
