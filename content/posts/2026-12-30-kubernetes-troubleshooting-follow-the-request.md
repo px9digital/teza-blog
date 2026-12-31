@@ -10,6 +10,8 @@ The trick is to stop guessing and follow the request, one hop at a time.
 
 ![My dashboard cluster. The browser goes through API Gateway and a VPC link into the cluster, then to a Service and two dashboard pods. Argo CD deploys from Git. Prometheus feeds Grafana and Alertmanager. An Ingress and a PersistentVolumeClaim for Prometheus are what I'm adding next. The numbers show the order to check things in.](/images/dashboard-cluster.svg)
 
+For what runs on each server and inside each pod, see [how I built it, layer by layer](/index.php/2026/10/27/moving-a-serverless-dashboard-to-kubernetes/).
+
 The solid boxes run today. The dashed ones are what I'm adding next. The numbers are the order I check things in. Start at the pod and work outwards. If the pod is broken, nothing in front of it can work.
 
 ## The four commands to start with

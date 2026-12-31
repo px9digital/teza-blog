@@ -20,6 +20,36 @@ These are the reasons that actually held up:
 - **Portability.** A Helm chart runs on any Kubernetes. Lambda code only runs on AWS.
 - **The platform, not the app.** This is the real one. GitOps, monitoring and pod identity get built once, and the next app gets them for free.
 
+## What's inside, layer by layer
+
+### Three repos, three jobs
+
+![Three Git repos. The app repo is built into an image by CodeBuild and stored in ECR. The config repo is read by Argo CD, which updates Kubernetes. The infrastructure repo goes through CodePipeline to create three EC2 servers. Kubernetes pulls the image from ECR and runs on those servers.](/images/k8s-delivery-paths.svg)
+
+Each repo changes one thing: the app, the version that's running, or the servers underneath. Keeping them apart means a new app version can't touch the servers, and a server change can't ship new code.
+
+### What runs on each server
+
+![One cluster with three servers. The control plane runs the API server, etcd, the scheduler and the controller manager. Each worker runs one dashboard pod, and the second worker also runs Prometheus. Argo CD, Grafana, Alertmanager and CoreDNS go wherever there is room. A Service gives both dashboard pods one address.](/images/k8s-cluster-layout.svg)
+
+The two dashboard pods must sit on different workers, so losing one server doesn't take the app down. At first I only asked Kubernetes to *prefer* that, and it put both on the same server. Now it's a rule.
+
+### Pod, container, image
+
+These three words get mixed up a lot, so here they are one inside the other:
+
+![A pod holds one container, a service account, a token folder, a temporary folder and health checks. The container runs an image, which packs the web server, the report code, Python libraries and Python 3.12.](/images/k8s-inside-a-pod.svg)
+
+- **The image** is the packed file. It never changes once it's built.
+- **The container** is that image, running. It isn't root and can't change its own files, apart from one temporary folder.
+- **The pod** is the wrapper Kubernetes manages. It adds the identity, the folders and the health checks.
+
+### Who installs what
+
+![Six rows. Terraform creates the servers and network in AWS. A setup script installs containerd and kubelet from apt packages. kubeadm installs the control plane from registry.k8s.io. Docker builds the app image from Docker Hub and PyPI. Argo CD with Helm installs the dashboard pods from a private ECR registry, and Prometheus and Grafana from public registries.](/images/k8s-installers.svg)
+
+Docker isn't on the servers at all. It only builds the image, inside the build service. The servers run it with containerd.
+
 ## The interesting part: pod identity without EKS
 
 On EKS, giving a pod its own IAM role (IRSA) is a checkbox. On kubeadm you build it yourself, and you learn what's actually happening:

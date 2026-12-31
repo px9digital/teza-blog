@@ -329,6 +329,7 @@ def post_url(name):
 
 
 BILLING = "2026-08-20-automating-aws-billing-transfer-dashboard-finops-and-flexera"
+RELATIONS = "2026-02-26-knowing-the-moment-a-billing-relationship-changes"
 SLEEPS = "2026-11-10-a-kubernetes-cluster-that-sleeps-with-lambda-as-the-safety-net"
 MOVING = "2026-10-27-moving-a-serverless-dashboard-to-kubernetes"
 HTTPS = "2026-12-06-https-on-kubernetes-with-traefik-and-cert-manager"
@@ -350,16 +351,17 @@ CIDR = "2023-08-22-subnets-and-cidr-without-the-headache"
 
 # id, title, summary, flow (text, highlighted) + caption, results, stack, posts
 PROJECTS = [
-    ("billing-dashboard", "An AWS billing dashboard, and the automation behind it",
-     "One page that shows every billing transfer across five AWS payer accounts, and whether its cost data is arriving. "
-     "It replaced a script that someone ran by hand, one account at a time. Everything runs inside AWS.",
-     (["CloudFront + S3", "Cognito login", "API Gateway", "*Python Lambda", "5 payer accounts in parallel"],
-      "The Lambda takes a short-lived role in each account and only reads. A 22-second budget keeps it under API Gateway's limit, so a slow account gives a partial result that says so, not an error page."),
-     ["Behind it, Lambda and DynamoDB create and track the cost exports, and SNS tells the team when a transfer starts or ends.",
-      "The automation ships through CodeCommit, CodePipeline and CodeBuild, with a manual approval before any account is touched.",
-      "The same approach set up Flexera cost reporting for well over a hundred accounts."],
-     ["Lambda", "API Gateway", "Cognito", "CloudFront", "DynamoDB", "S3", "Terraform", "CloudFormation", "CodePipeline", "Flexera"],
-     [(BILLING, "Read how it works")]),
+    ("billing-transfer", "AWS Billing Transfer automation",
+     "AWS Billing Transfer lets one organisation pay the bill for another. I automated what follows across five AWS payer accounts: "
+     "noticing each change, telling the right team, creating the cost export and feeding the cost tool.",
+     (["Transfer accepted", "CloudTrail", "EventBridge", "*Python Lambda", "SNS email to the right country"],
+      "On the first of the month, a second set of jobs finds the transfers that have just started, creates any missing cost export in S3 and records it in DynamoDB."),
+     ["Emails cover each step from invitation to withdrawal, with who is involved, when billing starts or ends, and what to do next.",
+      "After a duplicate-export bug, I added a mode that creates nothing and a preview. The preview showed zero new exports in all five accounts before I switched creation back on.",
+      "Ships through CodeCommit, CodePipeline and CodeBuild, with a manual approval before any account is touched.",
+      "The same approach set up Flexera cost reports for well over a hundred accounts."],
+     ["CloudFormation", "Lambda", "EventBridge", "CloudTrail", "SNS", "DynamoDB", "S3", "CodePipeline", "Cost and Usage Reports", "Flexera"],
+     [(BILLING, "Read how it works"), (RELATIONS, "How the alerts work")]),
     ("sleeping-cluster", "A Kubernetes cluster that sleeps, with Lambda as the safety net",
      "An internal dashboard that runs on Kubernetes while people use it and on Lambda the rest of the time. One URL, one login, "
      "and users never see the hand-over.",
@@ -370,6 +372,16 @@ PROJECTS = [
       "Night, 10-hour and budget guards keep it at around US$10&ndash;20 a month."],
      ["AWS", "Kubernetes (kubeadm)", "Lambda", "API Gateway", "EventBridge", "Cognito", "Cloud Map", "DynamoDB"],
      [(SLEEPS, "Read the build"), (MOVING, "Why I moved it")]),
+    ("billing-dashboard", "An AWS billing dashboard",
+     "One page that shows every billing transfer across five AWS payer accounts, and whether its cost data is arriving. "
+     "It replaced a script that someone ran by hand, one account at a time. Everything runs inside AWS.",
+     (["CloudFront + S3", "Cognito login", "API Gateway", "*Python Lambda", "5 payer accounts in parallel"],
+      "The Lambda takes a short-lived role in each account. A 22-second budget keeps it under API Gateway's limit, so a slow account gives a partial result that says so, not an error page."),
+     ["It only reads. Nothing on the page can change a billing account.",
+      "One button exports a spreadsheet, behind a link that lasts 10 minutes.",
+      "The whole thing is in Terraform."],
+     ["Lambda", "API Gateway", "Cognito", "CloudFront", "DynamoDB", "S3", "Terraform"],
+     [(BILLING, "Read how it works"), (MOVING, "Moving it to Kubernetes")]),
     ("pod-identity", "Pod identity on Kubernetes, built without EKS",
      "On EKS, giving a pod its own IAM role is a checkbox. On a cluster I built with kubeadm, I put the whole trust chain together by hand.",
      (["Service account token", "Public OIDC issuer", "*IAM trust policy", "Short-lived AWS credentials"],
@@ -567,7 +579,7 @@ def main():
                 hero, "/", kind="home", under=shot)
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(home.replace("</header>", "</header>" + proof, 1))
     write("/projects/", page(f"Projects | {TITLE}", "".join(project_html(p, True) for p in PROJECTS),
-          "What I've built: an AWS billing dashboard, Kubernetes on AWS, pod identity, keyless pipelines and an AI game.",
+          "What I've built: AWS Billing Transfer automation, a billing dashboard, Kubernetes on AWS, pod identity, keyless pipelines and an AI game.",
           '<div class="hero"><h1>Projects</h1><p>What I built, how it fits together and how it turned out. Each one links to the full write-up.</p></div>',
           "/projects/", kind="projects"))
     write("/archive/", page(f"Archive | {TITLE}", archive + cta,
